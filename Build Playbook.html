@@ -1,0 +1,656 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Build Playbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; flow diagram first, then phase cards, then Docker guide and reference tables. Print = A4, light only. */
+:root{
+  --bg:#f6f8fa; --surface:#ffffff; --fg:#14202b; --muted:#56677a; --line:#d5dde5;
+  --accent:#0b6e8f; --accent-soft:#dff0f6; --gate:#b4580a; --gate-soft:#fbead8; --ok:#1f7a4d; --loop:#8a3ffc;
+  --font-body:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f171e; --surface:#16212b; --fg:#e6edf3; --muted:#93a4b5; --line:#2a3946;
+  --accent:#4cc3e6; --accent-soft:#12303c; --gate:#f2a65a; --gate-soft:#3a2a17; --ok:#5fd394; --loop:#b98cff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f171e; --surface:#16212b; --fg:#e6edf3; --muted:#93a4b5; --line:#2a3946;
+  --accent:#4cc3e6; --accent-soft:#12303c; --gate:#f2a65a; --gate-soft:#3a2a17; --ok:#5fd394; --loop:#b98cff; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55;
+  padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(28px,5vw,42px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:22px;font-weight:700;letter-spacing:-.01em}
+h3{font-size:16px;font-weight:700}
+p{margin:0;max-width:68ch}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lede{color:var(--muted);font-size:17px;margin-top:10px}
+section{display:flex;flex-direction:column;gap:16px}
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.principle{background:var(--surface);border:1px solid var(--line);padding:14px 16px;border-radius:6px}
+.principle b{display:block;margin-bottom:4px}
+.principle span{color:var(--muted);font-size:14px}
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;overflow-x:auto}
+figure svg{display:block;width:100%;min-width:760px;height:auto;color:var(--fg)}
+figcaption{color:var(--muted);font-size:13px;margin-top:10px}
+svg text{font-family:var(--font-body);fill:currentColor}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.phase{background:var(--surface);border:1px solid var(--line);border-left-width:5px;border-radius:8px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;break-inside:avoid}
+.phase.plan{border-left-color:var(--muted)}
+.phase.impl{border-left-color:var(--accent)}
+.phase.gate{border-color:var(--gate)}
+.phase header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.pn{font-family:var(--font-mono);font-size:12px;color:var(--accent);border:1px solid var(--accent);padding:1px 7px;border-radius:3px}
+.phase.gate .pn{color:var(--gate);border-color:var(--gate)}
+.tag{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:3px;margin-left:auto}
+.tag.plan{background:var(--line);color:var(--fg)}
+.tag.impl{background:var(--accent);color:var(--bg)}
+.goal{color:var(--muted);font-size:14px;flex-basis:100%}
+.phase h4{margin:0 0 6px;font-size:12px;font-family:var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.phase ul,.phase ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.phase .col{min-width:0;display:flex;flex-direction:column;gap:14px}
+ul.check{list-style:none;padding:0}
+ul.check li{padding-left:24px;position:relative}
+ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:13px;height:13px;border:1.5px solid var(--ok);border-radius:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--font-mono);font-size:12px;background:var(--accent-soft);color:var(--fg);padding:2px 8px;border-radius:4px;border:1px solid var(--line);overflow-wrap:anywhere}
+.chip.agent{background:var(--surface);border-style:dashed}
+.say{font-family:var(--font-mono);font-size:12px;line-height:1.5;background:var(--accent-soft);border:1px solid var(--line);border-radius:6px;padding:8px 10px;overflow-wrap:anywhere}
+.callout{background:var(--gate-soft);border:1px solid var(--gate);padding:10px 14px;border-radius:6px;font-size:14px}
+.callout.info{background:var(--accent-soft);border-color:var(--accent)}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:0}
+td code,li code,p code{font-family:var(--font-mono);font-size:12.5px;background:var(--accent-soft);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+pre{margin:0;font-family:var(--font-mono);font-size:12.5px;line-height:1.5;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.two>*{min-width:0}
+.cap{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-bottom:6px}
+.tdd{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:14px;counter-increment:s}
+.step::before{content:"Step " counter(s);display:block;font-family:var(--font-mono);font-size:11px;color:var(--accent);margin-bottom:4px;text-transform:uppercase;letter-spacing:.08em}
+.step b{display:block;margin-bottom:2px}
+.step.err{border-color:var(--loop)}
+ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.howto{font-size:13px;color:var(--muted)}
+@media (max-width:700px){.phase{grid-template-columns:1fr}.tag{margin-left:0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{
+  @page{size:A4;margin:14mm}
+  :root:root:root{--bg:#fff;--surface:#fff;--fg:#14202b;--muted:#4a5a6b;--line:#c9d2db;--accent:#0b6e8f;--accent-soft:#e6f3f8;--gate:#b4580a;--gate-soft:#fbead8;--ok:#1f7a4d;--loop:#6d28d9;color-scheme:light}
+  body{font-size:11px;padding:0;background:#fff}
+  .wrap{gap:22px;max-width:none}
+  figure{overflow:visible;break-inside:avoid}
+  figure svg{min-width:0}
+  .phase,.principle,.step,.tablewrap,pre{break-inside:avoid}
+  h2{break-after:avoid}
+  .howto{display:none}
+}
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Engineering playbook</div>
+  <h1>From idea to a running feature, the way we build</h1>
+  <p class="lede">A project-agnostic template. Plan first, with numbered architecture docs and an approved plan. Then implement in small slices, test first, with the whole project running in Docker. Deployment is out of scope here; this playbook ends with the feature running and tested on your own machine.</p>
+  <p class="howto" style="margin-top:10px">To save as PDF: open this page in a browser, press Ctrl/Cmd + P, choose “Save as PDF”, A4, background graphics on.</p>
+</header>
+
+<section id="principles">
+  <h2>Six rules that hold the whole flow together</h2>
+  <div class="principles">
+    <div class="principle"><b>No code before an approved plan</b><span>Architecture and decisions are written and signed off first. Tests count as code.</span></div>
+    <div class="principle"><b>Docker from the first line of code</b><span>The project runs in containers on every machine. “Works on my machine” is not accepted.</span></div>
+    <div class="principle"><b>Tests before code, errors first</b><span>The failing test and the error cases exist before the implementation does.</span></div>
+    <div class="principle"><b>Small, surgical slices</b><span>One slice touches only what it needs and can be reviewed alone.</span></div>
+    <div class="principle"><b>Review, then prove</b><span>Independent reviewers, then lint, types and tests inside Docker. Evidence before claims.</span></div>
+    <div class="principle"><b>Docs are part of done</b><span>Plans, decisions and results live in the repo for the next person.</span></div>
+  </div>
+</section>
+
+<section id="flow">
+  <h2>The workflow at a glance</h2>
+  <figure>
+    <svg viewBox="0 0 1000 470" role="img" aria-label="Eleven phases in three rows. Phases 0 to 4 are planning: setup, discover, design, decide and approve, slice and plan. Implementation starts at phase 5, Dockerize, then build test-first, review, verify in Docker, run and E2E in Docker. Phase 10 is docs and close. A dashed loop returns from run and E2E to build when a bug is found.">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+        <marker id="arl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a3ffc"/></marker>
+      </defs>
+      <text x="10" y="22" font-size="11" font-weight="700" style="opacity:.7;letter-spacing:.08em">PLANNING · NO CODE YET</text>
+
+      <!-- row 1: phases 0-3, left to right -->
+      <g stroke-width="1.5">
+        <rect x="10" y="34" width="215" height="84" rx="6" fill="var(--surface)" stroke="currentColor"/>
+        <rect x="265" y="34" width="215" height="84" rx="6" fill="var(--surface)" stroke="currentColor"/>
+        <rect x="520" y="34" width="215" height="84" rx="6" fill="var(--surface)" stroke="currentColor"/>
+        <rect x="775" y="34" width="215" height="84" rx="6" fill="var(--gate-soft)" stroke="var(--gate)" stroke-width="2.5"/>
+        <!-- row 2: phases 4-7, right to left -->
+        <rect x="775" y="184" width="215" height="84" rx="6" fill="var(--surface)" stroke="currentColor"/>
+        <rect x="520" y="184" width="215" height="84" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/>
+        <rect x="265" y="184" width="215" height="84" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/>
+        <rect x="10" y="184" width="215" height="84" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/>
+        <!-- row 3: phases 8-10, left to right -->
+        <rect x="10" y="334" width="215" height="84" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/>
+        <rect x="265" y="334" width="215" height="84" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/>
+        <rect x="520" y="334" width="215" height="84" rx="6" fill="var(--surface)" stroke="currentColor"/>
+      </g>
+
+      <g font-size="13" font-weight="700">
+        <text x="22" y="58">0 · Setup</text><text x="277" y="58">1 · Discover</text><text x="532" y="58">2 · Design</text><text x="787" y="58">3 · Decide + approve</text>
+        <text x="787" y="208">4 · Slice + plan</text><text x="532" y="208">5 · Dockerize</text><text x="277" y="208">6 · Build test-first</text><text x="22" y="208">7 · Review</text>
+        <text x="22" y="358">8 · Verify in Docker</text><text x="277" y="358">9 · Run + E2E in Docker</text><text x="532" y="358">10 · Docs + close</text>
+      </g>
+      <g font-size="11.5" style="opacity:.8">
+        <text x="22" y="78">Rules, memory,</text><text x="22" y="94">standards, Docker installed</text>
+        <text x="277" y="78">Read code, research,</text><text x="277" y="94">grill the idea</text>
+        <text x="532" y="78">Numbered docs, diagrams,</text><text x="532" y="94">testing strategy</text>
+        <text x="787" y="78">Decisions list,</text><text x="787" y="94">owner says “go”</text>
+        <text x="787" y="228">Vertical slices, tests</text><text x="787" y="244">listed per slice</text>
+        <text x="532" y="228">Dockerfile + compose,</text><text x="532" y="244">app and tests run</text>
+        <text x="277" y="228">Red, green, refactor,</text><text x="277" y="244">errors first, in Docker</text>
+        <text x="22" y="228">4 reviewers in parallel,</text><text x="22" y="244">fix small items</text>
+        <text x="22" y="378">Lint, types, all tests</text><text x="22" y="394">inside the containers</text>
+        <text x="277" y="378">Stack up locally,</text><text x="277" y="394">browser journeys</text>
+        <text x="532" y="378">Update docs, results,</text><text x="532" y="394">report every repo</text>
+      </g>
+
+      <!-- implementation flag on phase 5 -->
+      <rect x="520" y="150" width="215" height="22" rx="4" fill="var(--accent)"/>
+      <text x="627" y="165" font-size="11" font-weight="800" text-anchor="middle" style="fill:var(--surface);letter-spacing:.08em">IMPLEMENTATION STARTS HERE</text>
+
+      <!-- arrows -->
+      <g stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#ar)">
+        <line x1="225" y1="76" x2="263" y2="76"/><line x1="480" y1="76" x2="518" y2="76"/><line x1="735" y1="76" x2="773" y2="76"/>
+        <line x1="882" y1="118" x2="882" y2="182"/>
+        <line x1="775" y1="226" x2="737" y2="226"/><line x1="520" y1="226" x2="482" y2="226"/><line x1="265" y1="226" x2="227" y2="226"/>
+        <line x1="117" y1="268" x2="117" y2="332"/>
+        <line x1="225" y1="376" x2="263" y2="376"/><line x1="480" y1="376" x2="518" y2="376"/>
+      </g>
+      <text x="898" y="156" font-size="11" style="opacity:.8">gate passed</text>
+      <text x="133" y="306" font-size="11" style="opacity:.8">next slice repeats phases 6 to 10</text>
+
+      <!-- bug loop -->
+      <path d="M372 334 V270" fill="none" stroke="#8a3ffc" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arl)"/>
+      <text x="386" y="298" font-size="12" style="fill:#8a3ffc;font-weight:700">bug found: write the failing test first, then fix</text>
+
+      <!-- out of scope note -->
+      <rect x="775" y="334" width="215" height="84" rx="6" fill="none" stroke="currentColor" stroke-dasharray="4 4" style="opacity:.5"/>
+      <text x="882" y="372" font-size="12" font-weight="700" text-anchor="middle" style="opacity:.6">Deployment</text>
+      <text x="882" y="390" font-size="11" text-anchor="middle" style="opacity:.6">out of scope here</text>
+
+      <text x="500" y="452" font-size="11" text-anchor="middle" style="opacity:.7">Amber border = human gate. Blue fill = implementation: code is written and runs in Docker.</text>
+    </svg>
+    <figcaption>Phases 0 to 4 are planning and happen once per feature. From phase 5 the code is written and every command runs through Docker. Phases 6 to 10 repeat for each slice.</figcaption>
+  </figure>
+  <div class="legend"><span><i style="background:var(--gate)"></i>Human gate</span><span><i style="background:var(--accent)"></i>Implementation, running in Docker</span><span><i style="background:var(--muted)"></i>Planning</span><span><i style="background:var(--loop)"></i>Bug loop</span></div>
+</section>
+
+<section id="phases">
+  <h2>Phase by phase</h2>
+
+  <article class="phase plan">
+    <header><span class="pn">Phase 0</span><h3>Setup</h3><span class="tag plan">Planning</span><p class="goal">Make the rules, tools and context permanent so every session starts from the same place.</p></header>
+    <div class="col">
+      <div><h4>Steps</h4><ol>
+        <li>Install Docker (Docker Desktop on macOS and Windows, Docker Engine on Linux) plus Docker Compose v2. Check with <code>docker version</code> and <code>docker run --rm hello-world</code>.</li>
+        <li>Create the repo. Add <code>CLAUDE.md</code> in the repo and a global one in <code>~/.claude</code> with the standing rules: which skills to use, no commit or push by the AI, plan approval before code.</li>
+        <li>Create <code>docs/architecture/README.md</code> as an index with three headings: Done, Planning, Next.</li>
+        <li>Write <code>13-coding-standards.md</code>: file size limit, naming, comment style, strict types, error handling.</li>
+        <li>Turn on memory so decisions and corrections survive between sessions.</li>
+      </ol></div>
+    </div>
+    <div class="col">
+      <div><h4>Say to the AI</h4><div class="say">Set up CLAUDE.md for this repo: follow Karpathy guidelines, prefer ECC skills, never commit or push, no code before I approve the plan.</div></div>
+      <div><h4>Skills</h4><div class="chips"><span class="chip">andrej-karpathy-skills:karpathy-guidelines</span><span class="chip">ecc:coding-standards</span><span class="chip">ecc:project-init</span><span class="chip">ecc:codebase-onboarding</span><span class="chip">ecc:configure-ecc</span></div></div>
+      <div><h4>Exit when</h4><ul class="check"><li><code>docker run --rm hello-world</code> works</li><li>Rules file and standards doc exist</li><li>Docs README index exists</li></ul></div>
+    </div>
+  </article>
+
+  <article class="phase plan">
+    <header><span class="pn">Phase 1</span><h3>Discover</h3><span class="tag plan">Planning</span><p class="goal">Understand the problem and the existing code before proposing anything.</p></header>
+    <div class="col">
+      <div><h4>Steps</h4><ol>
+        <li>Write the problem in 3 sentences: who has it, what hurts, what “fixed” looks like.</li>
+        <li>Read the code the feature will touch. Trace the real execution path from input to output.</li>
+        <li>List unknowns. Research each from primary sources (official docs, the code itself). Save notes in <code>1-discovery/</code>.</li>
+        <li>Have the AI grill you on the idea, one question at a time, until no hidden assumption is left.</li>
+        <li>Write the remaining open questions into a list for the owner.</li>
+      </ol></div>
+    </div>
+    <div class="col">
+      <div><h4>Say to the AI</h4><div class="say">Grill me on this feature idea: &lt;idea&gt;. One question at a time. Challenge my assumptions.</div></div>
+      <div><h4>Skills and agents</h4><div class="chips"><span class="chip">mattpocock-skills:grilling</span><span class="chip">ecc:search-first</span><span class="chip">mattpocock-skills:research</span><span class="chip">ecc:deep-research</span><span class="chip">graphify</span><span class="chip agent">ecc:code-explorer</span><span class="chip agent">Explore</span></div></div>
+      <div><h4>Exit when</h4><ul class="check"><li>Problem fits in 3 sentences</li><li>Open questions are written down</li></ul></div>
+    </div>
+  </article>
+
+  <article class="phase plan">
+    <header><span class="pn">Phase 2</span><h3>Design the architecture in docs</h3><span class="tag plan">Planning</span><p class="goal">Talk and write the design first. Numbered files, one concern each, read in order.</p></header>
+    <div class="col">
+      <div><h4>Steps</h4><ol>
+        <li>Brainstorm with the AI. Ask for 2 or 3 options with trade-offs and one recommendation.</li>
+        <li>Write the numbered docs: vision, system architecture, domain model, guardrails, reliability, testing strategy, roadmap (see the folder template).</li>
+        <li>Draw each flow that crosses a boundary: who calls whom, what is stored, what can fail. Label every arrow.</li>
+        <li><strong>Runtime view:</strong> list the containers the project needs (app, database, cache, worker), their ports, environment variables and volumes. This becomes the Docker plan in phase 5.</li>
+        <li>Write the testing strategy: what is tested at unit, contract, component and browser level, and which error cases matter most.</li>
+        <li>Record each real choice as a decision with its reason.</li>
+      </ol></div>
+    </div>
+    <div class="col">
+      <div><h4>Say to the AI</h4><div class="say">Use brainstorming for &lt;feature&gt;. Give 2 options with a recommendation, then write the docs under docs/architecture/NN-&lt;feature&gt;/2-design, including a container list for Docker.</div></div>
+      <div><h4>Skills and agents</h4><div class="chips"><span class="chip">superpowers:brainstorming</span><span class="chip">ecc:plan</span><span class="chip">ecc:architecture-decision-records</span><span class="chip">ecc:contract-first</span><span class="chip">ecc:api-design</span><span class="chip">engineering-skills:senior-architect</span><span class="chip">ecc:hexagonal-architecture</span><span class="chip agent">ecc:architect</span><span class="chip agent">ecc:code-architect</span></div></div>
+      <div><h4>Exit when</h4><ul class="check"><li>Every flow has a diagram and an error path</li><li>Container list is written</li><li>Testing strategy covers every layer</li></ul></div>
+    </div>
+  </article>
+
+  <article class="phase plan gate">
+    <header><span class="pn">Phase 3 · gate</span><h3>Decide and get approval</h3><span class="tag plan">Planning</span><p class="goal">Settle every open question, review the design for risks, and get an explicit “go” before any code.</p></header>
+    <div class="col">
+      <div><h4>Steps</h4><ol>
+        <li>Put each open question in a decisions doc with your recommended answer. The owner answers; you record the answer and the reason.</li>
+        <li>Run a design review with independent reviewers: security, reliability, cost, simplicity. Each returns numbered findings.</li>
+        <li>Fix the design for each finding, or write down why you defer it.</li>
+        <li>Repeat the short open-items list at the end of every planning step.</li>
+        <li>Ask for the “go”.</li>
+      </ol>
+      <div class="callout"><strong>Gate:</strong> the owner says “go” on the plan. Until then no edits to code, tests included.</div></div>
+    </div>
+    <div class="col">
+      <div><h4>Say to the AI</h4><div class="say">Review this design as a security reviewer and a reliability reviewer. Return numbered findings with severity.</div></div>
+      <div><h4>Skills and agents</h4><div class="chips"><span class="chip">mattpocock-skills:grilling</span><span class="chip">engineering-skills:adversarial-reviewer</span><span class="chip">ecc:council</span><span class="chip">ecc:security-review</span><span class="chip agent">ecc:security-reviewer</span><span class="chip agent">ecc:database-reviewer</span><span class="chip agent">ecc:rag-pipeline-reviewer</span></div></div>
+      <div><h4>Exit when</h4><ul class="check"><li>Every decision has an owner answer</li><li>Findings are fixed or consciously deferred</li><li>Written “go” from the owner</li></ul></div>
+    </div>
+  </article>
+
+  <article class="phase plan">
+    <header><span class="pn">Phase 4</span><h3>Break down into slices and plan</h3><span class="tag plan">Planning</span><p class="goal">Turn the approved design into small slices that each deliver something testable.</p></header>
+    <div class="col">
+      <div><h4>Steps</h4><ol>
+        <li>Cut vertically: each slice goes from input to visible result, not “all models, then all APIs”.</li>
+        <li>Make slice 1 a <strong>walking skeleton</strong>: the smallest thing that runs in Docker and passes one test. It proves the setup before real features.</li>
+        <li>For each slice write: behaviour in plain words, files it may touch, tests (errors first) and a done-checklist.</li>
+        <li>Order slices by risk and dependency. Mark which ones can run in parallel because they share no state.</li>
+        <li>Save them in <code>4-build/</code> as numbered slice docs.</li>
+      </ol></div>
+    </div>
+    <div class="col">
+      <div><h4>Say to the AI</h4><div class="say">Use writing-plans. Cut the approved design into vertical slices. Slice 1 is a Docker walking skeleton. For each slice: behaviour, files, tests (errors first), checklist.</div></div>
+      <div><h4>Skills and agents</h4><div class="chips"><span class="chip">superpowers:writing-plans</span><span class="chip">ecc:plan</span><span class="chip">ecc:blueprint</span><span class="chip">ecc:epic-decompose</span><span class="chip">gsd-plan-phase</span><span class="chip agent">ecc:planner</span><span class="chip agent">Plan</span></div></div>
+      <div><h4>Exit when</h4><ul class="check"><li>Each slice has behaviour, files, tests, checklist</li><li>Dependencies and parallel slices are marked</li></ul></div>
+    </div>
+  </article>
+
+  <article class="phase impl">
+    <header><span class="pn">Phase 5</span><h3>Dockerize the project</h3><span class="tag impl">Implementation starts</span><p class="goal">Before real features, get an empty but working project running in containers. Everything after this runs through Docker. Details are in the Docker guide below.</p></header>
+    <div class="col">
+      <div><h4>Steps</h4><ol>
+        <li>Check your machine: <code>uname -m</code> and <code>docker version</code>. Note your OS and CPU type (x86_64 or arm64).</li>
+        <li>Write the multi-stage <code>Dockerfile</code> with stages <code>base</code>, <code>deps</code>, <code>dev</code>, <code>test</code>.</li>
+        <li>Add <code>.dockerignore</code> and <code>.env.example</code>. Copy the example to <code>.env</code>; never commit <code>.env</code>.</li>
+        <li>Write <code>compose.yaml</code> from the container list in phase 2: app, database, test service, healthchecks, named volumes.</li>
+        <li>Add a <code>Makefile</code> with <code>up</code>, <code>test</code>, <code>shell</code>, <code>logs</code>, <code>reset</code>.</li>
+        <li>Add one trivial endpoint (or command) and one passing test.</li>
+        <li>Run <code>make up</code> and <code>make test</code>. Both must work from a clean checkout.</li>
+      </ol></div>
+    </div>
+    <div class="col">
+      <div><h4>Say to the AI</h4><div class="say">Dockerize this project: multi-stage Dockerfile, compose with app and db, healthchecks, Makefile. My machine is &lt;macOS arm64 / Windows WSL2 / Ubuntu x86_64&gt;.</div></div>
+      <div><h4>Skills</h4><div class="chips"><span class="chip">ecc:docker-patterns</span><span class="chip">engineering-skills:senior-devops</span><span class="chip">superpowers:test-driven-development</span></div></div>
+      <div><h4>Exit when</h4><ul class="check"><li><code>make up</code> starts the stack healthy</li><li><code>make test</code> passes in a container</li><li>A teammate can run it from a fresh clone</li></ul></div>
+    </div>
+  </article>
+
+  <article class="phase impl">
+    <header><span class="pn">Phase 6</span><h3>Build the slice, test first</h3><span class="tag impl">Implementation</span><p class="goal">The test is the specification. Write the failing test, make it pass with the smallest change, then clean up. Code runs in the containers.</p></header>
+    <div class="col">
+      <div><h4>Steps</h4><ol>
+        <li>Start the stack: <code>make up</code>. Keep it running; the source folder is mounted so edits reload.</li>
+        <li>Open the slice doc. List the cases, errors and edge cases first.</li>
+        <li><strong>Red:</strong> write one failing test. Run <code>make test</code>. Confirm it fails for the right reason.</li>
+        <li><strong>Green:</strong> write the smallest code that passes. No extras.</li>
+        <li><strong>Refactor:</strong> clean names and structure while tests stay green. Match the surrounding code style.</li>
+        <li>Repeat for the next case. Touch only the files the slice lists.</li>
+        <li>If you add a dependency, rebuild: <code>docker compose build</code>.</li>
+      </ol></div>
+    </div>
+    <div class="col">
+      <div><h4>Say to the AI</h4><div class="say">Slice 2, test first. List the cases with errors first. Write the failing test, run it in Docker, then the smallest code to pass.</div></div>
+      <div><h4>Skills and agents</h4><div class="chips"><span class="chip">superpowers:test-driven-development</span><span class="chip">ecc:tdd-workflow</span><span class="chip">mattpocock-skills:tdd</span><span class="chip">andrej-karpathy-skills:karpathy-guidelines</span><span class="chip">ecc:python-testing</span><span class="chip">ecc:react-testing</span><span class="chip">superpowers:executing-plans</span><span class="chip">superpowers:subagent-driven-development</span><span class="chip agent">ecc:tdd-guide</span></div></div>
+      <div><h4>Exit when</h4><ul class="check"><li>All new tests pass in the container, none skipped</li><li>Diff touches only planned files</li></ul></div>
+    </div>
+  </article>
+
+  <article class="phase impl">
+    <header><span class="pn">Phase 7</span><h3>Review</h3><span class="tag impl">Implementation</span><p class="goal">Get independent eyes on the slice before it counts as done.</p></header>
+    <div class="col">
+      <div><h4>Steps</h4><ol>
+        <li>Run four reviewers in parallel: correctness, security, language idioms, test quality.</li>
+        <li>Ask one reviewer to hunt specifically for swallowed errors and silent fallbacks.</li>
+        <li>Check the Docker files too: no secrets baked in, non-root user, pinned versions.</li>
+        <li>Fix small findings immediately. Write bigger ones in the slice doc for the owner.</li>
+        <li>Verify each finding before applying it. Do not accept feedback blindly.</li>
+      </ol></div>
+    </div>
+    <div class="col">
+      <div><h4>Say to the AI</h4><div class="say">Run four reviewers in parallel on this slice: code, security, python, tests. Return findings by severity and fix the small ones.</div></div>
+      <div><h4>Skills and agents</h4><div class="chips"><span class="chip">ecc:code-review</span><span class="chip">ecc:security-review</span><span class="chip">ecc:python-review</span><span class="chip">superpowers:requesting-code-review</span><span class="chip">superpowers:receiving-code-review</span><span class="chip agent">ecc:code-reviewer</span><span class="chip agent">ecc:security-reviewer</span><span class="chip agent">ecc:python-reviewer</span><span class="chip agent">ecc:typescript-reviewer</span><span class="chip agent">ecc:silent-failure-hunter</span><span class="chip agent">ecc:pr-test-analyzer</span></div></div>
+      <div><h4>Exit when</h4><ul class="check"><li>No open high-severity finding</li><li>Deferred items written down</li></ul></div>
+    </div>
+  </article>
+
+  <article class="phase impl">
+    <header><span class="pn">Phase 8</span><h3>Verify in Docker</h3><span class="tag impl">Implementation</span><p class="goal">Prove it works before saying it works, in the same environment everyone else uses.</p></header>
+    <div class="col">
+      <div><h4>Steps</h4><ol>
+        <li>Run lint, type check and the full test suite inside the containers, not on the host.</li>
+        <li>Run the coverage report and read the gaps.</li>
+        <li>Rebuild from scratch: <code>docker compose build --no-cache</code>, then <code>make test</code>. This catches a missing dependency that a cached layer hid.</li>
+        <li>Paste the real output into the checkpoint. If something fails, say so with the output; never report a skipped step as done.</li>
+        <li>Write the checkpoint doc: what was built, what was tested, what is left.</li>
+      </ol></div>
+    </div>
+    <div class="col">
+      <div><h4>Say to the AI</h4><div class="say">Run lint, type check and the full test suite inside the containers after a no-cache rebuild. Show the real output.</div></div>
+      <div><h4>Skills</h4><div class="chips"><span class="chip">superpowers:verification-before-completion</span><span class="chip">ecc:quality-gate</span><span class="chip">ecc:verification-loop</span><span class="chip">ecc:test-coverage</span><span class="chip">ecc:checkpoint</span></div></div>
+      <div><h4>Exit when</h4><ul class="check"><li>Green on lint, types and tests after a clean build</li><li>Checkpoint doc written</li></ul></div>
+    </div>
+  </article>
+
+  <article class="phase impl">
+    <header><span class="pn">Phase 9</span><h3>Run and E2E in Docker</h3><span class="tag impl">Implementation running</span><p class="goal">This is where the implementation is running. Bring the whole stack up locally and drive it like a real user.</p></header>
+    <div class="col">
+      <div><h4>Steps</h4><ol>
+        <li><code>make reset</code> then <code>make up</code> for a clean stack. Load seed data if the feature needs it.</li>
+        <li>Open the app at <code>http://localhost:&lt;port&gt;</code>. Watch logs with <code>make logs</code>.</li>
+        <li>Run the browser journeys planned in phase 2: the happy path, then each error path. Use a real browser (Chrome DevTools MCP or Playwright).</li>
+        <li>Record each scenario as pass or fail with evidence: screenshot, network trace, console output.</li>
+        <li>On a failure, reproduce it in a test first, fix it, and run the loop again (dashed arrow in the diagram).</li>
+        <li>Save the results report in <code>5-results/</code>.</li>
+      </ol></div>
+    </div>
+    <div class="col">
+      <div><h4>Say to the AI</h4><div class="say">Bring the stack up with docker compose, then run the browser journeys for slice 2. Report pass or fail per scenario with evidence.</div></div>
+      <div><h4>Skills and agents</h4><div class="chips"><span class="chip">ecc:e2e-testing</span><span class="chip">ecc:browser-qa</span><span class="chip">engineering-skills:senior-qa</span><span class="chip">superpowers:systematic-debugging</span><span class="chip">mattpocock-skills:diagnosing-bugs</span><span class="chip">Chrome DevTools MCP</span><span class="chip agent">ecc:e2e-runner</span></div></div>
+      <div><h4>Exit when</h4><ul class="check"><li>All planned scenarios pass on the local stack</li><li>Results report saved</li></ul></div>
+    </div>
+  </article>
+
+  <article class="phase plan">
+    <header><span class="pn">Phase 10</span><h3>Docs and close</h3><span class="tag plan">Wrap-up</span><p class="goal">Leave the repo easier to understand than you found it. Deployment is handled outside this playbook.</p></header>
+    <div class="col">
+      <div><h4>Steps</h4><ol>
+        <li>Update the docs index: move the feature from Planning to Done and list what is next.</li>
+        <li>Add test results and deferred items.</li>
+        <li>Document how to run it: the exact Docker commands in the feature README.</li>
+        <li>End with a short report listing every repo touched (code and docs) and every repo not touched.</li>
+        <li>The developer reviews the diff, commits and pushes.</li>
+      </ol></div>
+    </div>
+    <div class="col">
+      <div><h4>Say to the AI</h4><div class="say">Update the docs index and write the per-repo report: code and docs changed, or not touched.</div></div>
+      <div><h4>Skills</h4><div class="chips"><span class="chip">ecc:update-docs</span><span class="chip">ecc:update-codemaps</span><span class="chip">ecc:living-docs-governance</span><span class="chip">superpowers:finishing-a-development-branch</span><span class="chip">ecc:save-session</span></div></div>
+      <div><h4>Exit when</h4><ul class="check"><li>Docs index is current</li><li>Run instructions written</li><li>Per-repo report sent</li></ul></div>
+    </div>
+  </article>
+</section>
+
+<section id="docker">
+  <h2>Docker guide</h2>
+  <p>Every project in this playbook runs in containers from day one. A new teammate clones the repo, copies <code>.env.example</code> to <code>.env</code>, runs <code>make up</code>, and has the same environment as everyone else.</p>
+
+  <h3>Files every project has</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>File</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>Dockerfile</code></td><td>Multi-stage image definition: <code>base</code>, <code>deps</code>, <code>dev</code>, <code>test</code>.</td></tr>
+        <tr><td><code>compose.yaml</code></td><td>Runs the whole stack: app, database, cache, test service. Healthchecks and named volumes live here.</td></tr>
+        <tr><td><code>.dockerignore</code></td><td>Keeps <code>.git</code>, <code>.env</code>, virtual envs, <code>node_modules</code> and caches out of the build.</td></tr>
+        <tr><td><code>.env.example</code></td><td>Every variable with a safe placeholder. The real <code>.env</code> is never committed.</td></tr>
+        <tr><td><code>Makefile</code></td><td>Short commands so juniors do not memorise Docker flags.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Write the Dockerfile for your machine</h3>
+  <ol class="steps">
+    <li><strong>Find your platform.</strong> Run <code>uname -m</code> (x86_64 means Intel/AMD, arm64 or aarch64 means Apple Silicon or ARM). Run <code>docker version --format '{{.Server.Os}}/{{.Server.Arch}}'</code> to see what Docker will run.</li>
+    <li><strong>Pick an official base image</strong> with a pinned minor version, such as <code>python:3.12-slim</code> or <code>node:22-slim</code>. Never use <code>latest</code>. Confirm the tag supports your platform: <code>docker buildx imagetools inspect python:3.12-slim</code> lists linux/amd64 and linux/arm64.</li>
+    <li><strong>Install dependencies before copying source.</strong> Copy only <code>requirements.txt</code> (or <code>package.json</code> and the lockfile), install, then copy the code. Rebuilds then reuse the cached dependency layer.</li>
+    <li><strong>Use stages.</strong> <code>dev</code> runs the app, <code>test</code> runs the test suite. Same dependencies, different command.</li>
+    <li><strong>Run as a non-root user.</strong> Create a user and switch to it with <code>USER</code>.</li>
+    <li><strong>Add <code>.dockerignore</code></strong> before the first build so secrets and large folders never enter the image.</li>
+    <li><strong>Test it alone.</strong> <code>docker build --target dev -t app:dev .</code> then <code>docker run --rm -p 8000:8000 app:dev</code>.</li>
+    <li><strong>Wrap it in Compose</strong> with the database and healthchecks, then add Makefile shortcuts.</li>
+  </ol>
+
+  <div class="two">
+    <div>
+      <div class="cap">Dockerfile (Python example; for Node swap the base image and install command)</div>
+<pre># syntax=docker/dockerfile:1
+FROM python:3.12-slim AS base
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+WORKDIR /app
+RUN useradd --create-home app
+
+FROM base AS deps
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+FROM deps AS dev
+COPY --chown=app:app . .
+USER app
+CMD ["python", "-m", "app"]
+
+FROM deps AS test
+COPY --chown=app:app . .
+USER app
+CMD ["pytest", "-q"]</pre>
+    </div>
+    <div>
+      <div class="cap">compose.yaml</div>
+<pre>services:
+  app:
+    build:
+      context: .
+      target: dev
+    env_file: .env
+    ports: ["8000:8000"]
+    volumes: [".:/app"]
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 10
+  test:
+    build:
+      context: .
+      target: test
+    profiles: ["test"]
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  pgdata:</pre>
+    </div>
+  </div>
+
+  <div class="two">
+    <div>
+      <div class="cap">Makefile</div>
+<pre>up:    ; docker compose up --build
+test:  ; docker compose run --rm test
+shell: ; docker compose exec app bash
+logs:  ; docker compose logs -f app
+reset: ; docker compose down -v</pre>
+    </div>
+    <div>
+      <div class="cap">.dockerignore</div>
+<pre>.git
+.env
+.venv
+node_modules
+__pycache__
+.pytest_cache
+coverage</pre>
+    </div>
+  </div>
+
+  <h3>What changes by machine</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Your machine</th><th>What to know</th></tr></thead>
+      <tbody>
+        <tr><td>Linux x86_64</td><td>Native speed. Files created inside a container belong to root unless you set <code>user: "${UID}:${GID}"</code> on the service. Docker Engine, no Desktop needed.</td></tr>
+        <tr><td>Linux arm64</td><td>Use images that publish <code>linux/arm64</code>. Most official images do. Check with <code>docker buildx imagetools inspect &lt;image&gt;</code>.</td></tr>
+        <tr><td>macOS Apple Silicon (M1 to M4)</td><td>Containers run as arm64. If one image only has amd64, set <code>platform: linux/amd64</code> on that service; it works but runs emulated and slower. Bind-mounting very large folders is slow, so keep <code>node_modules</code> or the virtualenv in a named volume.</td></tr>
+        <tr><td>macOS Intel</td><td>Native amd64. Same as Linux, with slower bind mounts. Give Docker Desktop enough memory in Settings, Resources.</td></tr>
+        <tr><td>Windows 10 or 11</td><td>Docker Desktop with the WSL2 backend. Keep the repo inside the WSL Linux filesystem (for example <code>~/projects</code>), not under <code>/mnt/c</code>, or file watching is slow. Add <code>* text=auto eol=lf</code> to <code>.gitattributes</code> so shell scripts keep LF line endings.</td></tr>
+        <tr><td>Any machine</td><td>Reach the host from a container with <code>host.docker.internal</code>. Containers talk to each other by service name (<code>db</code>, not <code>localhost</code>).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Daily commands</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Task</th><th>Command</th></tr></thead>
+      <tbody>
+        <tr><td>Start the stack and rebuild if needed</td><td><code>make up</code></td></tr>
+        <tr><td>Run the tests</td><td><code>make test</code></td></tr>
+        <tr><td>Open a shell inside the app</td><td><code>make shell</code></td></tr>
+        <tr><td>Follow the app logs</td><td><code>make logs</code></td></tr>
+        <tr><td>Rebuild after changing dependencies</td><td><code>docker compose build</code></td></tr>
+        <tr><td>Rebuild with no cache</td><td><code>docker compose build --no-cache</code></td></tr>
+        <tr><td>Wipe containers and database data</td><td><code>make reset</code></td></tr>
+        <tr><td>See what is running</td><td><code>docker compose ps</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout info"><strong>Docker rules:</strong> pin image versions; never put secrets in the image or in git; one process per container; data lives in named volumes; every service that others depend on has a healthcheck; tests run in a container, not on the host. Skills: <code>ecc:docker-patterns</code>, <code>engineering-skills:senior-devops</code>.</div>
+</section>
+
+<section id="tdd">
+  <h2>The test-first loop (phase 6 in detail)</h2>
+  <div class="tdd">
+    <div class="step err"><b>List the cases</b>Write one line per behaviour. Put errors, empty input, bad permissions and timeouts first.</div>
+    <div class="step err"><b>Red</b>Write one failing test. Run it in Docker. Confirm it fails for the right reason.</div>
+    <div class="step"><b>Green</b>Write the smallest code that passes. No extras.</div>
+    <div class="step"><b>Refactor</b>Clean names and structure while tests stay green. Keep the diff surgical.</div>
+    <div class="step"><b>Repeat</b>Next case. When the list is done, run the whole suite.</div>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Layer</th><th>What it proves</th><th>Written when</th><th>Tools and skills</th></tr></thead>
+      <tbody>
+        <tr><td>Unit</td><td>One function or class behaves, including every error branch</td><td>Before the code, phase 6</td><td><code>superpowers:test-driven-development</code>, <code>ecc:python-testing</code></td></tr>
+        <tr><td>Integration / contract</td><td>Services, database and APIs agree on shape and errors</td><td>With the slice that crosses the boundary</td><td><code>ecc:contract-first</code>, <code>ecc:api-design</code></td></tr>
+        <tr><td>Frontend component</td><td>Components render and handle input and failure states</td><td>Before the component</td><td><code>ecc:react-testing</code>, <code>engineering-skills:senior-qa</code></td></tr>
+        <tr><td>Browser E2E</td><td>A real user journey works on the local Docker stack</td><td>Planned in phase 2, run in phase 9</td><td><code>ecc:e2e-testing</code>, <code>ecc:browser-qa</code>, Chrome DevTools MCP</td></tr>
+        <tr><td>Security and review</td><td>No injection, leaked secrets or missing permission checks</td><td>Every slice, phase 7</td><td><code>ecc:security-review</code>, <code>ecc:security-reviewer</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="folder">
+  <h2>Repo and docs folder template</h2>
+  <div class="two">
+<pre>repo root/
+  CLAUDE.md
+  Dockerfile
+  compose.yaml
+  .dockerignore
+  .env.example
+  Makefile
+  src/ ...
+  tests/ ...
+  docs/architecture/
+    README.md          done / planning / next
+    01-vision-and-goals.md
+    02-system-architecture.md
+    03-domain-model.md
+    05-guardrails-and-security.md
+    06-reliability-and-scalability.md
+    07-testing-strategy.md
+    08-implementation-roadmap.md
+    13-coding-standards.md
+    NN-feature-name/
+      README.md        start here + how to run
+      1-discovery/     research, notes
+      2-design/        flows, diagrams, containers
+      3-decisions/     questions + owner answers
+      4-build/         slice docs + checkpoints
+      5-results/       E2E reports</pre>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <p><strong>Why numbered?</strong> A new teammate reads the files in order and gets the story: why, what, how, how we test, how we build.</p>
+      <p><strong>Slice doc template:</strong></p>
+      <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px">
+        <li>Goal in one sentence</li>
+        <li>Behaviour: inputs, outputs, errors</li>
+        <li>Files allowed to change</li>
+        <li>Tests, error cases first</li>
+        <li>Docker commands to run it</li>
+        <li>Done checklist and review notes</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <h2>Team rules</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Rule</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Plan approval before any code or test edit</td><td>Cheap to change a document, expensive to change merged code.</td></tr>
+        <tr><td>Everything runs in Docker, from slice 1</td><td>Same environment for everyone. New teammates start with one command.</td></tr>
+        <tr><td>The AI does not commit or push</td><td>A person owns what reaches the repo.</td></tr>
+        <tr><td>Deployment is not part of this flow</td><td>It is handled separately by the owner. Do not change cloud resources from a build session.</td></tr>
+        <tr><td>Edit only inside the feature’s isolated folder</td><td>New work cannot break existing behaviour.</td></tr>
+        <tr><td>No secrets in code, docs, images or chat</td><td>Use <code>.env</code> locally (git-ignored) and <code>.env.example</code> in the repo.</td></tr>
+        <tr><td>Short answers in chat, detail in files</td><td>Chat scrolls away, files stay.</td></tr>
+        <tr><td>Report every repo after changes</td><td>Nothing gets forgotten across backend, frontend and tooling repos.</td></tr>
+        <tr><td>Say what failed and what was skipped</td><td>Trust in a “done” report depends on honest negatives.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="start">
+  <h2>Starting a new project: first day checklist</h2>
+  <ul class="check" style="margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px">
+    <li>Install Docker and run <code>hello-world</code></li>
+    <li>Create the repo and <code>docs/architecture/README.md</code></li>
+    <li>Write <code>CLAUDE.md</code> with standing skill rules</li>
+    <li>Write the coding standards doc</li>
+    <li>Write vision and goals in 3 sentences</li>
+    <li>List open questions for the owner</li>
+    <li>Draft the architecture, container list and testing strategy</li>
+    <li>Get the written “go”</li>
+    <li>Cut slice 1 as a Docker walking skeleton</li>
+    <li>Write its first failing test</li>
+  </ul>
+</section>
+
+<footer>Skill names are from a Claude Code setup: superpowers, ECC, Karpathy guidelines, mattpocock-skills, engineering-skills, GSD. Swap in your own equivalents if you use a different toolset; the phases stay the same. Dockerfile and compose snippets are starting points; adjust ports, base images and services to your stack.</footer>
+
+</div>
+
+</body></html>
