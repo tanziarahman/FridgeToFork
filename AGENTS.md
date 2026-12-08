@@ -64,12 +64,14 @@ the capabilities relevant to the task rather than loading every skill.
    structure; do not create a separate `docs/adr/` tree unless the owner
    approves that structure. Do not run skill-provided scripts or install
    dependencies without approval.
-3. **Plan before implementation:** Use `/ecc/plan` for the project planning
-   command; it invokes the `writing-plans` workflow and saves feature plans
-   under `docs/architecture/<feature-folder>/4-build/`. Use `@blueprint` for
-   large multi-session plans. `@gsd-plan-phase` is installed, but its upstream
-   workflow references GSD helper agents and Claude-specific paths; verify
-   those dependencies before relying on that workflow.
+3. **Plan before implementation:** Use `/ecc/plan` for a feature plan; it
+   invokes the `writing-plans` workflow and saves plans under
+   `docs/architecture/<feature-folder>/4-build/`. Use the `planner` subagent
+   for read-only plan decomposition, `/ecc/epic-decompose` for local epic
+   breakdowns, and `@blueprint` for large multi-session plans.
+   `@gsd-plan-phase` is installed, but its upstream workflow references GSD
+   helper agents and Claude-specific paths; verify those dependencies before
+   relying on that workflow.
 4. **Review:** Use `@adversarial-reviewer` for a critical diff review,
    `@security-review` and the `security-reviewer` subagent for security-sensitive
    changes, the `database-reviewer` subagent for schema/query work, and the
@@ -85,7 +87,7 @@ the capabilities relevant to the task rather than loading every skill.
   `architecture-decision-records`, `api-design`, `contract-first`,
   `hexagonal-architecture`.
 - **Planning:** `writing-plans`, `blueprint`, `gsd-plan-phase`; command
-  `/ecc/plan`.
+  `/ecc/plan`, `/ecc/epic-decompose`; subagent `planner`.
 - **Review:** `adversarial-reviewer`, `council`, `security-review`.
 - **Other previously selected skills:** `codebase-onboarding`,
   `coding-standards`, `configure-ecc`, `karpathy-guidelines`.

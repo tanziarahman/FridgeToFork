@@ -13,6 +13,15 @@
   numbered vertical-slice plan for accounts, authentication, and account-owned
   chat history. The modular-monolith direction is approved; stack and provider
   decisions remain open.
+- `08-recipe-data-preparation/1-discovery/01-discovery-notes.md` and
+  `08-recipe-data-preparation/2-design/` — Feature 8 discovery and draft
+  architecture for USDA-backed recipe data, quality-gated local search,
+  background enrichment, and web fallback. Design approval is still required
+  before implementation.
+- `08-recipe-data-preparation/3-decisions/01-design-review.md` — independent
+  security, reliability, cost, and simplicity findings with dispositions.
+- `08-recipe-data-preparation/4-build/00-roadmap.md` — draft roadmap with
+  numbered vertical slices, dependencies, and parallelism boundaries.
 
 ## Next
 

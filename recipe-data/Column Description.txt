@@ -1,0 +1,182 @@
+﻿Column Descriptions: recipes_with_nutrients.csv
+The CSV contains 49 columns covering recipe details, ingredients, cooking instructions, nutritional values, and data-quality checks.
+1. Recipe Identification and Basic Information
+No.
+	Column Name
+	Description
+	1
+	Srno
+	Unique or serial identifier used to identify a recipe in the dataset.
+	2
+	RecipeName
+	Name or title of the recipe.
+	3
+	Ingredients
+	List of ingredients required for the recipe, including quantities and preparation details when available.
+	4
+	PrepTimeInMins
+	Estimated preparation time in minutes, excluding cooking time.
+	5
+	CookTimeInMins
+	Estimated cooking time in minutes.
+	6
+	TotalTimeInMins
+	Total recipe preparation and cooking time in minutes.
+	7
+	Servings
+	Number of servings the recipe is intended to produce.
+	8
+	Cuisine
+	Cuisine or culinary tradition associated with the recipe, such as Indian.
+	9
+	Course
+	Type of meal or course, such as breakfast, lunch, dinner, or side dish.
+	10
+	Diet
+	Dietary category or preference associated with the recipe, such as Diabetic Friendly.
+	11
+	Instructions
+	Step-by-step directions for preparing and cooking the recipe.
+	12
+	URL
+	Source webpage containing the original recipe or additional recipe information.
+	2. Calorie Information
+No.
+	Column Name
+	Description
+	13
+	total_calories
+	Estimated total calories in the entire recipe.
+	14
+	calories_per_serving
+	Estimated calories in one serving, calculated using the total recipe calories and number of servings.
+	3. Macronutrients and Other Nutrients Per Serving
+These columns represent the estimated nutritional content of one serving of the recipe.
+No.
+	Column Name
+	Description
+	15
+	protein_g_per_serving
+	Protein content per serving, measured in grams.
+	16
+	fat_g_per_serving
+	Total fat content per serving, measured in grams.
+	17
+	carbs_g_per_serving
+	Total carbohydrate content per serving, measured in grams.
+	18
+	fiber_g_per_serving
+	Dietary fiber content per serving, measured in grams.
+	19
+	sugars_g_per_serving
+	Sugar content per serving, measured in grams.
+	20
+	saturated_fat_g_per_serving
+	Saturated fat content per serving, measured in grams.
+	21
+	cholesterol_mg_per_serving
+	Cholesterol content per serving, measured in milligrams.
+	22
+	sodium_mg_per_serving
+	Sodium content per serving, measured in milligrams.
+	23
+	potassium_mg_per_serving
+	Potassium content per serving, measured in milligrams.
+	24
+	calcium_mg_per_serving
+	Calcium content per serving, measured in milligrams.
+	25
+	iron_mg_per_serving
+	Iron content per serving, measured in milligrams.
+	26
+	magnesium_mg_per_serving
+	Magnesium content per serving, measured in milligrams.
+	27
+	phosphorus_mg_per_serving
+	Phosphorus content per serving, measured in milligrams.
+	28
+	zinc_mg_per_serving
+	Zinc content per serving, measured in milligrams.
+	29
+	vitamin_c_mg_per_serving
+	Vitamin C content per serving, measured in milligrams.
+	30
+	vitamin_a_ug_per_serving
+	Vitamin A content per serving, measured in micrograms (µg).
+	4. Total Nutritional Content of the Entire Recipe
+These columns represent the estimated nutritional content of the complete recipe, rather than a single serving.
+No.
+	Column Name
+	Description
+	31
+	protein_g_total
+	Total protein in the entire recipe, measured in grams.
+	32
+	fat_g_total
+	Total fat in the entire recipe, measured in grams.
+	33
+	carbs_g_total
+	Total carbohydrates in the entire recipe, measured in grams.
+	34
+	fiber_g_total
+	Total dietary fiber in the entire recipe, measured in grams.
+	35
+	sugars_g_total
+	Total sugars in the entire recipe, measured in grams.
+	36
+	saturated_fat_g_total
+	Total saturated fat in the entire recipe, measured in grams.
+	37
+	cholesterol_mg_total
+	Total cholesterol in the entire recipe, measured in milligrams.
+	38
+	sodium_mg_total
+	Total sodium in the entire recipe, measured in milligrams.
+	39
+	potassium_mg_total
+	Total potassium in the entire recipe, measured in milligrams.
+	40
+	calcium_mg_total
+	Total calcium in the entire recipe, measured in milligrams.
+	41
+	iron_mg_total
+	Total iron in the entire recipe, measured in milligrams.
+	42
+	magnesium_mg_total
+	Total magnesium in the entire recipe, measured in milligrams.
+	43
+	phosphorus_mg_total
+	Total phosphorus in the entire recipe, measured in milligrams.
+	44
+	zinc_mg_total
+	Total zinc in the entire recipe, measured in milligrams.
+	45
+	vitamin_c_mg_total
+	Total vitamin C in the entire recipe, measured in milligrams.
+	46
+	vitamin_a_ug_total
+	Total vitamin A in the entire recipe, measured in micrograms (µg).
+	5. Data Quality and Validation
+No.
+	Column Name
+	Description
+	47
+	calories_complete
+	Boolean flag indicating whether the calorie calculation is marked complete. A value of True means the calculation has no detected missing ingredient weights or calorie values according to the calculation pipeline; False means at least one such issue was detected.
+	48
+	check
+	Review flag for calorie estimates. It can identify unusually low or high calories per serving or missing serving information. An empty value means no listed check was triggered.
+	49
+	macro_check
+	Review flag for macronutrient consistency. Values such as ok and mismatch - review indicate whether the macro check passed or identified a discrepancy. The exact validation rule should be confirmed from the code that generated this column.
+	6. How These Columns Support the Recipe Recommendation Agent
+* Recipe discovery: RecipeName, Ingredients, Cuisine, Course, and Diet.
+* Cooking guidance: Instructions, PrepTimeInMins, CookTimeInMins, TotalTimeInMins, and URL.
+* Serving adjustments: Servings and the total nutritional columns.
+* Nutrition-based recommendations: calories_per_serving, protein, fat, carbohydrates, fiber, vitamins, and minerals per serving.
+* Data-quality filtering: calories_complete, check, and macro_check.
+Important Notes
+1. Nutritional values are estimates and should not automatically be treated as laboratory-verified measurements.
+2. The Ingredients column stores a list in one field. Matching ingredients against what a user has available may require ingredient parsing and normalization.
+3. calories_complete concerns the calorie calculation's detected completeness; it does not independently guarantee that the nutritional estimates are accurate.
+4. The file contains nutrition fields for protein, fat, carbohydrates, fiber, sugars, saturated fat, minerals, and vitamins A and C. It does not contain separate columns for every known nutrient.

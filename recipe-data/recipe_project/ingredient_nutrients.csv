@@ -1,0 +1,1127 @@
+﻿name,kcal_per_100g,protein_g_per_100g,fat_g_per_100g,carbs_g_per_100g,fiber_g_per_100g,sugars_g_per_100g,saturated_fat_g_per_100g,cholesterol_mg_per_100g,sodium_mg_per_100g,potassium_mg_per_100g,calcium_mg_per_100g,iron_mg_per_100g,magnesium_mg_per_100g,phosphorus_mg_per_100g,zinc_mg_per_100g,vitamin_c_mg_per_100g,vitamin_a_ug_per_100g,matched,score,data_type,query,fdc_id,total_g
+chicken,119.0,21.4,3.08,0.0,0.0,0.0,0.79,70.0,77.0,229.0,12.0,0.89,25.0,173.0,1.54,2.3,16.0,"Chicken, broilers or fryers, meat only, raw",0.79,SR Legacy,"chicken, broilers or fryers, meat only, raw",171052.0,815172.0
+watermelon,30.0,0.61,0.15,7.55,0.4,6.2,0.016,0.0,1.0,112.0,7.0,0.24,10.0,11.0,0.1,8.1,28.0,"Watermelon, raw",1.15,SR Legacy,watermelon,167765.0,274455.0
+coconut milk,197.0,2.02,21.3,2.81,,,18.9,0.0,13.0,220.0,18.0,3.3,46.0,96.0,0.56,1.0,0.0,"Nuts, coconut milk, canned (liquid expressed from grated meat and water)",0.73,SR Legacy,"nuts, coconut milk, canned",170173.0,245001.0
+milk,60.0,3.27,3.2,4.63,,4.81,1.86,12.0,38.0,150.0,123.0,0.0,11.9,101.0,0.42,,32.0,"Milk, whole, 3.25% milkfat, with added vitamin D",0.73,Foundation,"milk, whole, 3.25% milkfat",746782.0,221537.0
+water,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,221248.0
+onion,38.0,0.86,0.08,8.46,1.7,5.8,0.042,0.0,1.0,171.0,17.0,0.24,9.0,33.0,0.17,8.2,0.0,"Onions, raw",1.0,SR Legacy,"onions, raw",2709795.0,219949.0
+tomatoes,27.0,0.83,0.63,5.51,2.1,,,,6.0,260.0,11.0,0.33,11.9,28.0,0.2,27.2,,"Tomatoes, grape, raw",1.15,Foundation,tomatoes,321360.0,202292.0
+potatoes,103.0,1.99,3.39,16.26,2.1,0.96,0.443,0.0,147.0,435.0,8.0,0.38,23.0,54.0,0.37,15.1,0.0,Stewed potatoes,0.85,Survey (FNDDS),potatoes,2709554.0,171796.0
+onions,38.0,0.86,0.08,8.46,1.7,5.8,0.042,0.0,1.0,171.0,17.0,0.24,9.0,33.0,0.17,8.2,0.0,"Onions, raw",1.15,SR Legacy,onions,2709795.0,113757.0
+curd,50.0,4.23,0.087,8.08,,,,3.38,51.5,210.0,167.0,0.0,15.2,127.0,0.599,,,"Yogurt, plain, nonfat",0.92,Foundation,"yogurt, plain",2647437.0,102569.0
+tomato,18.0,0.88,0.2,3.89,1.2,2.63,0.028,0.0,5.0,237.0,10.0,0.27,11.0,24.0,0.17,13.7,42.0,"Tomatoes, red, ripe, raw, year round average",0.9,SR Legacy,"tomatoes, red, ripe, raw",170457.0,85987.0
+all purpose flour,364.0,10.3,0.98,76.3,2.7,0.27,0.155,0.0,2.0,107.0,15.0,1.17,22.0,108.0,0.7,0.0,0.0,"Wheat flour, white, all-purpose, unenriched",0.86,SR Legacy,"wheat flour, white, all-purpose",169761.0,71428.0
+sugar,385.0,0.0,0.32,99.6,,99.8,,,1.0,2.0,1.0,0.05,0.3,0.0,0.01,,,"Sugars, granulated",0.85,Foundation,"sugars, granulated",746784.0,69524.0
+whole wheat flour,332.0,9.61,1.95,74.5,13.1,1.02,0.43,0.0,3.0,394.0,33.0,3.71,117.0,323.0,2.96,0.0,0.0,"Wheat flour, whole-grain, soft wheat",0.91,SR Legacy,"wheat flour, whole-grain",168944.0,69485.0
+sunflower oil,900.0,0.0,100.0,0.0,0.0,0.0,8.99,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,Sunflower oil,0.83,Survey (FNDDS),"oil, sunflower",2710192.0,51169.0
+fresh coconut,354.0,3.33,33.49,15.23,9.0,6.23,29.698,0.0,20.0,356.0,14.0,2.43,32.0,113.0,1.1,3.3,0.0,"Coconut, fresh",0.85,Survey (FNDDS),fresh coconut,2707500.0,49087.0
+whole eggs,148.0,12.4,9.96,0.96,0.0,0.2,3.2,411.0,129.0,132.0,48.0,1.67,11.4,184.0,1.24,,180.0,"Eggs, Grade A, Large, egg whole",0.89,Foundation,whole eggs,748967.0,48725.0
+vegetable stock,495.0,4.72,26.56,59.2,7.8,6.9,1.824,0.0,329.0,1052.0,66.0,1.6,70.0,164.0,0.82,8.5,53.0,Vegetable chips,0.62,Survey (FNDDS),vegetable stock,2709447.0,48561.0
+mango,78.5,0.688,0.681,17.4,1.29,11.1,,,0.0,204.0,10.0,0.0,10.6,17.7,0.102,168.0,,"Mango, Ataulfo, peeled, raw",1.15,Foundation,mango,2710834.0,47721.0
+rice,365.0,7.13,0.66,80.0,1.3,0.12,0.18,0.0,5.0,115.0,28.0,4.31,25.0,115.0,1.09,0.0,0.0,"Rice, white, long-grain, regular, raw, enriched",0.75,SR Legacy,"rice, white, long-grain, regular, raw",168877.0,45640.0
+paneer,101.0,5.42,7.02,4.28,0.9,1.89,1.81,7.0,242.0,244.0,60.0,0.55,38.0,75.0,0.36,9.2,123.0,Palak Paneer,0.83,Survey (FNDDS),paneer,2709631.0,44540.0
+cauliflower,27.6,1.64,0.238,4.72,1.95,,,,20.0,274.0,20.4,0.334,14.2,39.7,0.234,67.1,,"Cauliflower, raw",1.15,Foundation,cauliflower,2685573.0,42340.0
+butter,900.0,0.0,100.0,0.0,0.0,0.0,60.0,300.0,0.0,,0.0,0.0,,,,0.0,,"Butter, Clarified butter (ghee)",1.1,SR Legacy,butter,171314.0,41922.0
+mutton,234.0,33.4,11.1,0.08,,,5.14,109.0,135.0,409.0,10.0,4.76,31.0,272.0,5.93,,,"Mutton, cooked, roasted (Navajo)",1.0,SR Legacy,mutton,167634.0,38888.0
+potato,58.0,2.57,0.1,12.4,2.5,,0.026,0.0,10.0,413.0,30.0,3.24,23.0,38.0,0.35,11.4,0.0,"Potatoes, raw, skin",1.03,SR Legacy,"potatoes, raw",170032.0,38705.0
+brinjal,25.0,0.98,0.18,5.88,3.0,3.53,0.034,0.0,2.0,229.0,9.0,0.23,14.0,24.0,0.16,2.2,1.0,"Eggplant, raw",1.15,SR Legacy,eggplant,2709785.0,37966.0
+button mushrooms,31.2,2.89,0.371,4.08,1.72,,,,6.44,373.0,5.46,0.227,10.2,93.0,0.511,,,"Mushrooms, white button",0.96,Foundation,button mushrooms,1999629.0,37726.0
+homemade tomato puree,38.0,1.65,0.21,8.98,1.9,4.83,0.029,0.0,202.0,439.0,18.0,1.78,23.0,40.0,0.36,10.6,26.0,"Tomato products, canned, puree, with salt added",0.68,SR Legacy,homemade tomato puree,170546.0,36735.0
+chicken breasts,134.0,14.6,7.65,1.79,0.0,0.43,2.48,39.0,883.0,324.0,6.0,0.32,17.0,121.0,0.65,0.0,0.0,"Chicken breast, roll, oven-roasted",0.83,SR Legacy,chicken breasts,174608.0,36600.0
+baby potatoes,57.0,1.1,0.1,13.2,1.5,4.05,0.021,0.0,22.0,263.0,16.0,0.37,13.0,24.0,0.21,9.9,322.0,"Baby Toddler sweet potatoes, Stage 1",0.82,Survey (FNDDS),baby potatoes,2710122.0,35086.0
+green bell pepper,22.9,0.715,0.106,4.78,0.942,,,,0.0,163.0,7.5,0.186,9.0,16.8,0.126,99.5,,"Peppers, bell, green, raw",0.73,Foundation,green bell pepper,2258588.0,34502.0
+carrots,44.0,0.87,0.24,9.68,2.9,4.75,0.028,0.0,75.0,258.0,36.0,0.12,12.0,35.0,0.2,4.2,762.0,"Carrots, raw",1.15,SR Legacy,carrots,2709660.0,33412.0
+basmati rice,333.0,8.89,0.0,84.4,2.2,0.0,0.0,0.0,0.0,,0.0,0.0,,,,0.0,,BASMATI RICE,1.0,Branded,basmati rice,2058567.0,32821.0
+broccoli,39.0,2.57,0.34,6.27,2.4,1.4,0.039,0.0,36.0,303.0,46.0,0.69,21.0,67.0,0.42,91.3,8.0,"Broccoli, raw",1.15,Foundation,broccoli,2709643.0,29745.0
+carrot,341.0,8.1,1.49,79.6,23.6,38.8,0.256,0.0,275.0,2540.0,212.0,3.93,118.0,346.0,1.57,14.6,3420.0,"Carrot, dehydrated",1.1,SR Legacy,carrot,170500.0,29163.0
+cabbage,25.0,1.28,0.1,5.8,2.5,3.2,0.034,0.0,18.0,170.0,40.0,0.47,12.0,26.0,0.18,36.6,5.0,"Cabbage, raw",1.15,SR Legacy,cabbage,169975.0,28667.0
+hung curd,82.0,7.23,0.24,12.8,0.5,10.3,0.037,4.0,32.0,128.0,90.0,0.15,,,,0.3,3.0,"Yogurt, Greek, Blueberry, CHOBANI",0.93,SR Legacy,greek yogurt,170914.0,27961.0
+ghee,876.0,0.28,99.5,0.0,0.0,0.0,61.9,256.0,2.0,5.0,4.0,0.0,0.0,3.0,0.01,0.0,840.0,"Butter oil, anhydrous",0.92,SR Legacy,"butter oil, anhydrous",173412.0,27444.0
+cucumber,10.0,0.59,0.16,2.16,0.7,1.38,0.078,0.0,2.0,136.0,14.0,0.22,12.0,21.0,0.17,3.2,4.0,"Cucumber, peeled, raw",1.15,SR Legacy,cucumber,169225.0,27068.0
+red bell pepper,31.3,0.896,0.126,6.65,1.16,,,,0.0,213.0,6.36,0.353,11.0,26.6,0.202,142.0,,"Peppers, bell, red, raw",0.76,Foundation,red bell pepper,2258590.0,25566.0
+garlic,143.0,6.62,0.38,28.2,2.7,1.0,0.089,0.0,17.0,401.0,181.0,1.7,25.0,153.0,1.16,10.0,0.0,"Garlic, raw",1.0,Foundation,"garlic, raw",2709786.0,25424.0
+tamarind water,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,25175.0
+jaggery,367.0,0.0,0.0,88.7,0.0,88.0,0.0,0.0,8.0,1210.0,83.0,10.0,,,,,,JAGGERY GUR,0.89,Branded,jaggery,2164542.0,25033.0
+green peas,79.0,5.62,0.0,12.4,4.5,3.37,0.0,0.0,11.0,,0.0,1.21,,,,6.7,,GREEN PEAS,1.0,Branded,green peas,1887997.0,23812.0
+ripe bananas,97.0,0.74,0.29,23.0,1.7,15.8,,,0.0,326.0,5.0,0.0,28.0,22.0,0.16,12.3,1.0,"Bananas, ripe and slightly ripe, raw",1.02,Foundation,ripe bananas,1105314.0,23460.0
+whole wheat brown bread,262.0,9.8,1.71,55.9,6.1,2.87,0.208,0.0,421.0,170.0,15.0,3.06,69.0,180.0,1.52,0.0,0.0,"Bread, pita, whole-wheat",0.65,SR Legacy,whole wheat brown bread,174916.0,22512.0
+arhar dal,,,,,,,,,,,,,,,,,,,0.0,,arhar dal,,22365.0
+fresh cream,44.0,3.29,0.73,8.41,6.8,,0.191,0.0,30.0,458.0,199.0,11.9,63.0,60.0,1.09,13.3,203.0,"Spearmint, fresh",0.55,SR Legacy,fresh cream,173475.0,22112.0
+gram flour,387.0,22.4,6.69,57.8,10.8,10.8,0.693,0.0,64.0,846.0,45.0,4.86,166.0,318.0,2.81,0.0,2.0,Chickpea flour (besan),0.99,SR Legacy,chickpea flour,174288.0,21310.0
+green beans,343.0,18.8,2.02,64.1,25.2,,0.221,0.0,18.0,1320.0,186.0,3.4,188.0,304.0,1.9,4.6,0.0,"Beans, french, mature seeds, raw",0.94,SR Legacy,french beans,173738.0,21100.0
+iceberg lettuce,17.1,0.742,0.074,3.37,,,,,16.1,139.0,14.2,0.033,6.31,19.2,0.173,,,"Lettuce, iceberg, raw",0.97,Foundation,iceberg lettuce,2346388.0,20605.0
+cooked rice,101.0,3.99,0.34,21.3,1.8,0.73,0.049,0.0,3.0,101.0,3.0,0.6,32.0,82.0,1.34,0.0,0.0,"Wild rice, cooked",0.9,SR Legacy,cooked rice,168897.0,19944.0
+green chillies,81.0,5.42,0.4,14.45,5.7,5.67,0.071,0.0,5.0,244.0,25.0,1.47,33.0,108.0,1.24,40.0,38.0,"Green peas, raw",0.63,Survey (FNDDS),green chillies,2709797.0,19847.0
+caster sugar,399.0,0.0,0.0,99.8,,99.2,,,3.0,29.0,12.0,0.37,2.0,1.0,0.03,,,"Sugar, turbinado",0.64,SR Legacy,caster sugar,170674.0,19630.0
+white urad dal,71.0,3.85,0.92,11.8,1.9,5.06,0.3,2.0,166.0,183.0,17.0,0.77,14.0,54.0,0.4,0.0,28.0,"Split pea soup, canned, reduced sodium, prepared with water or ready-to serve",0.86,SR Legacy,split,174534.0,19443.0
+bottle gourd,20.0,1.2,0.2,4.35,1.1,2.02,0.016,0.0,3.0,139.0,20.0,0.36,14.0,32.0,0.07,12.0,,"Gourd, dishcloth (towelgourd), raw",0.69,SR Legacy,bottle gourd,168414.0,19236.0
+kaddu,26.0,1.0,0.1,6.5,0.5,2.76,0.052,0.0,1.0,340.0,21.0,0.8,12.0,44.0,0.32,9.0,426.0,"Pumpkin, raw",1.15,SR Legacy,pumpkin,168448.0,19070.0
+chana dal,378.0,20.5,6.04,63.0,12.2,10.7,0.603,0.0,24.0,718.0,57.0,4.31,79.0,252.0,2.76,4.0,3.0,"Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",0.91,SR Legacy,"chickpeas, mature seeds, raw",173756.0,18684.0
+boneless chicken,106.0,22.5,1.93,0.0,,,0.349,72.7,65.8,330.0,3.94,0.354,26.2,215.0,0.654,,,"Chicken, breast, boneless, skinless, raw",0.95,Foundation,boneless chicken,2646170.0,17838.0
+extra virgin olive oil,800.0,0.0,93.3,0.0,,,13.3,,0.0,,,,,,,,,EXTRA VIRGIN OLIVE OIL,1.0,Branded,extra virgin olive oil,2624088.0,17773.0
+bhindi,33.0,1.93,0.19,7.45,3.2,1.48,0.026,0.0,7.0,299.0,82.0,0.62,57.0,61.0,0.58,23.0,36.0,"Okra, raw",1.15,SR Legacy,okra,169260.0,17772.0
+small brinjal,25.0,0.98,0.18,5.88,3.0,3.53,0.034,0.0,2.0,229.0,9.0,0.23,14.0,24.0,0.16,2.2,1.0,"Eggplant, raw",1.15,SR Legacy,eggplant,2709785.0,16800.0
+green zucchini,19.0,0.984,0.205,3.27,0.752,,,,0.0,226.0,20.8,0.194,15.3,32.9,0.26,15.0,,"Squash, summer, green, zucchini, includes skin, raw",0.75,Foundation,green zucchini,2685568.0,16604.0
+tofu,144.0,17.3,8.72,2.78,2.3,,1.26,0.0,14.0,237.0,683.0,2.66,58.0,190.0,1.57,0.2,,"Tofu, raw, firm, prepared with calcium sulfate",1.15,SR Legacy,tofu,172475.0,16281.0
+spinach,27.0,2.85,0.62,2.41,1.6,0.42,0.063,0.0,111.0,582.0,68.0,1.26,93.0,39.0,0.45,26.5,283.0,"Spinach, raw",1.15,SR Legacy,spinach,2709614.0,16090.0
+yellow moong dal,71.0,3.85,0.92,11.8,1.9,5.06,0.3,2.0,166.0,183.0,17.0,0.77,14.0,54.0,0.4,0.0,28.0,"Split pea soup, canned, reduced sodium, prepared with water or ready-to serve",0.86,SR Legacy,split,174534.0,16064.0
+sweet corn,86.0,3.22,1.18,19.0,2.7,3.22,0.182,0.0,15.0,270.0,2.0,0.52,37.0,89.0,0.45,6.8,0.0,"Corn, sweet, white, raw",0.94,SR Legacy,sweet corn,168538.0,15401.0
+kabuli chana,383.0,21.3,6.27,60.4,,,,,8.78,1070.0,111.0,5.09,135.0,353.0,3.12,,,"Chickpeas, (garbanzo beans, bengal gram), dry",0.72,Foundation,white chickpeas,2644282.0,15367.0
+prawns,73.0,13.6,0.0,0.91,0.0,0.0,0.0,127.0,173.0,84.0,55.0,0.0,,,,,,PERFECT PRAWNS,0.8,Branded,prawns,2426953.0,15161.0
+lukewarm water,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,15114.0
+lemon juice,22.0,0.35,0.24,6.9,0.3,2.52,0.04,0.0,1.0,103.0,6.0,0.08,6.0,8.0,0.05,38.7,0.0,"Lemon juice, raw",1.15,SR Legacy,lemon juice,167747.0,14400.0
+pineapple,60.0,0.46,0.21,14.09,0.9,11.42,0.009,0.0,0.0,137.0,12.0,0.05,13.0,5.0,0.11,58.6,3.0,"Pineapple, raw",1.15,Foundation,pineapple,2709260.0,13986.0
+rice flour,363.0,7.23,2.78,76.5,4.6,0.66,0.557,0.0,8.0,289.0,11.0,1.98,112.0,337.0,2.45,0.0,,"Rice flour, brown",1.1,SR Legacy,rice flour,168898.0,13831.0
+sweet potatoes,42.0,2.49,0.51,8.82,5.3,,0.111,0.0,6.0,508.0,78.0,0.97,70.0,81.0,,11.0,189.0,"Sweet potato leaves, raw",0.82,SR Legacy,sweet potatoes,169303.0,13565.0
+mooli/ mullangi,16.0,0.68,0.1,3.4,1.6,1.86,0.032,0.0,39.0,233.0,25.0,0.34,10.0,20.0,0.28,14.8,0.0,Radish,1.0,Survey (FNDDS),radish,2709803.0,13395.0
+spinach leaves,19.0,3.15,0.4,2.33,,,0.207,0.0,11.0,436.0,39.0,2.22,38.0,104.0,0.2,11.0,97.0,"Pumpkin leaves, raw",0.76,SR Legacy,spinach leaves,169272.0,13370.0
+idli dosa batter,47.0,1.75,0.39,7.02,1.2,0.0,0.0,0.0,470.0,,2.0,40.4,,,,0.0,,IDLY/DOSA QUINOA BATTER,0.69,Branded,idli dosa batter,596330.0,13200.0
+hot water,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,13091.0
+condensed milk,321.0,7.91,8.7,54.4,0.0,54.4,5.49,34.0,127.0,371.0,284.0,0.19,26.0,253.0,0.94,2.6,74.0,"Milk, canned, condensed, sweetened",0.82,SR Legacy,condensed milk,171275.0,12579.0
+apples,64.7,0.148,0.162,15.7,2.08,13.3,,,1.01,104.0,5.98,0.015,4.67,9.78,0.017,,,"Apples, fuji, with skin, raw",1.15,Foundation,apples,1750340.0,12264.0
+beetroot,500.0,10.7,25.0,57.1,10.7,35.7,10.7,0.0,357.0,1710.0,57.0,3.57,,,,,,"BEETROOT CHIPS, BEETROOT",0.86,Branded,beetroot,2321499.0,12057.0
+sooji,360.0,12.7,1.05,72.8,3.9,,0.15,0.0,1.0,186.0,17.0,4.36,47.0,136.0,1.05,0.0,0.0,"Semolina, enriched",1.1,SR Legacy,semolina,169715.0,11919.0
+heavy whipping cream,333.0,0.0,40.0,6.67,0.0,0.0,23.3,100.0,0.0,87.0,73.0,0.0,,,,,,HEAVY WHIPPING CREAM,1.0,Branded,heavy whipping cream,2642245.0,11884.0
+raw banana,97.0,0.74,0.28,22.71,1.7,15.8,0.112,0.0,0.0,326.0,5.0,0.0,28.0,22.0,0.16,12.0,1.0,"Banana, raw",0.93,Survey (FNDDS),raw banana,2709224.0,11562.0
+small onions,38.0,0.86,0.08,8.46,1.7,5.8,0.042,0.0,1.0,171.0,17.0,0.24,9.0,33.0,0.17,8.2,0.0,"Onions, raw",0.73,SR Legacy,small onions,2709795.0,11376.0
+pearl onions,50.0,0.7,2.59,6.49,1.4,2.81,0.675,2.0,129.0,98.0,27.0,0.33,8.0,2.0,0.09,4.9,11.0,"Onions, pearl, cooked",0.73,Survey (FNDDS),pearl onions,2709952.0,11253.0
+buttermilk,42.8,3.46,1.08,4.81,,,0.552,4.79,92.5,158.0,120.0,0.013,11.0,92.2,0.426,,,"Buttermilk, low fat",1.1,Foundation,buttermilk,2259792.0,11237.0
+dark chocolate,526.0,13.2,42.1,39.5,10.5,21.0,15.8,0.0,26.0,571.0,139.0,7.89,,,,,,DARK CHOCOLATE,1.0,Branded,dark chocolate,2460230.0,11006.0
+instant oats,362.0,11.9,6.9,69.5,10.0,1.5,1.35,0.0,220.0,366.0,351.0,24.7,128.0,423.0,2.51,0.0,772.0,"Cereals, oats, instant, fortified, plain, dry",0.65,SR Legacy,instant oats,171661.0,10867.0
+ginger,80.0,1.82,0.75,17.8,2.0,1.7,0.203,0.0,13.0,415.0,16.0,0.6,43.0,34.0,0.34,5.0,0.0,"Ginger root, raw",1.06,SR Legacy,"ginger root, raw",169231.0,10852.0
+shallots,72.0,2.5,0.1,16.8,3.2,7.87,0.017,0.0,12.0,334.0,37.0,1.2,21.0,60.0,0.4,8.0,0.0,"Shallots, raw",1.15,SR Legacy,shallots,170499.0,10776.0
+honey,304.0,0.3,0.0,82.4,0.2,82.1,0.0,0.0,4.0,52.0,6.0,0.42,2.0,4.0,0.22,0.5,0.0,Honey,1.1,SR Legacy,honey,169640.0,10580.0
+brown sugar,380.0,0.12,0.0,98.09,0.0,97.02,0.0,0.0,28.0,133.0,83.0,0.71,9.0,4.0,0.03,0.0,0.0,"Sugar, brown",0.81,Survey (FNDDS),brown sugar,2710260.0,10481.0
+green moong dal,356.0,11.1,3.04,71.1,4.05,,,,0.0,414.0,13.6,2.44,203.0,374.0,2.24,,,"Buckwheat, whole grain",0.81,Foundation,whole,2512378.0,10357.0
+karela,17.0,1.0,0.17,3.7,2.8,,,0.0,5.0,296.0,19.0,0.43,17.0,31.0,0.8,84.0,24.0,"Balsam-pear (bitter gourd), pods, raw",0.97,SR Legacy,bitter gourd,168393.0,10310.0
+vivatta maida,,,,,,,,,,,,,,,,,,,0.0,,vivatta maida,,10277.0
+idli rice,365.0,7.13,0.66,80.0,1.3,0.12,0.18,0.0,5.0,115.0,28.0,4.31,25.0,115.0,1.09,0.0,0.0,"Rice, white, long-grain, regular, raw, enriched",0.75,SR Legacy,"rice, white, long-grain, regular, raw",168877.0,10128.0
+whole wheat bread crumbs,262.0,9.8,1.71,55.9,6.1,2.87,0.208,0.0,421.0,170.0,15.0,3.06,69.0,180.0,1.52,0.0,0.0,"Bread, pita, whole-wheat",0.65,SR Legacy,whole wheat bread crumbs,174916.0,10034.0
+kala chana,383.0,21.3,6.27,60.4,,,,,8.78,1070.0,111.0,5.09,135.0,353.0,3.12,,,"Chickpeas, (garbanzo beans, bengal gram), dry",0.72,Foundation,brown chickpeas,2644282.0,9951.0
+strawberries,36.0,0.64,0.22,7.96,1.8,4.86,0.0,0.0,0.0,161.0,17.0,0.26,13.0,23.0,0.11,59.6,1.0,"Strawberries, raw",1.15,SR Legacy,strawberries,2709283.0,9899.0
+elephant yam,67.0,1.34,0.1,16.3,2.5,0.31,0.022,0.0,13.0,418.0,26.0,0.44,12.0,34.0,0.27,2.6,,"Mountain yam, hawaii, raw",0.65,SR Legacy,elephant yam,168432.0,9874.0
+coriander leaves,23.0,2.13,0.52,3.67,2.8,0.87,0.014,0.0,46.0,521.0,67.0,1.77,26.0,48.0,0.5,27.0,337.0,"Coriander (cilantro) leaves, raw",1.02,SR Legacy,coriander leaves,169997.0,9724.0
+apple,61.0,0.17,0.15,14.8,2.1,12.08,0.028,0.0,0.0,104.0,5.0,0.03,5.0,9.0,0.02,4.6,3.0,"Apple, raw",1.05,Survey (FNDDS),apple,2709215.0,9660.0
+poha,53.0,1.9,0.7,11.2,,,,0.0,,,9.0,1.0,,40.0,,11.0,36.0,"Groundcherries, (cape-gooseberries or poha), raw",0.76,SR Legacy,poha,173043.0,9382.0
+cashew nuts,565.0,17.4,38.9,36.3,4.1,,,,4.76,638.0,42.0,5.99,251.0,532.0,5.07,,,"Nuts, cashew nuts, raw",0.92,Foundation,cashew nuts,2515374.0,9029.0
+rajma,338.0,21.5,0.69,63.4,19.0,8.5,0.161,0.0,18.0,1720.0,81.0,7.51,224.0,385.0,2.83,0.0,0.0,"Lima beans, large, mature seeds, raw",0.77,SR Legacy,large kidney beans,174252.0,9021.0
+whole egg,143.0,12.6,9.51,0.72,0.0,0.37,3.13,372.0,142.0,138.0,56.0,1.75,12.0,198.0,1.29,0.0,160.0,"Egg, whole, raw, fresh",0.9,SR Legacy,whole egg,171287.0,8969.0
+chilled water,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,8791.0
+puffed rice,402.0,6.3,0.5,89.8,1.7,,0.13,0.0,3.0,113.0,6.0,31.7,25.0,98.0,1.03,0.0,0.0,"Cereals ready-to-eat, rice, puffed, fortified",0.73,SR Legacy,puffed rice,173912.0,8640.0
+badam,19.3,0.656,1.56,0.671,0.0,,,,59.2,49.3,158.0,0.125,8.25,19.1,0.077,,,"Almond milk, unsweetened, plain, refrigerated",0.95,Foundation,almond,2257045.0,8625.0
+spaghetti pasta,45.0,1.41,1.48,8.05,1.8,5.5,0.17,,419.0,319.0,27.0,0.78,18.5,34.0,0.2,,32.0,"Sauce, pasta, spaghetti/marinara, ready-to-serve",0.75,Foundation,spaghetti pasta,332282.0,8559.0
+green moong sprouts,43.0,3.38,0.3,8.95,3.8,2.2,0.062,0.0,25.0,389.0,42.0,1.4,23.0,69.0,0.42,85.0,38.0,"Brussels sprouts, raw",0.6,Foundation,green moong sprouts,2709772.0,8433.0
+britannia cream cheese,343.0,5.79,33.5,4.56,,,19.7,101.0,368.0,125.0,97.1,0.0,8.91,108.0,0.589,,,"Cream cheese, full fat, block",0.79,Foundation,britannia cream cheese,2346385.0,8402.0
+colocasia root,74.0,2.6,0.1,17.2,4.9,,0.03,0.0,40.0,556.0,45.0,1.16,23.0,100.0,0.39,44.0,0.0,"Lotus root, raw",0.73,SR Legacy,colocasia root,169250.0,8372.0
+mozzarella cheese,141.0,31.7,0.0,3.5,1.8,1.48,0.0,18.0,743.0,106.0,961.0,0.31,33.0,656.0,3.92,0.0,127.0,"Cheese, mozzarella, nonfat",0.86,SR Legacy,mozzarella cheese,169051.0,8184.0
+masoor dal,356.0,11.1,3.04,71.1,4.05,,,,0.0,414.0,13.6,2.44,203.0,374.0,2.24,,,"Buckwheat, whole grain",0.81,Foundation,whole,2512378.0,8049.0
+chicken stock,36.0,2.52,1.2,3.53,0.0,1.58,0.321,3.0,143.0,105.0,3.0,0.21,4.0,27.0,0.14,0.2,1.0,"Soup, stock, chicken, home-prepared",0.72,SR Legacy,chicken stock,172884.0,8040.0
+tindora,,,,,,,,,,,,,,,,,,,0.0,,tindora,,7904.0
+lemon,29.0,1.1,0.3,9.32,2.8,2.5,0.039,0.0,2.0,138.0,26.0,0.6,8.0,16.0,0.06,53.0,1.0,"Lemon, raw",1.05,Survey (FNDDS),lemon,2709168.0,7780.0
+avocado,223.0,1.81,20.3,8.32,,,,,0.0,576.0,14.5,0.613,32.8,42.4,0.46,0.0,,"Avocado, Hass, peeled, raw",1.15,Foundation,avocado,2710824.0,7720.0
+yellow bell pepper,30.8,0.819,0.121,6.6,1.07,,,,0.0,197.0,6.69,0.36,10.3,24.8,0.193,139.0,,"Peppers, bell, yellow, raw",0.72,Foundation,yellow bell pepper,2258589.0,7710.0
+methi leaves,23.0,2.46,0.33,4.02,,,0.091,0.0,20.0,611.0,215.0,2.32,55.0,50.0,0.9,43.3,146.0,"Amaranth leaves, raw",0.77,SR Legacy,methi leaves,168385.0,7375.0
+dates,277.0,1.81,0.15,75.0,6.7,66.5,,,1.0,696.0,64.0,0.9,54.0,62.0,0.44,0.0,7.0,"Dates, medjool",1.1,SR Legacy,dates,168191.0,7350.0
+ridge gourd,20.0,1.2,0.2,4.35,1.1,2.02,0.016,0.0,3.0,139.0,20.0,0.36,14.0,32.0,0.07,12.0,,"Gourd, dishcloth (towelgourd), raw",0.71,SR Legacy,ridge gourd,168414.0,7260.0
+mixed vegetables,32.0,0.8,0.0,6.4,0.8,2.4,0.0,0.0,232.0,,16.0,0.58,,,,2.9,,MIXED VEGETABLES,1.0,Branded,mixed vegetables,2101653.0,7200.0
+tomato puree,40.8,1.58,0.265,8.04,1.97,4.31,,,29.4,416.0,17.6,1.24,19.3,34.1,0.208,10.4,,"Tomato, puree, canned",0.93,Foundation,tomato puree,2685582.0,6620.0
+small potatoes,103.0,1.99,3.39,16.26,2.1,0.96,0.443,0.0,147.0,435.0,8.0,0.38,23.0,54.0,0.37,15.1,0.0,Stewed potatoes,0.59,Survey (FNDDS),small potatoes,2709554.0,6478.0
+sweet potato,101.0,1.98,0.2,23.2,1.7,5.45,0.041,0.0,75.0,210.0,30.0,1.33,24.0,52.0,0.21,5.2,435.0,"Sweet potato, canned, mashed",1.1,SR Legacy,sweet potato,169305.0,6463.0
+khoya,,,,,,,,,,,,,,,,,,,0.0,,khoya,,6410.0
+cherry tomatoes,27.0,0.83,0.63,5.51,2.1,,,,6.0,260.0,11.0,0.33,11.9,28.0,0.2,27.2,,"Tomatoes, grape, raw",0.75,Foundation,cherry tomatoes,321360.0,6375.0
+walnuts,730.0,14.6,69.7,10.9,5.21,,6.05,,0.0,424.0,88.3,2.24,142.0,365.0,2.76,,,"Nuts, walnuts, English, halves, raw",1.01,Foundation,walnuts,2346394.0,6334.0
+quinoa,368.0,14.1,6.07,64.2,7.0,,0.706,0.0,5.0,563.0,47.0,4.57,197.0,457.0,3.1,,1.0,"Quinoa, uncooked",1.1,SR Legacy,quinoa,168874.0,6334.0
+baby corn,435.0,6.8,12.6,73.7,3.4,24.2,2.7,4.0,9.0,425.0,83.0,2.9,30.0,189.0,0.8,1.5,117.0,"Babyfood, cookie, baby, fruit",0.64,SR Legacy,baby corn,171368.0,6328.0
+fresh orange juice,45.0,0.7,0.2,10.4,0.2,8.4,0.024,0.0,1.0,200.0,11.0,0.2,11.0,17.0,0.05,50.0,10.0,"Orange juice, raw (Includes foods for USDA's Food Distribution Program)",0.88,SR Legacy,fresh orange juice,169098.0,6320.0
+pomfret fish,124.0,20.0,4.24,0.0,0.0,,0.915,59.0,60.0,372.0,7.0,0.48,33.0,227.0,0.81,0.0,120.0,"Fish, bluefish, raw",0.65,SR Legacy,pomfret fish,171949.0,6300.0
+penne pasta,371.0,13.0,1.51,74.7,3.2,2.67,0.277,0.0,6.0,223.0,21.0,3.3,53.0,189.0,1.41,0.0,0.0,"Pasta, dry, enriched",0.66,SR Legacy,penne pasta,169736.0,6232.0
+mustard oil,884.0,0.0,100.0,0.0,0.0,,11.6,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"Oil, mustard",0.81,SR Legacy,mustard oil,172337.0,6101.0
+tortillas,218.0,5.7,2.85,44.6,6.3,0.88,0.453,0.0,45.0,186.0,81.0,1.23,72.0,314.0,1.31,0.0,0.0,"Tortillas, ready-to-bake or -fry, corn",1.1,SR Legacy,tortillas,175036.0,6090.0
+sun dried tomatoes,258.0,14.11,2.97,55.76,12.3,37.59,0.426,0.0,107.0,3427.0,110.0,9.09,194.0,356.0,1.99,39.2,44.0,Sun-dried tomatoes,0.97,Survey (FNDDS),sun dried tomatoes,2709727.0,5904.0
+raw peanuts,588.0,23.2,43.3,26.5,8.01,,,,1.49,636.0,49.1,1.55,180.0,380.0,2.78,,,"Peanuts, raw",1.04,Foundation,raw peanuts,2515376.0,5889.0
+black eyed beans,181.0,8.23,7.01,22.04,8.1,0.3,0.999,0.0,217.0,330.0,25.0,1.96,65.0,130.0,1.04,0.0,0.0,"Black beans, NFS",0.74,Survey (FNDDS),black eyed beans,2707359.0,5834.0
+icing sugar,399.0,0.0,0.0,99.8,,99.2,,,3.0,29.0,12.0,0.37,2.0,1.0,0.03,,,"Sugar, turbinado",0.66,SR Legacy,icing sugar,170674.0,5769.0
+roasted peanuts,579.0,28.0,49.0,17.4,8.9,,7.56,0.0,433.0,776.0,100.0,2.28,168.0,387.0,2.0,0.0,0.0,"Peanuts, spanish, oil-roasted, with salt",0.92,SR Legacy,roasted peanuts,172431.0,5654.0
+mango pulp,78.5,0.688,0.681,17.4,1.29,11.1,,,0.0,204.0,10.0,0.0,10.6,17.7,0.102,168.0,,"Mango, Ataulfo, peeled, raw",0.73,Foundation,mango pulp,2710834.0,5540.0
+red chilli powder,7500.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,0.0,0.0,,,,0.0,,CHILLI POWDER,0.77,Branded,red chilli powder,1958531.0,5540.0
+dessicated coconut,884.0,0.0,100.0,0.0,0.0,0.0,91.3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"Shortening confectionery, coconut (hydrogenated) and or palm kernel (hydrogenated)",0.56,SR Legacy,dessicated coconut,173568.0,5490.0
+cheese,307.0,16.09,23.06,8.85,0.0,6.24,12.931,78.0,1279.0,295.0,1375.0,0.95,34.0,768.0,2.21,0.0,270.0,"Cheese, processed cheese food",1.0,Survey (FNDDS),cheese,2705770.0,5256.0
+dry red chillies,370.0,8.56,3.44,76.2,4.2,,,,0.438,245.0,9.22,1.2,126.0,314.0,2.56,,,"Rice, red, unenriched, dry, raw",0.58,Foundation,dry red chillies,2710838.0,5227.0
+brown rice,162.0,6.4,4.54,24.29,3.9,0.28,0.652,0.0,213.0,345.0,53.0,2.23,51.0,102.0,1.02,0.0,0.0,Beans and brown rice,0.83,Survey (FNDDS),brown rice,2709033.0,5222.0
+yogurt,50.0,4.23,0.087,8.08,,,,3.38,51.5,210.0,167.0,0.0,15.2,127.0,0.599,,,"Yogurt, plain, nonfat",0.92,Foundation,"yogurt, plain",2647437.0,5219.0
+cucumbers,10.0,0.59,0.16,2.16,0.7,1.38,0.078,0.0,2.0,136.0,14.0,0.22,12.0,21.0,0.17,3.2,4.0,"Cucumber, peeled, raw",0.62,SR Legacy,cucumbers,169225.0,5200.0
+cumin seeds,375.0,17.8,22.3,44.2,10.5,2.25,1.54,0.0,168.0,1790.0,931.0,66.4,366.0,499.0,4.8,7.7,64.0,"Spices, cumin seed",0.85,SR Legacy,"spices, cumin seed",170923.0,5052.0
+capsicum,81.0,5.42,0.4,14.45,5.7,5.67,0.071,0.0,5.0,244.0,25.0,1.47,33.0,108.0,1.24,40.0,38.0,"Green peas, raw",0.88,Survey (FNDDS),green,2709797.0,5004.0
+black urad dal,71.0,3.85,0.92,11.8,1.9,5.06,0.3,2.0,166.0,183.0,17.0,0.77,14.0,54.0,0.4,0.0,28.0,"Split pea soup, canned, reduced sodium, prepared with water or ready-to serve",0.86,SR Legacy,split,174534.0,4961.0
+coriander seeds,23.0,2.13,0.52,3.67,2.8,0.87,0.014,0.0,46.0,521.0,67.0,1.77,26.0,48.0,0.5,27.0,337.0,"Coriander (cilantro) leaves, raw",0.66,SR Legacy,coriander seeds,169997.0,4946.0
+jackfruit raw,95.0,1.72,0.64,23.2,1.5,19.1,0.195,0.0,2.0,448.0,24.0,0.23,29.0,21.0,0.13,13.7,5.0,"Jackfruit, raw",1.06,SR Legacy,jackfruit raw,174687.0,4844.0
+foxtail millet,378.0,11.0,4.22,72.8,8.5,,0.723,0.0,5.0,195.0,8.0,3.01,114.0,285.0,1.68,0.0,0.0,"Millet, raw",0.7,SR Legacy,foxtail millet,169702.0,4708.0
+shrimps,,,,,,,,,,,,,,,,,,,0.0,,shrimps,,4574.0
+mint leaves,19.0,3.15,0.4,2.33,,,0.207,0.0,11.0,436.0,39.0,2.22,38.0,104.0,0.2,11.0,97.0,"Pumpkin leaves, raw",0.8,SR Legacy,mint leaves,169272.0,4526.0
+spring onion,32.0,1.83,0.19,7.34,2.6,2.33,0.032,0.0,16.0,276.0,72.0,1.48,20.0,37.0,0.39,18.8,50.0,"Onions, spring or scallions (includes tops and bulb), raw",0.68,SR Legacy,spring onion,170005.0,4504.0
+peaches,42.0,0.91,0.27,10.1,1.5,8.39,,,13.0,122.0,4.0,0.34,8.0,22.0,0.23,4.1,24.0,"Peaches, yellow, raw",1.15,Foundation,peaches,325430.0,4392.0
+red onion,44.0,0.94,0.1,9.93,2.2,5.76,,,1.0,197.0,17.0,0.24,11.4,41.0,0.17,8.1,,"Onions, red, raw",0.73,Foundation,red onion,790577.0,4374.0
+brinjals,,,,,,,,,,,,,,,,,,,0.0,,brinjals,,4200.0
+orange,50.0,0.92,0.14,11.78,2.2,8.96,0.015,0.0,4.0,174.0,42.0,0.22,10.0,18.0,0.09,56.2,11.0,"Orange, raw",1.05,Survey (FNDDS),orange,2709171.0,4196.0
+coconut,354.0,3.33,33.49,15.23,9.0,6.23,29.698,0.0,20.0,356.0,14.0,2.43,32.0,113.0,1.1,3.3,0.0,"Coconut, fresh",1.0,Survey (FNDDS),coconut,2707500.0,4188.0
+salt,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,38758.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,4180.0
+cheddar cheese,408.0,23.3,34.0,2.44,,0.33,19.2,100.0,654.0,77.0,707.0,0.16,26.8,458.0,3.67,,316.0,"Cheese, cheddar",0.9,Foundation,cheddar cheese,328637.0,4159.0
+gawar phali,103.0,6.12,3.76,13.2,3.3,1.65,1.13,17.0,423.0,365.0,47.0,3.43,45.0,154.0,2.0,1.7,17.0,"Chili with beans, canned",0.66,SR Legacy,cluster beans,175207.0,4072.0
+burger buns,286.0,14.6,14.8,23.7,1.0,4.49,6.84,45.0,602.0,178.0,93.0,2.5,24.0,143.0,2.4,0.2,,"BURGER KING, Cheeseburger",0.71,SR Legacy,burger buns,170329.0,4050.0
+sesame seeds,631.0,20.45,61.21,11.73,11.6,0.48,9.055,0.0,47.0,370.0,60.0,6.36,345.0,667.0,6.73,0.0,3.0,Sesame seeds,1.0,Survey (FNDDS),sesame seeds,2707586.0,4049.0
+ginger garlic paste,80.0,1.82,0.75,17.8,2.0,1.7,0.203,0.0,13.0,415.0,16.0,0.6,43.0,34.0,0.34,5.0,0.0,"Ginger root, raw",0.62,SR Legacy,ginger garlic paste,169231.0,4035.0
+fish fillet,195.0,18.16,10.08,8.27,0.3,0.14,3.198,60.0,240.0,312.0,22.0,0.8,25.0,250.0,0.44,0.0,17.0,"Fish fillet, fried as ingredient in sandwiches",1.0,Survey (FNDDS),fish fillet,2710784.0,4004.0
+idli,128.0,6.36,0.35,24.98,5.8,1.85,0.056,0.0,252.0,233.0,10.0,0.89,25.0,67.0,0.86,0.2,0.0,Idli,1.0,Survey (FNDDS),idli,2708346.0,4000.0
+tinda,20.0,1.2,0.2,4.35,1.1,2.02,0.016,0.0,3.0,139.0,20.0,0.36,14.0,32.0,0.07,12.0,,"Gourd, dishcloth (towelgourd), raw",0.71,SR Legacy,apple gourd,168414.0,3960.0
+green chutney,81.0,5.42,0.4,14.45,5.7,5.67,0.071,0.0,5.0,244.0,25.0,1.47,33.0,108.0,1.24,40.0,38.0,"Green peas, raw",0.6,Survey (FNDDS),green chutney,2709797.0,3805.0
+eggplants,25.0,0.98,0.18,5.88,3.0,3.53,0.034,0.0,2.0,229.0,9.0,0.23,14.0,24.0,0.16,2.2,1.0,"Eggplant, raw",0.62,SR Legacy,eggplants,2709785.0,3800.0
+ragi flour,363.0,7.23,2.78,76.5,4.6,0.66,0.557,0.0,8.0,289.0,11.0,1.98,112.0,337.0,2.45,0.0,,"Rice flour, brown",0.75,SR Legacy,ragi flour,168898.0,3795.0
+corn flour,376.0,7.56,4.34,76.7,7.04,,,,2.73,277.0,112.0,1.7,93.3,241.0,1.62,,,"Corn flour, masa harina, white or yellow, dry, raw",1.15,Foundation,corn flour,2710835.0,3782.0
+green chilli,81.0,5.42,0.4,14.45,5.7,5.67,0.071,0.0,5.0,244.0,25.0,1.47,33.0,108.0,1.24,40.0,38.0,"Green peas, raw",0.57,Survey (FNDDS),green chilli,2709797.0,3782.0
+pistachios,536.0,17.9,42.9,28.6,10.7,7.14,5.36,0.0,571.0,,71.0,3.86,,,,4.3,,PISTACHIOS,1.0,Branded,pistachios,2011443.0,3720.0
+turmeric powder,312.0,9.68,3.25,67.1,22.7,3.21,1.84,0.0,27.0,2080.0,168.0,55.0,208.0,299.0,4.5,0.7,0.0,"Spices, turmeric, ground",0.8,SR Legacy,"spices, turmeric, ground",172231.0,3707.0
+soy sauce,53.0,8.14,0.57,4.93,0.8,0.4,0.073,0.0,5493.0,435.0,33.0,1.45,74.0,166.0,0.87,0.0,0.0,Soy sauce,1.0,Survey (FNDDS),soy sauce,2707442.0,3701.0
+curry leaves,42.0,4.98,0.74,6.7,3.7,3.01,0.151,0.0,3.0,648.0,107.0,2.25,45.0,60.0,0.41,52.0,241.0,"Taro leaves, raw",0.75,SR Legacy,curry leaves,168487.0,3685.0
+parwal,,,,,,,,,,,,,,,,,,,0.0,,parwal,,3644.0
+pav buns,452.0,4.45,26.6,48.6,1.2,25.7,12.6,5.0,305.0,102.0,183.0,1.37,14.0,131.0,0.53,0.3,0.0,"Cinnamon buns, frosted (includes honey buns)",0.64,SR Legacy,pav buns,167940.0,3600.0
+tamarind,239.0,2.8,0.6,62.5,5.1,38.8,0.272,0.0,28.0,628.0,74.0,2.8,92.0,113.0,0.1,3.5,2.0,Tamarind,1.0,Survey (FNDDS),tamarind,2709269.0,3595.0
+raisins,299.0,3.3,0.25,79.32,4.5,65.18,0.094,0.0,26.0,744.0,62.0,1.79,36.0,98.0,0.36,2.3,0.0,Raisins,1.0,Survey (FNDDS),raisins,2709212.0,3592.0
+raw papaya,43.0,0.47,0.26,10.82,1.7,7.82,0.081,0.0,8.0,182.0,20.0,0.25,21.0,10.0,0.08,60.9,47.0,"Papaya, raw",0.93,Survey (FNDDS),raw papaya,2709246.0,3548.0
+mustard seeds,27.0,2.86,0.42,4.67,3.2,1.32,0.01,0.0,20.0,384.0,115.0,1.64,32.0,58.0,0.25,70.0,151.0,"Mustard greens, raw",0.81,SR Legacy,mustard seeds,2709606.0,3518.0
+tamarind paste,57.0,0.09,0.12,14.7,0.5,12.7,,0.0,7.0,27.0,10.0,0.75,4.0,2.0,0.02,7.1,0.0,"Tamarind nectar, canned",0.69,SR Legacy,tamarind paste,167786.0,3502.0
+basa fish,124.0,20.0,4.24,0.0,0.0,,0.915,59.0,60.0,372.0,7.0,0.48,33.0,227.0,0.81,0.0,120.0,"Fish, bluefish, raw",0.71,SR Legacy,basa fish,171949.0,3500.0
+horse gram dal,,,,,,,,,,,,,,,,,,,0.0,,horse gram dal,,3458.0
+coriander powder,298.0,12.4,17.8,55.0,41.9,,0.99,0.0,35.0,1270.0,709.0,16.3,330.0,409.0,4.7,21.0,0.0,"Spices, coriander seed",0.81,SR Legacy,"spices, coriander seed",170922.0,3453.0
+lemons,29.0,1.1,0.3,9.32,2.8,2.5,0.039,0.0,2.0,138.0,26.0,0.6,8.0,16.0,0.06,53.0,1.0,"Lemons, raw, without peel",1.15,SR Legacy,lemons,167746.0,3450.0
+avocados,167.0,1.96,15.4,8.64,6.8,0.3,2.13,0.0,8.0,507.0,13.0,0.61,29.0,54.0,0.68,8.8,7.0,"Avocados, raw, California",1.15,SR Legacy,avocados,171706.0,3400.0
+pointed gourd,20.0,1.2,0.2,4.35,1.1,2.02,0.016,0.0,3.0,139.0,20.0,0.36,14.0,32.0,0.07,12.0,,"Gourd, dishcloth (towelgourd), raw",0.68,SR Legacy,pointed gourd,168414.0,3366.0
+chocolate chips,480.0,4.2,30.0,63.9,5.9,54.5,17.75,0.0,11.0,365.0,32.0,3.13,115.0,132.0,1.62,0.0,0.0,Chocolate chips,1.0,Survey (FNDDS),chocolate chips,2710333.0,3318.0
+almond milk,19.3,0.656,1.56,0.671,0.0,,,,59.2,49.3,158.0,0.125,8.25,19.1,0.077,,,"Almond milk, unsweetened, plain, refrigerated",1.1,Foundation,almond milk,2257045.0,3317.0
+eggplant,25.0,0.98,0.18,5.88,3.0,3.53,0.034,0.0,2.0,229.0,9.0,0.23,14.0,24.0,0.16,2.2,1.0,"Eggplant, raw",1.15,SR Legacy,eggplant,2709785.0,3316.0
+cocoa powder,228.0,19.6,13.7,57.9,37.0,1.75,8.07,0.0,21.0,1524.0,128.0,13.86,499.0,734.0,6.81,0.0,0.0,"Cocoa powder, not reconstituted",1.0,Survey (FNDDS),cocoa powder,2705587.0,3313.0
+peanut butter,632.0,24.0,49.4,22.7,6.32,,8.42,,221.0,654.0,49.8,1.85,193.0,393.0,3.06,,,"Peanut butter, creamy",1.1,Foundation,peanut butter,2262072.0,3307.0
+okra,33.0,1.93,0.19,7.45,3.2,1.48,0.026,0.0,7.0,299.0,82.0,0.62,57.0,61.0,0.58,23.0,36.0,"Okra, raw",1.15,SR Legacy,okra,169260.0,3288.0
+soy milk,40.7,2.78,1.96,3.0,0.0,,,,39.4,118.0,155.0,0.367,17.5,46.0,0.264,,,"Soy milk, sweetened, plain, refrigerated",1.1,Foundation,soy milk,2257044.0,3229.0
+soy chunks,434.0,37.8,20.6,31.9,9.6,7.5,2.99,0.0,13.0,2520.0,206.0,6.37,429.0,494.0,3.92,0.0,6.0,"Soy flour, full-fat, raw",0.66,SR Legacy,soy chunks,174273.0,3221.0
+hakka noodles,471.0,10.9,21.2,63.6,6.7,0.0,6.74,0.0,866.0,103.0,0.0,6.43,19.0,98.0,0.81,0.0,0.0,"Noodles, chinese, chow mein",0.7,SR Legacy,hakka noodles,168905.0,3208.0
+sesame oil,884.0,0.0,100.0,0.0,0.0,0.0,14.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,Sesame oil,1.0,Survey (FNDDS),sesame oil,2710190.0,3179.0
+oil,,,94.5,,,,6.61,,,,,,,,,,,"Oil, canola",1.1,SR Legacy,oil,748278.0,3166.0
+parmesan cheese,370.0,40.0,5.0,40.0,0.0,1.5,3.11,20.0,1150.0,600.0,800.0,5.0,40.0,700.0,3.0,0.0,40.0,"Parmesan cheese topping, fat free",0.99,SR Legacy,parmesan cheese,172206.0,3159.0
+vellai poosanikai,20.0,1.2,0.2,4.35,1.1,2.02,0.016,0.0,3.0,139.0,20.0,0.36,14.0,32.0,0.07,12.0,,"Gourd, dishcloth (towelgourd), raw",0.76,SR Legacy,ash gourd,168414.0,3156.0
+homemade pizza and pasta sauce,48.0,1.59,0.79,7.94,1.6,4.76,0.0,0.0,413.0,441.0,21.0,0.63,,,,,,"HOMEMADE STYLE PIZZA SAUCE, HOMEMADE STYLE",0.66,Branded,homemade pizza and pasta sauce,2671550.0,3155.0
+makki ka atta,376.0,7.56,4.34,76.7,7.04,,,,2.73,277.0,112.0,1.7,93.3,241.0,1.62,,,"Corn flour, masa harina, white or yellow, dry, raw",0.84,Foundation,yellow corn meal flour,2710835.0,3126.0
+baguette,214.0,7.14,0.0,44.6,1.8,0.0,0.0,0.0,536.0,,36.0,2.57,,,,0.0,32.0,BAGUETTE,1.0,Branded,baguette,2629093.0,3125.0
+beetroots,,,,,,,,,,,,,,,,,,,0.0,,beetroots,,3121.0
+chicken legs,242.0,21.54,13.59,8.04,0.3,0.13,2.812,57.0,313.0,254.0,17.0,1.11,24.0,182.0,1.45,0.0,2.0,Mock chicken legs,0.91,Survey (FNDDS),chicken legs,2705911.0,3100.0
+wheat flour,332.0,9.61,1.95,74.5,13.1,1.02,0.43,0.0,3.0,394.0,33.0,3.71,117.0,323.0,2.96,0.0,0.0,"Wheat flour, whole-grain, soft wheat",1.1,SR Legacy,wheat flour,168944.0,3040.0
+kachri,10.0,0.59,0.16,2.16,0.7,1.38,0.078,0.0,2.0,136.0,14.0,0.22,12.0,21.0,0.17,3.2,4.0,"Cucumber, peeled, raw",0.78,SR Legacy,wild cucumber,169225.0,3000.0
+oranges,46.0,0.7,0.21,11.5,2.4,9.14,0.025,0.0,0.0,169.0,43.0,0.09,10.0,12.0,0.08,45.0,11.0,"Oranges, raw, Florida",1.15,SR Legacy,oranges,169918.0,2987.0
+drumstick,37.0,2.1,0.2,8.53,3.2,,0.033,0.0,42.0,461.0,30.0,0.36,45.0,50.0,0.45,141.0,4.0,"Drumstick pods, raw",1.04,SR Legacy,drumstick,170483.0,2980.0
+sour cream,,3.33,16.7,3.33,0.0,,11.7,,50.0,150.0,,0.0,,,,,,SOUR CREAM,1.0,Branded,sour cream,2386003.0,2954.0
+avarekalu / lilva beans,165.0,7.25,6.86,19.4,6.5,2.7,0.952,0.0,218.0,472.0,16.0,2.23,40.0,103.0,0.88,0.0,0.0,"Lima beans, NFS",0.68,Survey (FNDDS),lilva beans,2707368.0,2928.0
+avarekai,47.0,1.8,3.2,2.8,0.1,0.0,1.17,4.0,2.0,408.0,13.0,1.96,37.0,88.0,0.49,0.0,0.0,"Beans, liquid from stewed kidney beans",0.66,SR Legacy,broad beans,169885.0,2918.0
+fish,124.0,20.0,4.24,0.0,0.0,,0.915,59.0,60.0,372.0,7.0,0.48,33.0,227.0,0.81,0.0,120.0,"Fish, bluefish, raw",1.15,SR Legacy,fish,171949.0,2888.0
+ice cubes,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,2880.0
+aerated water,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,2840.0
+sweet chutney,246.0,0.33,0.06,60.6,1.0,42.68,0.009,0.0,802.0,68.0,19.0,0.43,4.0,17.0,0.05,7.7,0.0,Chutney,0.6,Survey (FNDDS),sweet chutney,2709309.0,2834.0
+coconut oil,895.0,0.0,99.1,0.84,0.0,0.0,82.5,0.0,0.0,0.0,1.0,0.05,0.0,0.0,0.02,0.0,0.0,Coconut oil,1.0,Survey (FNDDS),coconut oil,2710182.0,2820.0
+kiwi,65.1,1.01,0.64,13.8,2.13,8.56,,,2.28,302.0,24.4,0.037,14.8,27.6,0.455,58.8,,"Kiwifruit (kiwi), green, peeled, raw",0.85,Foundation,kiwi,2710831.0,2819.0
+bajra flour,361.0,10.3,1.84,78.3,7.1,0.8,0.386,0.0,11.0,224.0,37.0,4.71,97.0,303.0,2.06,0.6,1.0,Barley malt flour,0.71,SR Legacy,bajra flour,169740.0,2812.0
+basil leaves,42.0,4.98,0.74,6.7,3.7,3.01,0.151,0.0,3.0,648.0,107.0,2.25,45.0,60.0,0.41,52.0,241.0,"Taro leaves, raw",0.75,SR Legacy,basil leaves,168487.0,2811.0
+eggs,55.0,10.7,0.0,2.36,,,,,,,,,,,,,,"Eggs, Grade A, Large, egg white",1.1,Foundation,eggs,747997.0,2750.0
+jowar flour,404.0,14.7,9.12,65.7,6.5,0.8,1.61,0.0,19.0,371.0,55.0,4.0,144.0,452.0,3.2,0.0,0.0,"Oat flour, partially debranned",0.75,SR Legacy,jowar flour,169741.0,2745.0
+english cucumber,10.0,0.59,0.16,2.16,0.7,1.38,0.078,0.0,2.0,136.0,14.0,0.22,12.0,21.0,0.17,3.2,4.0,"Cucumber, peeled, raw",0.73,SR Legacy,english cucumber,169225.0,2744.0
+fenugreek,323.0,23.0,6.41,58.4,24.6,,1.46,0.0,67.0,770.0,176.0,33.5,191.0,296.0,2.5,3.0,3.0,"Spices, fenugreek seed",0.67,SR Legacy,fenugreek,171324.0,2738.0
+red yellow or green bell pepper,30.0,1.19,0.0,5.95,1.2,3.57,0.0,0.0,12.0,,0.0,0.0,,,,21.4,,"3 PEPPER & ONION GREEN BELL PEPPERS, RED BELL PEPPERS, YELLOW BELL PEPPERS BLEND, 3 PEPPER & ONION",0.75,Branded,red yellow or green bell pepper,2448111.0,2736.0
+mangalorean cucumber,56.0,13.0,0.4,0.0,,,,,,,30.0,0.6,,,,,,"Sea cucumber, yane (Alaska Native)",0.69,SR Legacy,mangalorean cucumber,167618.0,2724.0
+black beans,92.0,6.15,0.77,16.2,4.6,0.0,0.38,0.0,269.0,277.0,31.0,1.54,,,,,,BLACK BEANS,1.0,Branded,black beans,2668397.0,2698.0
+dosa rice,112.0,5.12,2.25,17.25,0.6,0.87,0.403,53.0,316.0,85.0,15.0,1.77,9.0,63.0,0.78,5.4,208.0,Dirty rice,0.57,Survey (FNDDS),dosa rice,2709078.0,2688.0
+chicken thighs,440.0,9.58,44.2,0.79,0.0,0.0,12.1,105.0,51.0,119.0,6.0,0.37,8.0,95.0,0.65,0.0,59.0,"Chicken, skin (drumsticks and thighs), raw",0.98,SR Legacy,chicken thighs,172855.0,2680.0
+spring onion greens,32.0,1.83,0.19,7.34,2.6,2.33,0.032,0.0,16.0,276.0,72.0,1.48,20.0,37.0,0.39,18.8,50.0,"Onions, spring or scallions (includes tops and bulb), raw",0.56,SR Legacy,spring onion greens,170005.0,2679.0
+amla,44.0,0.88,0.58,10.2,4.3,,0.038,0.0,1.0,198.0,25.0,0.31,10.0,27.0,0.12,27.7,15.0,"Gooseberries, raw",0.56,SR Legacy,gooseberry,173030.0,2670.0
+feta cheese,265.0,14.2,21.5,3.88,0.0,0.0,13.3,89.0,1140.0,62.0,493.0,0.65,19.0,337.0,2.88,0.0,125.0,"Cheese, feta",0.95,SR Legacy,feta cheese,173420.0,2650.0
+fresh figs,74.0,0.75,0.3,19.2,2.9,16.3,0.06,0.0,1.0,232.0,35.0,0.37,17.0,14.0,0.15,2.0,7.0,"Figs, raw",0.69,SR Legacy,fresh figs,173021.0,2636.0
+double cream,195.0,2.96,19.1,3.66,0.0,3.67,10.2,59.0,72.0,136.0,91.0,0.05,9.0,92.0,0.32,0.8,120.0,"Cream, fluid, light (coffee cream or table cream)",0.64,SR Legacy,double cream,170857.0,2634.0
+barnyard millet,378.0,11.0,4.22,72.8,8.5,,0.723,0.0,5.0,195.0,8.0,3.01,114.0,285.0,1.68,0.0,0.0,"Millet, raw",0.69,SR Legacy,barnyard millet,169702.0,2592.0
+suran,,,,,,,,,,,,,,,,,,,0.0,,suran,,2588.0
+yellow zucchini,35.0,1.0,0.28,7.44,0.8,6.94,0.07,0.0,951.0,217.0,15.0,0.31,15.0,32.0,0.27,12.6,8.0,"Zucchini, pickled",0.6,Survey (FNDDS),yellow zucchini,2710104.0,2568.0
+blanched tomatoes,27.0,0.83,0.63,5.51,2.1,,,,6.0,260.0,11.0,0.33,11.9,28.0,0.2,27.2,,"Tomatoes, grape, raw",0.72,Foundation,blanched tomatoes,321360.0,2560.0
+snake gourd,20.0,1.2,0.2,4.35,1.1,2.02,0.016,0.0,3.0,139.0,20.0,0.36,14.0,32.0,0.07,12.0,,"Gourd, dishcloth (towelgourd), raw",0.71,SR Legacy,snake gourd,168414.0,2532.0
+broken wheat,339.0,13.7,2.47,71.1,,,0.454,0.0,2.0,431.0,34.0,3.52,144.0,508.0,4.16,0.0,0.0,"Wheat, durum",0.64,SR Legacy,broken wheat,169721.0,2523.0
+dry coconut,415.0,0.9,10.0,83.5,4.0,64.0,10.0,0.0,1040.0,96.0,8.0,0.72,17.0,721.0,0.3,0.3,0.0,"Puddings, coconut cream, dry mix, instant",0.71,SR Legacy,dry coconut,168826.0,2522.0
+singhade,,,,,,,,,,,,,,,,,,,0.0,,singhade,,2500.0
+black rice,370.0,7.57,3.44,77.2,4.18,,,,0.0,256.0,14.4,1.12,113.0,307.0,1.72,,,"Rice, black, unenriched, raw",0.94,Foundation,black rice,2710825.0,2495.0
+papaya,206.0,0.14,0.55,55.8,1.5,52.2,0.268,,9.0,67.0,21.0,0.29,6.0,6.0,0.05,3.5,0.0,"Papaya, canned, heavy syrup, drained",1.1,SR Legacy,papaya,169927.0,2488.0
+rice noodles,364.0,5.95,0.56,80.2,1.6,0.12,0.153,0.0,182.0,30.0,18.0,0.7,12.0,153.0,0.74,0.0,0.0,"Rice noodles, dry",1.1,SR Legacy,rice noodles,169742.0,2486.0
+red yellow and green bell peppers,75.0,2.33,0.55,18.2,,,0.085,0.0,347.0,153.0,5.0,0.79,25.0,62.0,0.37,8.8,12.0,"Corn with red and green peppers, canned, solids and liquids",0.76,SR Legacy,red yellow and green bell peppers,169218.0,2469.0
+red matta rice,370.0,8.56,3.44,76.2,4.2,,,,0.438,245.0,9.22,1.2,126.0,314.0,2.56,,,"Rice, red, unenriched, dry, raw",0.71,Foundation,red matta rice,2710838.0,2460.0
+tomato ketchup,118.0,0.0,0.0,29.4,,23.5,,,941.0,,,,,,,,,TOMATO KETCHUP,1.0,Branded,tomato ketchup,2132173.0,2447.0
+green bell peppers,22.9,0.715,0.106,4.78,0.942,,,,0.0,163.0,7.5,0.186,9.0,16.8,0.126,99.5,,"Peppers, bell, green, raw",0.93,Foundation,green bell peppers,2258588.0,2424.0
+banana stem,346.0,3.89,1.81,88.3,9.9,47.3,0.698,0.0,3.0,1490.0,22.0,1.15,108.0,74.0,0.61,7.0,12.0,"Bananas, dehydrated, or banana powder",0.74,SR Legacy,banana stem,173945.0,2410.0
+poppy seeds,191.0,7.4,5.59,29.2,5.2,,1.51,0.0,25.0,941.0,36.0,3.67,54.0,175.0,0.9,6.6,13.0,"Seeds, breadfruit seeds, raw",0.71,SR Legacy,poppy seeds,170144.0,2383.0
+jowar seeds,191.0,7.4,5.59,29.2,5.2,,1.51,0.0,25.0,941.0,36.0,3.67,54.0,175.0,0.9,6.6,13.0,"Seeds, breadfruit seeds, raw",0.71,SR Legacy,jowar seeds,170144.0,2374.0
+red chilli sauce,30.0,0.62,0.91,4.87,0.5,1.83,0.111,0.0,547.0,101.0,7.0,0.67,6.0,11.0,0.09,0.3,36.0,"Enchilada sauce, red",0.69,Survey (FNDDS),red chilli sauce,2709741.0,2364.0
+turnips,28.0,0.9,0.1,6.43,1.8,3.8,0.011,0.0,67.0,191.0,30.0,0.3,11.0,27.0,0.27,21.0,0.0,"Turnips, raw",1.15,SR Legacy,turnips,170465.0,2364.0
+egg yolks,52.0,1.9,1.8,7.1,0.9,,0.61,63.0,33.0,35.0,24.0,0.51,3.0,40.0,0.29,0.7,41.0,"Babyfood, cereal, with egg yolks, junior",0.72,SR Legacy,egg yolks,171364.0,2350.0
+egg whites,132.0,11.27,8.51,2.56,0.0,0.93,3.318,15.0,371.0,153.0,117.0,0.12,13.0,84.0,0.4,0.0,55.0,"Egg white, omelet, scrambled, or fried, with cheese",0.72,Survey (FNDDS),egg whites,2707290.0,2350.0
+celery,17.0,0.49,0.16,3.32,1.6,1.34,0.042,0.0,97.0,265.0,46.0,0.0,11.0,22.0,0.09,3.1,22.0,"Celery, raw",1.15,Foundation,celery,2709778.0,2324.0
+small green brinjal,40.0,1.97,0.28,7.41,3.0,2.33,0.05,0.0,0.0,290.0,40.0,0.65,28.0,41.0,0.35,12.2,35.0,"Green beans, raw",0.63,Survey (FNDDS),green brinjal,2709769.0,2309.0
+dried figs,107.0,1.42,0.4,27.6,4.2,23.4,0.062,0.0,4.0,294.0,70.0,0.88,29.0,29.0,0.24,4.4,0.0,"Figs, dried, stewed",0.89,SR Legacy,dried figs,174666.0,2297.0
+arabic,286.0,10.7,0.0,53.6,7.1,0.0,0.0,0.0,446.0,,71.0,2.57,,,,0.0,,ARABIC PITA,0.85,Branded,arabic,2023393.0,2250.0
+garam masala powder,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3570.0,0.0,0.0,0.0,,,,,,GARAM MASALA POWDER,1.0,Branded,garam masala powder,2670737.0,2190.0
+sabudana,358.0,0.19,0.02,88.7,0.9,3.35,0.005,0.0,1.0,11.0,20.0,1.58,1.0,7.0,0.12,0.0,0.0,"Tapioca, pearl, dry",0.68,SR Legacy,tapioca pearls,169717.0,2160.0
+fresh pomegranate fruit kernels,54.0,0.15,0.29,13.1,0.1,12.6,0.077,0.0,9.0,214.0,11.0,0.1,7.0,11.0,0.09,0.1,0.0,"Pomegranate juice, bottled",0.62,SR Legacy,pomegranate fruit kernels,167787.0,2138.0
+drumstick leaves,64.0,9.4,1.4,8.28,2.0,,,0.0,9.0,337.0,185.0,4.0,42.0,112.0,0.6,51.7,378.0,"Drumstick leaves, raw",1.15,SR Legacy,drumstick leaves,168416.0,2126.0
+buckwheat flour,335.0,12.6,3.1,70.6,10.0,2.6,0.677,0.0,11.0,577.0,41.0,4.06,251.0,337.0,3.12,0.0,0.0,"Buckwheat flour, whole-groat",1.1,SR Legacy,buckwheat flour,170687.0,2125.0
+macaroni pasta,221.0,4.46,11.52,24.65,1.4,1.85,1.824,6.0,204.0,49.0,8.0,1.01,14.0,47.0,0.41,1.8,5.0,"Macaroni or pasta salad, made with mayonnaise",0.88,Survey (FNDDS),macaroni pasta,2708932.0,2122.0
+pumpkin,26.0,1.0,0.1,6.5,0.5,2.76,0.052,0.0,1.0,340.0,21.0,0.8,12.0,44.0,0.32,9.0,426.0,"Pumpkin, raw",1.15,SR Legacy,pumpkin,168448.0,2076.0
+vanilla ice cream,186.0,4.29,3.04,39.6,0.0,17.9,0.821,7.0,146.0,41.0,30.0,0.09,10.0,26.0,0.21,0.0,96.0,"Ice cream sandwich, made with light ice cream, vanilla",0.86,SR Legacy,vanilla ice cream,172229.0,2070.0
+button mushroom,39.8,2.18,0.449,6.76,3.14,,,,0.891,376.0,0.432,0.739,10.5,85.9,0.498,,,"Mushroom, beech",0.7,Foundation,button mushroom,2003603.0,2050.0
+semiya,331.0,0.1,0.1,82.3,3.9,17.4,0.014,0.0,4.0,3.0,55.0,1.81,2.0,20.0,4.24,0.0,2.0,"Vermicelli, made from soy",1.1,SR Legacy,vermicelli,169884.0,2038.0
+milk powder,396.0,50.0,12.0,22.0,2.0,4.0,1.087,10.0,250.0,840.0,1200.0,12.0,280.0,700.0,10.0,42.0,1050.0,"Nutritional powder mix, light (Muscle Milk)",0.77,Survey (FNDDS),milk powder,2710736.0,2024.0
+pasta,371.0,13.0,1.51,74.7,3.2,2.67,0.277,0.0,6.0,223.0,21.0,3.3,53.0,189.0,1.41,0.0,0.0,"Pasta, dry, enriched",1.1,SR Legacy,pasta,169736.0,2016.0
+del monte spaghetti pasta,,,,,,,,,,,,,,,,,,,0.0,,del monte spaghetti pasta,,1950.0
+roasted gram dal,343.0,21.7,1.49,62.8,15.0,,0.33,0.0,17.0,1390.0,130.0,5.23,183.0,367.0,2.76,0.0,1.0,"Pigeon peas (red gram), mature seeds, raw",0.58,SR Legacy,roasted gram dal,172436.0,1950.0
+cumin powder,302.0,12.9,0.44,74.7,16.5,43.9,0.062,0.0,134.0,1930.0,166.0,4.56,178.0,295.0,1.71,117.0,862.0,Tomato powder,0.67,SR Legacy,cumin powder,170461.0,1943.0
+bitter gourd,17.0,1.0,0.17,3.7,2.8,,,0.0,5.0,296.0,19.0,0.43,17.0,31.0,0.8,84.0,24.0,"Balsam-pear (bitter gourd), pods, raw",0.97,SR Legacy,bitter gourd,168393.0,1932.0
+oreo biscuits,263.0,6.1,5.6,47.4,,,1.37,0.0,670.0,456.0,17.0,2.75,30.0,236.0,0.6,0.0,0.0,"Biscuits, mixed grain, refrigerated dough",0.73,SR Legacy,oreo biscuits,172671.0,1927.0
+guava,68.0,2.55,0.95,14.32,5.4,8.92,0.272,0.0,2.0,417.0,18.0,0.26,22.0,40.0,0.23,228.3,31.0,"Guava, raw",1.05,Survey (FNDDS),guava,2709238.0,1926.0
+tender coconut water,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,1920.0
+white chocolate,539.0,5.87,32.09,59.24,0.2,59.0,19.412,21.0,90.0,286.0,199.0,0.24,12.0,176.0,0.74,0.5,9.0,White chocolate candy,0.92,Survey (FNDDS),white chocolate,2710339.0,1874.0
+peanuts,588.0,23.2,43.3,26.5,8.01,,,,1.49,636.0,49.1,1.55,180.0,380.0,2.78,,,"Peanuts, raw",1.15,Foundation,peanuts,2515376.0,1849.0
+marie biscuit,406.0,7.05,10.58,70.54,3.5,21.16,5.291,0.0,370.0,307.0,0.0,0.0,28.0,193.0,0.61,0.0,1.0,Marie biscuit,1.0,Survey (FNDDS),marie biscuit,2707971.0,1848.0
+purple cabbage,25.0,1.28,0.1,5.8,2.5,3.2,0.034,0.0,18.0,170.0,40.0,0.47,12.0,26.0,0.18,36.6,5.0,"Cabbage, raw",0.73,SR Legacy,purple cabbage,169975.0,1842.0
+tapioca root,358.0,0.19,0.02,88.7,0.9,3.35,0.005,0.0,1.0,11.0,20.0,1.58,1.0,7.0,0.12,0.0,0.0,"Tapioca, pearl, dry",0.72,SR Legacy,tapioca root,169717.0,1780.0
+ridge gourd skin,20.0,1.2,0.2,4.35,1.1,2.02,0.016,0.0,3.0,139.0,20.0,0.36,14.0,32.0,0.07,12.0,,"Gourd, dishcloth (towelgourd), raw",0.55,SR Legacy,ridge gourd skin,168414.0,1776.0
+tomato basil pasta sauce,71.0,2.22,0.71,13.9,0.9,4.0,0.167,6.0,381.0,192.0,13.0,0.91,14.0,39.0,0.38,0.0,36.0,"Pasta with tomato sauce, no meat, canned",0.73,SR Legacy,tomato basil pasta sauce,172100.0,1770.0
+cinnamon stick,415.0,6.92,20.97,48.38,2.4,1.03,4.547,10.0,414.0,100.0,80.0,2.75,23.0,110.0,0.75,0.0,35.0,"Cornmeal stick, Puerto Rican style",0.57,Survey (FNDDS),cinnamon stick,2708715.0,1764.0
+kaffir lime leaves,42.0,4.98,0.74,6.7,3.7,3.01,0.151,0.0,3.0,648.0,107.0,2.25,45.0,60.0,0.41,52.0,241.0,"Taro leaves, raw",0.63,SR Legacy,kaffir lime leaves,168487.0,1762.0
+amchur,389.0,0.1,0.2,99.1,0.0,95.45,0.0,0.0,38.0,6.0,4.0,0.44,1.0,5.0,0.0,0.3,0.0,"Strawberry beverage powder, dry mix, not reconstituted",0.62,Survey (FNDDS),dry mango powder,2705591.0,1748.0
+sugarcane juice,43.0,0.5,0.2,10.1,0.2,9.9,0.024,0.0,1.0,178.0,18.0,0.2,8.0,14.0,0.03,31.0,13.0,"Tangerine juice, raw",0.73,SR Legacy,sugarcane juice,169925.0,1720.0
+cranberries,46.0,0.46,0.13,11.97,3.6,4.27,0.008,0.0,2.0,80.0,8.0,0.23,6.0,11.0,0.09,14.0,3.0,"Cranberries, raw",1.15,SR Legacy,cranberries,2709279.0,1691.0
+tur dal,145.0,8.6,4.31,19.17,7.5,1.71,2.508,10.0,309.0,352.0,19.0,3.17,34.0,172.0,1.21,1.4,33.0,Dal,0.55,Survey (FNDDS),tur dal,2707427.0,1680.0
+ragi seeds,191.0,7.4,5.59,29.2,5.2,,1.51,0.0,25.0,941.0,36.0,3.67,54.0,175.0,0.9,6.6,13.0,"Seeds, breadfruit seeds, raw",0.73,SR Legacy,ragi seeds,170144.0,1680.0
+black pepper powder,0.0,0.0,0.0,125.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,50.0,,,,,,TURMERIC POWDER WITH BLACK PEPPER,0.73,Branded,black pepper powder,2398186.0,1678.0
+bok choy,20.3,1.02,0.234,3.51,1.26,,,,14.3,228.0,61.9,0.439,13.6,30.5,0.274,30.3,,"Cabbage, bok choy, raw",0.72,Foundation,bok choy,2685572.0,1668.0
+boondi,543.0,8.57,40.0,40.0,8.6,0.0,8.57,0.0,857.0,,,,,,,,,HALDIRAM'S BOONDI MASALA,0.7,Branded,boondi,510972.0,1663.0
+vanilla extract,288.0,0.06,0.06,12.6,0.0,12.6,0.01,0.0,9.0,148.0,11.0,0.12,12.0,6.0,0.11,0.0,0.0,Vanilla extract,1.1,SR Legacy,vanilla extract,173471.0,1662.0
+cottage cheese,62.0,10.6,0.0,3.54,0.0,2.65,0.0,4.0,354.0,,88.0,0.0,,,,0.0,,COTTAGE CHEESE,1.0,Branded,cottage cheese,2102157.0,1662.0
+oats flour,404.0,14.7,9.12,65.7,6.5,0.8,1.61,0.0,19.0,371.0,55.0,4.0,144.0,452.0,3.2,0.0,0.0,"Oat flour, partially debranned",0.82,SR Legacy,oats flour,169741.0,1660.0
+almond meal,337.0,49.2,2.39,35.9,,,0.268,0.0,3.0,2490.0,244.0,13.7,306.0,701.0,5.06,0.0,2.0,"Soy meal, defatted, raw",0.72,SR Legacy,almond meal,172445.0,1652.0
+blueberries,57.0,0.71,0.71,12.1,2.9,8.57,0.0,0.0,0.0,54.0,0.0,0.0,,,,2.6,,BLUEBERRIES,1.0,Branded,blueberries,2008856.0,1643.0
+whole black peppercorns,341.0,21.6,1.42,62.4,15.5,2.12,0.366,0.0,5.0,1480.0,123.0,5.02,171.0,352.0,3.65,0.0,0.0,"Beans, black, mature seeds, raw",0.58,SR Legacy,black peppercorns,173734.0,1641.0
+green amaranth leaves,23.0,2.46,0.33,4.02,,,0.091,0.0,20.0,611.0,215.0,2.32,55.0,50.0,0.9,43.3,146.0,"Amaranth leaves, raw",0.9,SR Legacy,green amaranth leaves,168385.0,1628.0
+pickled jalapenos,314.0,18.06,25.99,2.13,0.0,1.45,9.077,79.0,1067.0,308.0,12.0,1.28,19.0,144.0,2.39,0.0,22.0,Pickled sausage,0.59,Survey (FNDDS),pickled jalapenos,2706204.0,1625.0
+mustard greens,27.0,2.86,0.42,4.67,3.2,1.32,0.01,0.0,20.0,384.0,115.0,1.64,32.0,58.0,0.25,70.0,151.0,"Mustard greens, raw",1.15,SR Legacy,mustard greens,2709606.0,1624.0
+mixed nuts,610.0,19.59,53.82,20.9,7.4,4.53,7.591,0.0,313.0,601.0,93.0,2.76,196.0,389.0,3.18,0.4,1.0,"Mixed nuts, NFS",1.0,Survey (FNDDS),mixed nuts,2707504.0,1621.0
+pears,57.0,0.36,0.14,15.2,3.1,9.75,0.022,0.0,1.0,116.0,9.0,0.18,7.0,12.0,0.1,4.3,1.0,"Pears, raw",1.15,SR Legacy,pears,169118.0,1620.0
+broken raw rice,357.0,14.7,1.08,74.9,6.2,2.5,0.156,0.0,7.0,427.0,21.0,1.96,177.0,433.0,5.96,0.0,1.0,"Wild rice, raw",0.73,SR Legacy,broken raw rice,169726.0,1608.0
+moth dal,,,,,,,,,,,,,,,,,,,0.0,,moth dal,,1565.0
+vinegar,88.0,0.49,0.0,17.0,,15.0,0.0,,23.0,112.0,27.0,0.72,12.0,19.0,0.08,0.0,0.0,"Vinegar, balsamic",1.1,SR Legacy,vinegar,172241.0,1561.0
+whole wheat flour tortilla,332.0,9.61,1.95,74.5,13.1,1.02,0.43,0.0,3.0,394.0,33.0,3.71,117.0,323.0,2.96,0.0,0.0,"Wheat flour, whole-grain, soft wheat",0.77,SR Legacy,whole wheat flour tortilla,168944.0,1560.0
+banana leaf,346.0,3.89,1.81,88.3,9.9,47.3,0.698,0.0,3.0,1490.0,22.0,1.15,108.0,74.0,0.61,7.0,12.0,"Bananas, dehydrated, or banana powder",0.68,SR Legacy,banana leaf,173945.0,1560.0
+classic mayonnaise,322.0,5.95,31.8,3.06,1.1,0.85,2.92,0.0,773.0,66.0,53.0,0.27,52.0,49.0,0.4,0.0,2.0,"Mayonnaise, made with tofu",0.71,SR Legacy,classic mayonnaise,167695.0,1554.0
+chenna,103.0,11.6,4.22,4.6,,,2.6,18.0,350.0,124.0,88.3,0.0,9.19,154.0,0.454,,,"Cottage cheese, full fat, large or small curd",0.81,Foundation,homemade cottage cheese,2346384.0,1548.0
+soybeans,147.0,13.0,6.8,11.0,4.2,,0.786,0.0,15.0,620.0,197.0,3.55,65.0,194.0,0.99,29.0,9.0,"Soybeans, green, raw",1.15,SR Legacy,soybeans,169282.0,1517.0
+sardine fish,208.0,24.6,11.4,0.0,0.0,0.0,1.53,142.0,307.0,397.0,382.0,2.92,39.0,490.0,1.31,0.0,32.0,"Fish, sardine, Atlantic, canned in oil, drained solids with bone",0.85,SR Legacy,sardine fish,175139.0,1500.0
+raw mango,78.5,0.688,0.681,17.4,1.29,11.1,,,0.0,204.0,10.0,0.0,10.6,17.7,0.102,168.0,,"Mango, Ataulfo, peeled, raw",1.01,Foundation,raw mango,2710834.0,1483.0
+muesli,392.0,9.6,7.9,62.9,7.1,31.4,,,200.0,,,,,,,,,MUESLI,1.0,Branded,muesli,474366.0,1475.0
+couscous,376.0,12.8,0.64,77.4,5.0,,0.117,0.0,10.0,166.0,24.0,1.08,44.0,170.0,0.83,0.0,0.0,"Couscous, dry",1.1,SR Legacy,couscous,169699.0,1456.0
+leek,61.0,1.5,0.3,14.2,1.8,3.9,0.04,0.0,20.0,180.0,59.0,2.1,28.0,35.0,0.12,12.0,83.0,"Leeks, (bulb and lower leaf-portion), raw",0.59,SR Legacy,leek,169246.0,1443.0
+digestive biscuit,406.0,7.05,10.58,70.54,3.5,21.16,5.291,0.0,370.0,307.0,0.0,0.0,28.0,193.0,0.61,0.0,1.0,Marie biscuit,0.58,Survey (FNDDS),digestive biscuit,2707971.0,1441.0
+britannia cheese block,343.0,5.79,33.5,4.56,,,19.7,101.0,368.0,125.0,97.1,0.0,8.91,108.0,0.589,,,"Cream cheese, full fat, block",0.7,Foundation,britannia cheese block,2346385.0,1425.0
+long green brinjal,,,,,,,,,,,,,,,,,,,0.0,,long green brinjal,,1400.0
+mascarpone cheese,390.0,25.0,32.0,1.0,0.0,1.0,5.815,15.0,670.0,55.0,705.0,0.7,30.0,530.0,3.0,0.0,115.0,Imitation cheese,0.58,Survey (FNDDS),mascarpone cheese,2705777.0,1398.0
+black olives,116.0,0.84,10.9,6.04,1.6,0.0,2.279,0.0,735.0,8.0,88.0,6.28,4.0,3.0,0.22,0.9,17.0,"Olives, black",0.83,Survey (FNDDS),black olives,2710090.0,1398.0
+red cabbage,34.0,1.24,0.21,6.79,2.1,3.83,0.021,0.0,12.0,269.0,31.0,0.0,13.0,36.0,0.24,53.9,56.0,"Cabbage, red, raw",1.04,Foundation,red cabbage,2709775.0,1395.0
+black gram,279.0,0.04,0.14,21.21,0.0,17.36,0.048,0.0,4.0,15.0,0.0,0.05,1.0,5.0,0.04,0.0,0.0,Black Russian,0.6,Survey (FNDDS),black gram,2710672.0,1386.0
+bean sprouts,30.0,3.04,0.18,5.94,1.8,4.13,0.046,0.0,6.0,149.0,13.0,0.91,21.0,54.0,0.41,13.2,1.0,"Bean sprouts, raw",1.05,Survey (FNDDS),bean sprouts,2709768.0,1385.0
+rice vermicelli noodles,359.0,10.4,1.37,76.3,1.2,1.53,0.307,1.0,1300.0,188.0,83.0,2.44,32.0,154.0,1.01,4.1,4.0,"Rice and vermicelli mix, rice pilaf flavor, unprepared",0.78,SR Legacy,rice vermicelli noodles,168951.0,1380.0
+pani puris,,,,,,,,,,,,,,,,,,,0.0,,pani puris,,1376.0
+fennel seeds,26.9,0.922,0.14,5.49,2.05,3.2,,,49.0,332.0,41.3,0.0,15.0,33.4,0.141,14.7,,"Fennel, bulb, raw",0.73,Foundation,fennel seeds,2747655.0,1346.0
+conchiglie pasta,371.0,13.0,1.51,74.7,3.2,2.67,0.277,0.0,6.0,223.0,21.0,3.3,53.0,189.0,1.41,0.0,0.0,"Pasta, dry, enriched",0.59,SR Legacy,conchiglie pasta,169736.0,1345.0
+red wine,85.0,0.07,0.0,2.61,0.0,0.62,0.0,0.0,4.0,127.0,8.0,0.46,12.0,23.0,0.14,0.0,0.0,"Wine, red",0.83,Survey (FNDDS),red wine,2710688.0,1327.0
+lamb,193.0,20.3,12.4,0.0,0.0,0.0,4.85,63.0,57.0,281.0,4.0,1.04,18.0,156.0,2.75,0.0,8.0,"Lamb, New Zealand, imported, ground lamb, raw",1.15,SR Legacy,lamb,172617.0,1300.0
+shark fish,130.0,21.0,4.51,0.0,0.0,0.0,0.925,51.0,79.0,160.0,34.0,0.84,49.0,210.0,0.43,0.0,70.0,"Fish, shark, mixed species, raw",0.94,SR Legacy,shark fish,173697.0,1300.0
+jasmine rice,356.0,6.67,0.0,80.0,0.0,0.0,0.0,0.0,0.0,,0.0,0.0,,,,0.0,,JASMINE RICE,1.0,Branded,jasmine rice,1937210.0,1296.0
+chow chow,43.0,1.34,1.68,5.74,1.2,2.63,0.293,0.0,344.0,136.0,25.0,0.42,9.0,30.0,0.19,7.2,13.0,"Chow mein or chop suey, meatless, no noodles",0.76,Survey (FNDDS),chow chow,2710064.0,1272.0
+custard apple,101.0,1.7,0.6,25.2,2.4,,0.231,0.0,4.0,382.0,30.0,0.71,18.0,21.0,,19.2,2.0,"Custard-apple, (bullock's-heart), raw",1.11,SR Legacy,custard apple,171725.0,1260.0
+arborio rice,356.0,6.67,0.0,22.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,,ARBORIO RICE,1.0,Branded,arborio rice,2394709.0,1248.0
+dry red chilli,370.0,8.56,3.44,76.2,4.2,,,,0.438,245.0,9.22,1.2,126.0,314.0,2.56,,,"Rice, red, unenriched, dry, raw",0.59,Foundation,dry red chilli,2710838.0,1220.0
+nendra pazham banana,81.0,0.97,6.87,5.61,2.5,0.0,0.909,0.0,735.0,9.0,94.0,3.32,4.0,3.0,0.22,1.5,17.0,"Olives, ripe, canned (jumbo-super colossal)",0.8,SR Legacy,ripe,169095.0,1200.0
+dry green mango,,,,,,,,,,,,,,,,,,,0.0,,dry green mango,,1200.0
+green chawli beans,40.0,1.97,0.28,7.41,3.0,2.33,0.05,0.0,0.0,290.0,40.0,0.65,28.0,41.0,0.35,12.2,35.0,"Green beans, raw",0.76,Survey (FNDDS),green chawli beans,2709769.0,1200.0
+egg noodles,384.0,14.2,4.44,71.3,3.3,1.88,1.18,84.0,21.0,244.0,35.0,4.01,58.0,241.0,1.92,0.0,17.0,"Noodles, egg, dry, enriched",0.99,SR Legacy,egg noodles,169731.0,1196.0
+idli dosa mixture,,,,,,,,,,,,,,,,,,,0.0,,idli dosa mixture,,1176.0
+methi seeds,191.0,7.4,5.59,29.2,5.2,,1.51,0.0,25.0,941.0,36.0,3.67,54.0,175.0,0.9,6.6,13.0,"Seeds, breadfruit seeds, raw",0.71,SR Legacy,methi seeds,170144.0,1171.0
+govind bhog rice,,,,,,,,,,,,,,,,,,,0.0,,govind bhog rice,,1170.0
+banana flower,27.0,1.28,0.04,6.73,,,,0.0,15.0,184.0,19.0,0.84,12.0,30.0,,73.0,0.0,"Sesbania flower, raw",0.79,SR Legacy,banana flower,168459.0,1164.0
+britannia cheese spread,245.0,16.2,18.5,2.28,0.0,,8.62,61.0,1200.0,162.0,217.0,0.76,18.0,495.0,2.25,0.0,91.0,Ham and cheese spread,0.8,SR Legacy,britannia cheese spread,171629.0,1150.0
+salted butter,717.0,0.85,81.1,0.06,0.0,0.06,51.4,215.0,643.0,24.0,24.0,0.02,2.0,24.0,0.09,0.0,684.0,"Butter, salted",0.92,SR Legacy,salted butter,173410.0,1149.0
+ricotta cheese,157.0,7.81,11.0,6.86,,,6.97,48.0,105.0,230.0,224.0,0.1,19.7,162.0,0.56,,127.0,"Cheese, ricotta, whole milk",0.9,Foundation,ricotta cheese,746766.0,1143.0
+pomegranate juice,54.0,0.15,0.29,13.1,0.1,12.6,0.077,0.0,9.0,214.0,11.0,0.1,7.0,11.0,0.09,0.1,0.0,"Pomegranate juice, bottled",1.1,SR Legacy,pomegranate juice,167787.0,1140.0
+jackfruit ripe,95.0,1.72,0.64,23.2,1.5,19.1,0.195,0.0,2.0,448.0,24.0,0.23,29.0,21.0,0.13,13.7,5.0,"Jackfruit, raw",0.79,SR Legacy,jackfruit ripe,174687.0,1140.0
+rolled oats or instant oats,68.0,2.37,1.36,11.7,1.7,0.46,0.226,0.0,49.0,61.0,80.0,5.96,26.0,77.0,0.62,0.0,130.0,"Cereals, oats, instant, fortified, plain, prepared with water (boiling water added or microwaved)",0.56,SR Legacy,rolled oats or instant oats,171662.0,1130.0
+chocolate ice cream,187.0,5.0,7.19,25.7,0.8,24.71,4.38,28.0,71.0,170.0,159.0,0.69,20.0,83.0,0.43,1.2,71.0,"Ice cream, soft serve, chocolate",0.92,SR Legacy,chocolate ice cream,2705635.0,1125.0
+del monte farfalle pasta,,,,,,,,,,,,,,,,,,,0.0,,del monte farfalle pasta,,1124.0
+kale,35.0,2.92,1.49,4.42,4.1,0.99,0.178,0.0,53.0,348.0,254.0,1.6,33.0,55.0,0.39,93.4,241.0,"Kale, raw",1.15,SR Legacy,kale,168421.0,1116.0
+palm jaggery,115.0,2.7,0.2,25.6,1.5,17.2,0.046,0.0,14.0,1810.0,18.0,1.69,10.0,140.0,3.73,8.0,3.0,"Hearts of palm, raw",0.55,SR Legacy,palm jaggery,167714.0,1110.0
+spirali pasta,371.0,13.0,1.51,74.7,3.2,2.67,0.277,0.0,6.0,223.0,21.0,3.3,53.0,189.0,1.41,0.0,0.0,"Pasta, dry, enriched",0.63,SR Legacy,spirali pasta,169736.0,1109.0
+del monte whole corn kernels,84.6,2.79,1.63,14.7,2.43,7.37,,,0.0,237.0,0.656,0.388,25.8,75.5,0.556,,,"Corn, sweet, yellow and white kernels,  fresh, raw",0.55,Foundation,del monte corn kernels,2710826.0,1108.0
+pasta fusilli,371.0,13.0,1.51,74.7,3.2,2.67,0.277,0.0,6.0,223.0,21.0,3.3,53.0,189.0,1.41,0.0,0.0,"Pasta, dry, enriched",0.63,SR Legacy,pasta fusilli,169736.0,1080.0
+tomato salsa,16.0,0.79,0.25,3.47,1.9,2.55,0.034,0.0,115.0,191.0,33.0,0.57,10.0,17.0,0.12,12.6,20.0,"Tomatoes, red, ripe, canned, packed in tomato juice",0.7,SR Legacy,tomato salsa,170051.0,1079.0
+wheat noodles,364.0,5.95,0.56,80.2,1.6,0.12,0.153,0.0,182.0,30.0,18.0,0.7,12.0,153.0,0.74,0.0,0.0,"Rice noodles, dry",0.71,SR Legacy,wheat noodles,169742.0,1072.0
+apricots,48.0,1.4,0.39,11.1,2.0,9.24,0.027,0.0,1.0,259.0,13.0,0.39,10.0,23.0,0.2,10.0,96.0,"Apricots, raw",1.15,SR Legacy,apricots,171697.0,1069.0
+fresh green chickpeas,383.0,21.3,6.27,60.4,,,,,8.78,1070.0,111.0,5.09,135.0,353.0,3.12,,,"Chickpeas, (garbanzo beans, bengal gram), dry",0.57,Foundation,fresh green chickpeas,2644282.0,1068.0
+dill leaves,64.0,9.4,1.4,8.28,2.0,,,0.0,9.0,337.0,185.0,4.0,42.0,112.0,0.6,51.7,378.0,"Drumstick leaves, raw",0.73,SR Legacy,dill leaves,168416.0,1064.0
+bajra,191.0,7.4,5.59,29.2,5.2,,1.51,0.0,25.0,941.0,36.0,3.67,54.0,175.0,0.9,6.6,13.0,"Seeds, breadfruit seeds, raw",1.15,SR Legacy,seeds,170144.0,1060.0
+green seedless grapes,80.1,0.899,0.232,18.6,,16.1,,,3.17,218.0,9.9,0.199,7.12,22.0,0.027,3.02,,"Grapes, green, seedless, raw",0.87,Foundation,green seedless grapes,2346413.0,1060.0
+mustard,61.0,4.25,3.38,5.3,4.3,1.42,0.252,,1100.0,150.0,63.0,1.59,47.7,108.0,0.64,0.4,4.0,"Mustard, prepared, yellow",1.1,Foundation,mustard,326698.0,1059.0
+lemongrass,44.0,1.3,1.06,8.2,1.5,4.4,0.35,0.0,145.0,,23.0,0.0,,,,0.0,,"SMART SOUP, Vietnamese Carrot Lemongrass",0.7,SR Legacy,lemongrass,171184.0,1058.0
+roasted tomato pasta sauce,71.0,2.22,0.71,13.9,0.9,4.0,0.167,6.0,381.0,192.0,13.0,0.91,14.0,39.0,0.38,0.0,36.0,"Pasta with tomato sauce, no meat, canned",0.8,SR Legacy,roasted tomato pasta sauce,172100.0,1055.0
+egg white,132.0,11.27,8.51,2.56,0.0,0.93,3.318,15.0,371.0,153.0,117.0,0.12,13.0,84.0,0.4,0.0,55.0,"Egg white, omelet, scrambled, or fried, with cheese",1.0,Survey (FNDDS),egg white,2707290.0,1050.0
+aloo tikki,58.0,2.57,0.1,12.4,2.5,,0.026,0.0,10.0,413.0,30.0,3.24,23.0,38.0,0.35,11.4,0.0,"Potatoes, raw, skin",1.03,SR Legacy,"potatoes, raw",170032.0,1050.0
+mutton kheema,234.0,33.4,11.1,0.08,,,5.14,109.0,135.0,409.0,10.0,4.76,31.0,272.0,5.93,,,"Mutton, cooked, roasted (Navajo)",0.57,SR Legacy,mutton kheema,167634.0,1050.0
+sev,,,,,,,,,,,,,,,,,,,0.0,,sev,,1034.0
+gingelly oil,902.0,0.0,100.0,0.0,0.0,,21.3,766.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"Fish oil, herring",0.6,SR Legacy,gingelly oil,172340.0,1031.0
+apple juice,46.0,0.1,0.13,11.3,0.2,9.62,0.022,0.0,4.0,101.0,8.0,0.12,5.0,7.0,0.02,38.5,0.0,"Apple juice, canned or bottled, unsweetened, with added ascorbic acid",1.1,SR Legacy,apple juice,167771.0,1030.0
+dark chocolate chips,480.0,4.2,30.0,63.9,5.9,54.5,17.75,0.0,11.0,365.0,32.0,3.13,115.0,132.0,1.62,0.0,0.0,Chocolate chips,0.76,Survey (FNDDS),dark chocolate chips,2710333.0,1014.0
+rolled oats,382.0,13.5,5.89,68.7,,,,,0.668,350.0,45.5,4.34,126.0,387.0,2.74,,,"Oats, whole grain, rolled, old fashioned",0.87,Foundation,rolled oats,2346396.0,1012.0
+mixed sprouts,43.0,3.38,0.3,8.95,3.8,2.2,0.062,0.0,25.0,389.0,42.0,1.4,23.0,69.0,0.42,85.0,38.0,"Brussels sprouts, raw",0.71,Foundation,mixed sprouts,2709772.0,1008.0
+seeraga samba rice,,,,,,,,,,,,,,,,,,,0.0,,seeraga samba rice,,1004.0
+black currant ice cream,237.0,4.29,8.57,37.1,0.0,18.6,2.32,21.0,129.0,115.0,86.0,0.26,29.0,72.0,0.6,0.0,86.0,Ice cream sandwich,0.57,SR Legacy,black currant ice cream,172226.0,1000.0
+tutti frutti ice cream,165.0,1.54,3.08,32.8,0.0,18.5,1.81,8.0,46.0,174.0,62.0,0.0,12.0,84.0,0.66,13.8,93.0,"Light ice cream, Creamsicle",0.65,SR Legacy,tutti frutti ice cream,171307.0,1000.0
+chicken breast,134.0,14.6,7.65,1.79,0.0,0.43,2.48,39.0,883.0,324.0,6.0,0.32,17.0,121.0,0.65,0.0,0.0,"Chicken breast, roll, oven-roasted",1.1,SR Legacy,chicken breast,174608.0,1000.0
+lemon wedges,47.0,1.5,0.3,16.0,10.6,4.17,0.039,0.0,6.0,160.0,134.0,0.8,15.0,12.0,0.25,129.0,3.0,"Lemon peel, raw",0.76,SR Legacy,lemon wedges,167749.0,1000.0
+butterscotch ice cream,165.0,1.54,3.08,32.8,0.0,18.5,1.81,8.0,46.0,174.0,62.0,0.0,12.0,84.0,0.66,13.8,93.0,"Light ice cream, Creamsicle",0.73,SR Legacy,butterscotch ice cream,171307.0,1000.0
+gunde,25.0,0.42,0.07,8.42,0.4,1.69,0.008,0.0,2.0,117.0,14.0,0.09,8.0,14.0,0.08,30.0,2.0,"Lime juice, raw",0.61,SR Legacy,bird lime,168156.0,1000.0
+sarsaparilla,74.0,2.6,0.1,17.2,4.9,,0.03,0.0,40.0,556.0,45.0,1.16,23.0,100.0,0.39,44.0,0.0,"Lotus root, raw",0.69,SR Legacy,mahali root,169250.0,1000.0
+rajgira flour,363.0,7.23,2.78,76.5,4.6,0.66,0.557,0.0,8.0,289.0,11.0,1.98,112.0,337.0,2.45,0.0,,"Rice flour, brown",0.7,SR Legacy,rajgira flour,168898.0,986.0
+white broad beans,188.0,9.04,6.83,23.32,5.9,0.32,0.954,0.0,221.0,521.0,84.0,3.45,59.0,105.0,1.28,0.0,0.0,"White beans, NFS",0.73,Survey (FNDDS),white broad beans,2707353.0,980.0
+aam papad,371.0,25.6,3.25,59.9,18.6,0.0,1.08,4.0,1740.0,1000.0,143.0,7.8,271.0,385.0,3.4,0.0,13.0,Papad,0.71,SR Legacy,aam papad,168106.0,968.0
+sundried tomatoes,20.0,0.82,0.31,4.04,1.2,2.63,0.028,0.0,4.0,226.0,10.0,0.22,10.0,23.0,0.15,16.3,32.0,"Tomatoes, raw",0.62,Survey (FNDDS),sundried tomatoes,2709719.0,960.0
+cream,195.0,2.96,19.1,3.66,0.0,3.67,10.2,59.0,72.0,136.0,91.0,0.05,9.0,92.0,0.32,0.8,120.0,"Cream, fluid, light (coffee cream or table cream)",1.1,SR Legacy,cream,170857.0,946.0
+rabdi,,,,,,,,,,,,,,,,,,,0.0,,rabdi,,924.0
+baby spinach,25.0,2.82,0.35,3.52,2.1,0.7,0.0,0.0,77.0,556.0,99.0,2.68,,,,,,BABY SPINACH,1.0,Branded,baby spinach,2470530.0,910.0
+kashmiri red chilli powder,,,,,,,,,,,,,,,,,,,0.0,,kashmiri red chilli powder,,905.0
+nutella spread,650.0,24.8,54.9,14.2,7.8,6.35,10.2,0.0,292.0,818.0,72.0,2.84,164.0,350.0,3.51,0.0,0.0,"Peanut spread, reduced sugar",0.72,SR Legacy,nutella spread,172457.0,903.0
+rohu fish,124.0,20.0,4.24,0.0,0.0,,0.915,59.0,60.0,372.0,7.0,0.48,33.0,227.0,0.81,0.0,120.0,"Fish, bluefish, raw",0.71,SR Legacy,rohu fish,171949.0,900.0
+salmon fillet,212.0,12.7,11.7,14.0,0.0,,1.57,26.0,173.0,165.0,8.0,1.24,20.0,176.0,0.52,0.0,,"Salmon nuggets, breaded, frozen, heated",0.68,SR Legacy,salmon fillet,173721.0,900.0
+mini pita breads,280.0,10.0,2.0,54.0,2.0,2.0,0.0,0.0,440.0,,80.0,3.6,,,,0.0,,MINI PITETTES PITA BREAD,0.71,Branded,mini pita breads,2109649.0,900.0
+anardana powder,250.0,3.69,0.47,79.6,44.5,,0.244,,10.0,2190.0,342.0,8.42,158.0,47.0,0.92,173.0,,Baobab powder,0.67,SR Legacy,anardana powder,167806.0,895.0
+milk chocolate,440.0,4.0,28.0,52.0,0.0,48.0,16.0,0.0,20.0,,68.0,0.0,,,,,,MILK CHOCOLATE,1.0,Branded,milk chocolate,2215607.0,885.0
+badi,,,,,,,,,,,,,,,,,,,0.0,,badi,,882.0
+dried green peas,81.0,5.42,0.4,14.45,5.7,5.67,0.071,0.0,5.0,244.0,25.0,1.47,33.0,108.0,1.24,40.0,38.0,"Green peas, raw",0.77,Survey (FNDDS),dried green peas,2709797.0,873.0
+lotus stem,74.0,2.6,0.1,17.2,4.9,,0.03,0.0,40.0,556.0,45.0,1.16,23.0,100.0,0.39,44.0,0.0,"Lotus root, raw",0.75,SR Legacy,lotus stem,169250.0,872.0
+refried beans,90.0,4.98,2.01,13.55,3.7,0.54,0.631,0.0,370.0,319.0,29.0,1.44,35.0,92.0,0.58,5.7,0.0,Refried beans,1.0,Survey (FNDDS),refried beans,2707396.0,864.0
+britannia cheezza,,,,,,,,,,,,,,,,,,,0.0,,britannia cheezza,,862.0
+corn flour tortilla,376.0,7.56,4.34,76.7,7.04,,,,2.73,277.0,112.0,1.7,93.3,241.0,1.62,,,"Corn flour, masa harina, white or yellow, dry, raw",0.83,Foundation,corn flour tortilla,2710835.0,860.0
+green coriander,23.0,2.13,0.52,3.67,2.8,0.87,0.014,0.0,46.0,521.0,67.0,1.77,26.0,48.0,0.5,27.0,337.0,"Coriander (cilantro) leaves, raw",0.61,SR Legacy,green coriander,169997.0,859.0
+byadagi dried chillies,,,,,,,,,,,,,,,,,,,0.0,,byadagi dried chillies,,854.0
+yield,,,,,,,,,,,,,,,,,,,0.0,,yield,,840.0
+rice rava,416.0,10.0,5.0,82.6,0.0,0.0,0.0,0.0,233.0,243.0,0.0,0.0,156.0,362.0,2.2,0.0,0.0,Rice crackers,0.67,SR Legacy,rice rava,173161.0,839.0
+palm sugar,399.0,0.0,0.0,99.8,,99.2,,,3.0,29.0,12.0,0.37,2.0,1.0,0.03,,,"Sugar, turbinado",0.68,SR Legacy,palm sugar,170674.0,828.0
+mixed dry fruits,,,,,,,,,,,,,,,,,,,0.0,,mixed dry fruits,,826.0
+pineapple juice,179.0,1.3,0.1,44.3,0.7,43.6,0.007,0.0,3.0,472.0,39.0,0.9,35.0,28.0,0.4,42.0,3.0,"Pineapple juice, frozen concentrate, unsweetened, undiluted",1.1,SR Legacy,pineapple juice,169948.0,824.0
+nolen gur,,,,,,,,,,,,,,,,,,,0.0,,nolen gur,,824.0
+peanut oil,900.0,0.0,100.0,0.0,0.0,0.0,16.2,0.0,0.0,0.0,0.0,0.03,0.0,0.0,0.01,0.0,0.0,Peanut oil,1.0,Survey (FNDDS),peanut oil,2710187.0,819.0
+phool makhana,89.0,4.13,0.53,17.3,,,0.088,0.0,1.0,367.0,44.0,0.95,56.0,168.0,0.28,0.0,1.0,"Seeds, lotus seeds, raw",0.96,SR Legacy,lotus seeds,168591.0,815.0
+nutralite classic spread,200.0,11.6,13.5,7.41,0.0,0.0,3.45,30.0,653.0,183.0,10.0,0.61,10.0,33.0,1.04,1.0,42.0,Poultry salad sandwich spread,0.57,SR Legacy,nutralite classic spread,174581.0,809.0
+chicken wings,294.0,18.62,20.59,7.15,0.3,0.12,4.77,107.0,461.0,170.0,22.0,1.16,17.0,122.0,1.29,0.0,10.0,"Chicken ""wings"", plain, from precooked",0.96,Survey (FNDDS),chicken wings,2706075.0,800.0
+brussel sprouts,43.0,3.38,0.3,8.95,3.8,2.2,0.062,0.0,25.0,389.0,42.0,1.4,23.0,69.0,0.42,85.0,38.0,"Brussels sprouts, raw",0.88,Foundation,brussel sprouts,2709772.0,800.0
+gwar pods,37.0,2.1,0.2,8.53,3.2,,0.033,0.0,42.0,461.0,30.0,0.36,45.0,50.0,0.45,141.0,4.0,"Drumstick pods, raw",0.66,SR Legacy,gwar pods,170483.0,800.0
+pork belly,380.0,15.2,35.8,-0.705,,,,66.6,49.7,208.0,4.2,0.382,12.2,114.0,1.07,,,"Pork, belly, with skin, raw",0.94,Foundation,pork belly,2727576.0,800.0
+parsnip,75.0,1.2,0.3,18.0,4.9,4.8,0.05,0.0,10.0,375.0,36.0,0.59,29.0,71.0,0.59,17.0,0.0,"Parsnips, raw",0.62,SR Legacy,parsnip,170417.0,800.0
+hilsa fish,124.0,20.0,4.24,0.0,0.0,,0.915,59.0,60.0,372.0,7.0,0.48,33.0,227.0,0.81,0.0,120.0,"Fish, bluefish, raw",0.69,SR Legacy,hilsa fish,171949.0,800.0
+wheat berries/ whole wheat,332.0,9.61,1.95,74.5,13.1,1.02,0.43,0.0,3.0,394.0,33.0,3.71,117.0,323.0,2.96,0.0,0.0,"Wheat flour, whole-grain, soft wheat",0.62,SR Legacy,wheat berries/ whole wheat,168944.0,798.0
+baking powder,97.0,0.1,0.4,46.9,2.2,0.0,0.073,0.0,90.0,10100.0,4330.0,8.17,29.0,6870.0,0.72,0.0,0.0,"Leavening agents, baking powder, low-sodium",0.81,SR Legacy,baking powder,172805.0,796.0
+banana,346.0,3.89,1.81,88.3,9.9,47.3,0.698,0.0,3.0,1490.0,22.0,1.15,108.0,74.0,0.61,7.0,12.0,"Bananas, dehydrated, or banana powder",1.06,SR Legacy,banana,173945.0,792.0
+pink masoor dal,71.0,3.85,0.92,11.8,1.9,5.06,0.3,2.0,166.0,183.0,17.0,0.77,14.0,54.0,0.4,0.0,28.0,"Split pea soup, canned, reduced sodium, prepared with water or ready-to serve",0.86,SR Legacy,split,174534.0,791.0
+barley,352.0,9.91,1.16,77.7,15.6,0.8,0.244,0.0,9.0,280.0,29.0,2.5,79.0,221.0,2.13,0.0,1.0,"Barley, pearled, raw",1.15,SR Legacy,barley,170284.0,773.0
+tutti frutti,69.0,0.4,0.4,16.0,0.4,9.41,0.11,15.0,17.0,47.0,14.0,0.3,4.0,28.0,0.19,7.2,10.0,"Babyfood, fruit, tutti frutti, junior",0.65,SR Legacy,tutti frutti,169874.0,772.0
+chocolate bar,363.0,14.2,3.11,69.6,5.7,30.1,1.32,0.0,308.0,362.0,504.0,11.7,248.0,614.0,9.96,92.3,0.0,"Formulated bar, POWER BAR, chocolate",0.93,SR Legacy,chocolate bar,173137.0,768.0
+chickpea chickpea or chickpeas,,,,,,,,,,,,,,,,,,,0.0,,chickpea chickpea or chickpeas,,768.0
+fresh green toor dal,343.0,21.7,1.49,62.8,15.0,,0.33,0.0,17.0,1390.0,130.0,5.23,183.0,367.0,2.76,0.0,1.0,"Pigeon peas (red gram), mature seeds, raw",0.71,SR Legacy,pigeon pea,172436.0,768.0
+parsley leaves,42.0,4.98,0.74,6.7,3.7,3.01,0.151,0.0,3.0,648.0,107.0,2.25,45.0,60.0,0.41,52.0,241.0,"Taro leaves, raw",0.76,SR Legacy,parsley leaves,168487.0,761.0
+soy granules,337.0,49.2,2.39,35.9,,,0.268,0.0,3.0,2490.0,244.0,13.7,306.0,701.0,5.06,0.0,2.0,"Soy meal, defatted, raw",0.7,SR Legacy,soy granules,172445.0,756.0
+hen,158.0,23.4,6.45,0.0,0.0,,1.77,74.0,67.0,193.0,11.0,0.84,22.0,153.0,1.13,1.3,28.0,"Guinea hen, meat and skin, raw",0.88,SR Legacy,hen,172416.0,750.0
+artichokes,47.0,3.27,0.15,10.5,5.4,0.99,0.036,0.0,94.0,370.0,44.0,1.28,60.0,90.0,0.49,11.7,1.0,"Artichokes, (globe or french), raw",1.15,SR Legacy,artichokes,169205.0,750.0
+maple syrup,270.0,0.0,0.0,67.4,0.0,59.9,,0.0,9.0,225.0,109.0,0.11,21.0,,0.7,0.0,0.0,"Syrup, maple, Canadian",0.91,SR Legacy,maple syrup,170276.0,746.0
+chia seeds,517.0,17.0,32.9,38.3,,,,,0.0,642.0,595.0,6.04,326.0,691.0,5.56,,,"Chia seeds, dry, raw",1.15,Foundation,chia seeds,2710819.0,745.0
+ajwain,191.0,7.4,5.59,29.2,5.2,,1.51,0.0,25.0,941.0,36.0,3.67,54.0,175.0,0.9,6.6,13.0,"Seeds, breadfruit seeds, raw",0.71,SR Legacy,carom seeds,170144.0,744.0
+chicken thigh,226.0,22.51,15.08,0.12,0.0,0.12,3.927,127.0,335.0,255.0,16.0,0.95,21.0,218.0,1.78,0.0,20.0,"Chicken thigh, rotisserie, skin eaten",1.0,Survey (FNDDS),chicken thigh,2706035.0,740.0
+red amaranth leaves,23.0,2.46,0.33,4.02,,,0.091,0.0,20.0,611.0,215.0,2.32,55.0,50.0,0.9,43.3,146.0,"Amaranth leaves, raw",0.92,SR Legacy,red amaranth leaves,168385.0,737.0
+red wine vinaigrette,19.0,0.04,0.0,0.27,0.0,0.0,0.0,,8.0,39.0,6.0,0.45,4.0,8.0,0.03,0.5,0.0,"Vinegar, red wine",0.62,SR Legacy,red wine vinaigrette,172240.0,737.0
+asafoetida,,,,,,,,,,,,,,,,,,,0.0,,asafoetida,,735.0
+canned black beans,178.0,8.54,5.92,23.43,9.8,0.33,0.842,0.0,335.0,436.0,50.0,2.7,50.0,153.0,0.76,3.6,0.0,"Black beans, from canned, fat added",0.88,Survey (FNDDS),canned black beans,2707362.0,730.0
+hara chana,363.0,20.0,5.71,60.0,17.1,11.4,0.0,0.0,23.0,,114.0,6.17,,,,3.4,,KALA CHANA,0.65,Branded,hara chana,2134686.0,728.0
+colostrum,387.0,34.3,5.78,49.0,0.0,49.0,3.6,69.0,517.0,1590.0,1180.0,0.3,110.0,933.0,4.02,5.7,49.0,"Milk, buttermilk, dried",0.64,SR Legacy,early milk,171274.0,720.0
+ice apple,61.0,0.17,0.15,14.8,2.1,12.08,0.028,0.0,0.0,104.0,5.0,0.03,5.0,9.0,0.02,4.6,3.0,"Apple, raw",0.66,Survey (FNDDS),ice apple,2709215.0,720.0
+corn meal,385.0,3.32,0.35,90.6,1.9,46.9,0.093,0.0,855.0,71.0,5.0,5.8,4.0,37.0,4.84,48.4,700.0,"Cereals ready-to-eat, MALT-O-MEAL, CORN BURSTS",0.77,SR Legacy,corn meal,173895.0,720.0
+cold water,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,720.0
+pumpkin puree,19.0,3.15,0.4,2.33,,,0.207,0.0,11.0,436.0,39.0,2.22,38.0,104.0,0.2,11.0,97.0,"Pumpkin leaves, raw",0.77,SR Legacy,pumpkin puree,169272.0,720.0
+bananas,89.0,1.09,0.33,22.8,2.6,12.2,0.112,0.0,1.0,358.0,5.0,0.26,27.0,22.0,0.15,8.7,3.0,"Bananas, raw",1.15,SR Legacy,bananas,173944.0,720.0
+veg hakka noodles,364.0,5.95,0.56,80.2,1.6,0.12,0.153,0.0,182.0,30.0,18.0,0.7,12.0,153.0,0.74,0.0,0.0,"Rice noodles, dry",0.58,SR Legacy,veg hakka noodles,169742.0,700.0
+boiled egg,143.0,12.4,9.96,0.96,0.0,0.2,3.2,411.0,129.0,132.0,48.0,1.67,11.0,184.0,1.24,0.0,180.0,"Egg, whole, boiled or poached",0.73,Survey (FNDDS),boiled egg,2707154.0,700.0
+ladyfinger,365.0,10.6,9.1,59.7,1.0,25.39,3.069,221.0,147.0,113.0,47.0,3.58,12.0,173.0,1.14,3.7,3.0,"Cookie, ladyfinger",0.62,Survey (FNDDS),ladyfinger,2707934.0,700.0
+lamb ribs,372.0,14.5,34.4,0.0,0.0,,15.2,76.0,56.0,190.0,15.0,1.39,18.0,137.0,2.71,0.0,0.0,"Lamb, rib, separable lean and fat, trimmed to 1/4"" fat, choice, raw",0.71,SR Legacy,lamb ribs,174321.0,700.0
+tzatziki,91.0,5.22,6.0,4.1,0.2,2.5,1.894,10.0,307.0,150.0,70.0,0.03,10.0,81.0,0.35,1.8,23.0,Tzatziki dip,0.9,Survey (FNDDS),tzatziki,2705448.0,693.0
+dry beans,345.0,21.6,2.2,59.8,,,,,0.0,1420.0,143.0,6.67,154.0,412.0,2.72,,,"Beans, cannellini, dry",0.96,Foundation,dry beans,2644281.0,692.0
+multigrain digestive oat biscuits,,,,,,,,,,,,,,,,,,,0.0,,multigrain digestive oat biscuits,,690.0
+chilled butter,645.0,20.8,53.0,21.2,9.72,,4.25,,0.996,745.0,264.0,4.11,268.0,507.0,3.18,,,"Almond butter, creamy",0.68,Foundation,chilled butter,2262074.0,688.0
+tahini,697.0,19.71,62.4,14.18,8.4,0.49,8.97,0.0,64.0,408.0,116.0,7.0,357.0,719.0,6.04,0.0,3.0,Tahini,1.0,Survey (FNDDS),tahini,2707587.0,679.0
+red chilli flakes,67.0,3.33,0.0,6.67,,,0.0,,167.0,,67.0,1.2,,,,0.0,,RED CHILLI IN BRINE,0.67,Branded,red chilli flakes,2029555.0,677.0
+cowpea,29.0,4.1,0.25,4.82,,,0.066,0.0,7.0,455.0,63.0,1.92,43.0,9.0,0.29,36.0,36.0,"Cowpeas, leafy tips, raw",0.61,SR Legacy,cowpea,169224.0,672.0
+indian borage,21.0,1.8,0.7,3.06,,,0.17,0.0,80.0,470.0,93.0,3.3,52.0,53.0,0.2,35.0,210.0,"Borage, raw",0.72,SR Legacy,indian borage,170481.0,672.0
+french loaf,173.0,15.8,8.9,6.4,0.0,,3.17,37.0,1330.0,329.0,55.0,1.16,17.0,132.0,2.46,0.0,3.0,"Barbecue loaf, pork, beef",0.68,SR Legacy,french loaf,171601.0,672.0
+moth sprouts,43.0,3.38,0.3,8.95,3.8,2.2,0.062,0.0,25.0,389.0,42.0,1.4,23.0,69.0,0.42,85.0,38.0,"Brussels sprouts, raw",0.69,Foundation,moth sprouts,2709772.0,672.0
+sprite,40.0,0.05,0.02,10.1,0.0,8.98,0.0,0.0,9.0,1.0,2.0,0.11,1.0,0.0,0.04,0.0,0.0,"Beverages, carbonated, SPRITE, lemon-lime, without caffeine",0.67,SR Legacy,sprite,173206.0,672.0
+roasted gram flour,439.0,38.1,21.9,30.4,9.7,7.61,3.16,0.0,12.0,2040.0,188.0,5.82,369.0,476.0,3.58,0.0,6.0,"Soy flour, full-fat, roasted",0.69,SR Legacy,roasted gram flour,174274.0,668.0
+trumpet,35.0,2.35,0.0,8.24,2.4,1.18,0.0,0.0,0.0,247.0,0.0,0.42,,,,,,"ROYAL TRUMPET MUSHROOMS, ROYAL TRUMPET",0.73,Branded,trumpet,2510538.0,668.0
+green gram,343.0,21.7,1.49,62.8,15.0,,0.33,0.0,17.0,1390.0,130.0,5.23,183.0,367.0,2.76,0.0,1.0,"Pigeon peas (red gram), mature seeds, raw",0.65,SR Legacy,green gram,172436.0,662.0
+breads,408.0,10.4,20.8,44.8,2.1,2.08,6.25,10.0,750.0,84.0,90.0,2.49,17.0,120.0,0.96,0.0,24.0,"Bread, cheese",0.55,SR Legacy,breads,167944.0,660.0
+coriander,23.0,2.13,0.52,3.67,2.8,0.87,0.014,0.0,46.0,521.0,67.0,1.77,26.0,48.0,0.5,27.0,337.0,"Coriander (cilantro) leaves, raw",0.9,SR Legacy,coriander,169997.0,658.0
+leftover roti,,,,,,,,,,,,,,,,,,,0.0,,leftover roti,,656.0
+jackfruit seeds,95.0,1.72,0.64,23.2,1.5,19.1,0.195,0.0,2.0,448.0,24.0,0.23,29.0,21.0,0.13,13.7,5.0,"Jackfruit, raw",0.78,SR Legacy,jackfruit seeds,174687.0,652.0
+cardamom powder,250.0,3.69,0.47,79.6,44.5,,0.244,,10.0,2190.0,342.0,8.42,158.0,47.0,0.92,173.0,,Baobab powder,0.67,SR Legacy,cardamom powder,167806.0,651.0
+flat green beans,40.0,1.97,0.28,7.41,3.0,2.33,0.05,0.0,0.0,290.0,40.0,0.65,28.0,41.0,0.35,12.2,35.0,"Green beans, raw",0.79,Survey (FNDDS),flat green beans,2709769.0,650.0
+del monte penne rigate pasta,357.0,14.3,1.79,73.2,5.4,1.79,0.0,0.0,0.0,211.0,21.0,3.57,,,,,,PENNE RIGATE PASTA,0.69,Branded,del monte penne rigate pasta,2570693.0,650.0
+orange pulp,47.2,0.734,0.325,10.3,,8.28,,,5.23,180.0,12.8,0.065,10.6,18.2,0.032,26.9,,"Orange juice, no pulp, not fortified, from concentrate, refrigerated",0.95,Foundation,orange pulp,2003591.0,644.0
+active dry yeast,325.0,40.4,7.61,41.2,26.9,0.0,1.0,0.0,51.0,955.0,30.0,2.17,54.0,637.0,7.94,0.3,0.0,"Leavening agents, yeast, baker's, active dry",0.79,SR Legacy,active dry yeast,175043.0,639.0
+sambar powder,250.0,3.69,0.47,79.6,44.5,,0.244,,10.0,2190.0,342.0,8.42,158.0,47.0,0.92,173.0,,Baobab powder,0.7,SR Legacy,sambar powder,167806.0,638.0
+pecans,750.0,9.96,73.28,12.7,5.8,3.97,6.46,0.0,0.0,360.0,55.0,2.37,103.0,253.0,3.93,1.1,3.0,"Pecans, NFS",1.0,Survey (FNDDS),pecans,2707521.0,630.0
+homemade hummus,237.0,7.78,17.8,15.0,5.5,0.62,2.56,0.0,426.0,312.0,47.0,2.54,75.0,181.0,1.44,0.0,1.0,"Hummus, commercial",0.64,SR Legacy,homemade hummus,174289.0,619.0
+rose water,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,603.0
+aar maach,124.0,20.0,4.24,0.0,0.0,,0.915,59.0,60.0,372.0,7.0,0.48,33.0,227.0,0.81,0.0,120.0,"Fish, bluefish, raw",1.15,SR Legacy,fish,171949.0,600.0
+raw banana peel,97.0,1.5,0.2,25.0,10.6,,0.024,0.0,3.0,212.0,161.0,0.8,22.0,21.0,0.25,136.0,21.0,"Orange peel, raw",0.79,SR Legacy,raw banana peel,169103.0,600.0
+amaranth leaves,23.0,2.46,0.33,4.02,,,0.091,0.0,20.0,611.0,215.0,2.32,55.0,50.0,0.9,43.3,146.0,"Amaranth leaves, raw",1.15,SR Legacy,amaranth leaves,168385.0,600.0
+mangoes,60.0,0.82,0.38,14.98,1.6,13.66,0.092,0.0,1.0,151.0,10.0,0.16,10.0,14.0,0.09,18.2,40.0,Baby Toddler mangoes,0.76,Survey (FNDDS),mangoes,2709372.0,600.0
+raw mangoes,60.0,0.82,0.38,15.0,1.6,13.7,0.092,0.0,1.0,168.0,11.0,0.16,10.0,14.0,0.09,36.4,54.0,"Mangos, raw",0.75,SR Legacy,raw mangoes,169910.0,600.0
+bathua leaves,23.0,2.46,0.33,4.02,,,0.091,0.0,20.0,611.0,215.0,2.32,55.0,50.0,0.9,43.3,146.0,"Amaranth leaves, raw",0.76,SR Legacy,bathua leaves,168385.0,600.0
+dry white wine,388.0,7.81,13.2,59.4,1.5,4.46,4.07,3.0,1300.0,212.0,168.0,4.06,,,0.9,0.2,0.0,"Martha White Foods, Martha White's Buttermilk Biscuit Mix, dry",0.68,SR Legacy,dry white wine,175081.0,600.0
+rock salt,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,38758.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,596.0
+polenta,275.0,5.0,0.0,72.5,2.5,2.5,0.0,0.0,0.0,,0.0,0.9,,,,0.0,,POLENTA,1.0,Branded,polenta,2384510.0,588.0
+gobi,,,,,,,,,,,,,,,,,,,0.0,,gobi,,584.0
+canola oil,900.0,0.0,100.0,0.0,0.0,0.0,6.61,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,Canola oil,1.0,Survey (FNDDS),canola oil,2710188.0,579.0
+sweetened coconut flakes,37.0,0.21,0.02,9.07,0.0,8.78,0.0,0.0,25.0,157.0,7.0,0.03,6.0,5.0,0.02,9.4,0.0,"Coconut water, sweetened",0.6,Survey (FNDDS),sweetened coconut flakes,2707573.0,576.0
+chickpea chana or chickpeas,,,,,,,,,,,,,,,,,,,0.0,,chickpea chana or chickpeas,,576.0
+thai jasmine rice,356.0,6.67,0.0,80.0,2.2,0.0,0.0,0.0,0.0,,44.0,0.8,,,,0.0,,THAI JASMINE RICE,1.0,Branded,thai jasmine rice,2089427.0,576.0
+ragi dosa battter,,,,,,,,,,,,,,,,,,,0.0,,ragi dosa battter,,576.0
+sriracha sauce,79.0,1.86,0.9,15.9,2.2,10.5,,,1540.0,341.0,20.0,1.92,16.0,46.0,0.25,57.9,138.0,"Sauce, hot chile, sriracha, TUONG OT SRIRACHA",0.86,SR Legacy,sriracha sauce,171188.0,574.0
+gourd,20.0,1.2,0.2,4.35,1.1,2.02,0.016,0.0,3.0,139.0,20.0,0.36,14.0,32.0,0.07,12.0,,"Gourd, dishcloth (towelgourd), raw",1.15,SR Legacy,gourd,168414.0,560.0
+colocasia leaves,42.0,4.98,0.74,6.7,3.7,3.01,0.151,0.0,3.0,648.0,107.0,2.25,45.0,60.0,0.41,52.0,241.0,"Taro leaves, raw",0.7,SR Legacy,colocasia leaves,168487.0,558.0
+coconut sugar,464.0,9.8,17.6,66.7,3.1,27.5,12.7,0.0,251.0,326.0,60.0,3.18,101.0,277.0,1.6,1.0,8.0,"Breakfast bars, oats, sugar, raisins, coconut (include granola bar)",0.75,SR Legacy,coconut sugar,169063.0,557.0
+almonds,599.0,20.07,53.27,20.12,10.4,4.65,4.314,0.0,500.0,683.0,257.0,3.58,267.0,451.0,3.17,0.0,0.0,"Almonds, flavored",1.0,Survey (FNDDS),almonds,2707490.0,555.0
+whole cashews,574.0,15.31,46.35,32.69,3.0,5.01,9.157,0.0,16.0,565.0,45.0,6.0,260.0,490.0,5.6,0.0,0.0,"Cashews, NFS",0.6,Survey (FNDDS),whole cashews,2707493.0,547.0
+mixed fruits,56.0,0.71,0.19,13.48,1.7,10.22,0.039,0.0,4.0,188.0,16.0,0.16,13.0,18.0,0.12,26.7,27.0,"Fruit salad, fresh or raw, including citrus fruits, no dressing",0.56,Survey (FNDDS),mixed fruits,2709288.0,546.0
+hard taco shells,476.0,6.41,21.8,63.5,6.7,1.5,7.1,0.0,324.0,231.0,100.0,1.64,83.0,233.0,1.61,0.0,1.0,"Taco shells, baked",0.84,SR Legacy,hard taco shells,172800.0,540.0
+green apple,81.0,5.42,0.4,14.45,5.7,5.67,0.071,0.0,5.0,244.0,25.0,1.47,33.0,108.0,1.24,40.0,38.0,"Green peas, raw",0.63,Survey (FNDDS),green apple,2709797.0,540.0
+radish leaves,43.0,3.81,2.53,3.6,,,0.767,0.0,6.0,86.0,51.0,0.86,44.0,113.0,0.56,28.9,20.0,"Radish seeds, sprouted, raw",0.8,SR Legacy,radish leaves,170095.0,540.0
+cashews,574.0,15.31,46.35,32.69,3.0,5.01,9.157,0.0,16.0,565.0,45.0,6.0,260.0,490.0,5.6,0.0,0.0,"Cashews, NFS",1.0,Survey (FNDDS),cashews,2707493.0,537.0
+urad dal flour,361.0,10.3,1.84,78.3,7.1,0.8,0.386,0.0,11.0,224.0,37.0,4.71,97.0,303.0,2.06,0.6,1.0,Barley malt flour,0.59,SR Legacy,urad dal flour,169740.0,534.0
+sprouted moong,122.0,13.1,6.7,9.57,1.1,,0.929,0.0,14.0,484.0,67.0,2.1,72.0,164.0,1.17,15.3,1.0,"Soybeans, mature seeds, sprouted, raw",0.58,SR Legacy,sprouted moong,169284.0,528.0
+strawberry compote,94.0,2.35,1.18,18.2,0.6,12.9,0.0,0.0,15.0,,176.0,0.64,,,,17.6,,SILK Strawberry soy yogurt,0.67,SR Legacy,strawberry compote,175228.0,527.0
+chocolate ganache,535.0,7.65,29.66,59.4,3.4,51.5,18.509,23.0,79.0,372.0,189.0,2.35,63.0,208.0,2.3,0.0,59.0,Chocolate candy,0.62,Survey (FNDDS),chocolate ganache,2710328.0,527.0
+graham cracker crumbs,501.0,5.1,24.8,64.3,1.9,18.1,5.0,0.0,471.0,113.0,29.0,2.6,23.0,117.0,1.25,0.0,0.0,"Pie Crust, Cookie-type, Graham Cracker, Ready Crust",0.63,SR Legacy,graham cracker crumbs,167520.0,520.0
+radish,16.0,0.68,0.1,3.4,1.6,1.86,0.032,0.0,39.0,233.0,25.0,0.34,10.0,20.0,0.28,14.8,0.0,Radish,1.0,Survey (FNDDS),radish,2709803.0,510.0
+chilli vinegar,88.0,0.49,0.0,17.0,,15.0,0.0,,23.0,112.0,27.0,0.72,12.0,19.0,0.08,0.0,0.0,"Vinegar, balsamic",0.68,SR Legacy,chilli vinegar,172241.0,505.0
+kohl rabi,,,,,,,,,,,,,,,,,,,0.0,,kohl rabi,,504.0
+crab,83.0,17.88,0.74,0.0,0.0,0.0,0.201,97.0,395.0,259.0,91.0,0.5,36.0,234.0,3.81,3.3,1.0,Crab,1.0,Survey (FNDDS),crab,2706344.0,500.0
+kataifi dough,299.0,7.1,6.0,52.6,1.9,0.18,1.47,0.0,483.0,74.0,11.0,3.21,15.0,75.0,0.49,0.0,0.0,Phyllo dough,0.59,SR Legacy,kataifi dough,172791.0,500.0
+bhindi/okra/vendaikkai,33.0,1.93,0.19,7.45,3.2,1.48,0.026,0.0,7.0,299.0,82.0,0.62,57.0,61.0,0.58,23.0,36.0,"Okra, raw",1.15,SR Legacy,okra,169260.0,500.0
+chicken drumstick,190.0,23.21,10.09,0.0,0.0,0.0,2.724,129.0,353.0,246.0,11.0,1.1,22.0,194.0,2.35,0.0,12.0,"Chicken drumstick, baked, broiled, or roasted, skin eaten, from raw",1.05,Survey (FNDDS),chicken drumstick,2706002.0,500.0
+flower cabbage,25.0,1.28,0.1,5.8,2.5,3.2,0.034,0.0,18.0,170.0,40.0,0.47,12.0,26.0,0.18,36.6,5.0,"Cabbage, raw",0.73,SR Legacy,flower cabbage,169975.0,500.0
+greens,22.0,2.2,0.13,4.33,3.7,0.5,0.02,0.0,226.0,762.0,117.0,2.57,70.0,41.0,0.38,30.0,316.0,"Beet greens, raw",1.0,SR Legacy,greens,2709570.0,500.0
+king fish,105.0,20.3,2.0,0.0,0.0,,0.363,53.0,158.0,435.0,31.0,1.78,32.0,248.0,0.56,1.6,218.0,"Fish, mackerel, king, raw",0.96,SR Legacy,king fish,175122.0,500.0
+clams,86.0,14.67,0.96,3.57,0.0,0.0,0.187,30.0,56.0,46.0,39.0,1.62,19.0,198.0,0.51,0.0,90.0,"Clams, raw",1.05,Survey (FNDDS),clams,2706338.0,500.0
+knoll knoll,,,,,,,,,,,,,,,,,,,0.0,,knoll knoll,,500.0
+gulab jamun,432.0,16.0,16.0,56.0,6.0,10.0,10.0,30.0,800.0,,300.0,0.72,,,,2.4,,GULAB JAMUN MIX,0.92,Branded,gulab jamun,2071273.0,500.0
+agathi keerai,,,,,,,,,,,,,,,,,,,0.0,,agathi keerai,,500.0
+chinese cabbage,13.0,1.5,0.2,2.18,1.0,1.18,0.027,0.0,65.0,252.0,105.0,0.8,19.0,37.0,0.19,45.0,223.0,"Cabbage, chinese (pak-choi), raw",0.97,SR Legacy,chinese cabbage,170390.0,500.0
+cake mix,437.0,4.4,13.8,74.6,1.7,46.6,3.46,0.0,657.0,341.0,94.0,4.7,21.0,226.0,0.36,0.2,0.0,"Cake, gingerbread, dry mix",0.93,SR Legacy,cake mix,172701.0,500.0
+bhetki fish,124.0,20.0,4.24,0.0,0.0,,0.915,59.0,60.0,372.0,7.0,0.48,33.0,227.0,0.81,0.0,120.0,"Fish, bluefish, raw",0.67,SR Legacy,bhetki fish,171949.0,500.0
+knol khol,,,,,,,,,,,,,,,,,,,0.0,,knol khol,,500.0
+cluster fig,,,,,,,,,,,,,,,,,,,0.0,,cluster fig,,500.0
+semolina,360.0,12.7,1.05,72.8,3.9,,0.15,0.0,1.0,186.0,17.0,4.36,47.0,136.0,1.05,0.0,0.0,"Semolina, enriched",1.1,SR Legacy,semolina,169715.0,495.0
+arugula leaves,42.0,4.98,0.74,6.7,3.7,3.01,0.151,0.0,3.0,648.0,107.0,2.25,45.0,60.0,0.41,52.0,241.0,"Taro leaves, raw",0.76,SR Legacy,arugula leaves,168487.0,491.0
+cups water,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,480.0
+rice water,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,480.0
+dal stock,,,,,,,,,,,,,,,,,,,0.0,,dal stock,,480.0
+kodo millet,378.0,11.0,4.22,72.8,8.5,,0.723,0.0,5.0,195.0,8.0,3.01,114.0,285.0,1.68,0.0,0.0,"Millet, raw",0.75,SR Legacy,kodo millet,169702.0,480.0
+guava puree,257.0,2.1,0.2,65.1,3.3,39.0,0.016,0.0,23.0,852.0,31.0,2.8,,72.0,,4.3,100.0,Prune puree,0.67,SR Legacy,guava puree,167780.0,480.0
+kashmiri rajma,,,,,,,,,,,,,,,,,,,0.0,,kashmiri rajma,,480.0
+mango juice,63.0,0.42,0.0,15.0,0.0,12.5,0.0,0.0,4.0,142.0,8.0,0.15,,,,2.5,,"Fruit juice smoothie, NAKED JUICE, MIGHTY MANGO",0.79,SR Legacy,mango juice,167795.0,480.0
+lentil water,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,480.0
+bajra dosa batter,,,,,,,,,,,,,,,,,,,0.0,,bajra dosa batter,,480.0
+pumpkin pasta sauce,71.0,2.22,0.71,13.9,0.9,4.0,0.167,6.0,381.0,192.0,13.0,0.91,14.0,39.0,0.38,0.0,36.0,"Pasta with tomato sauce, no meat, canned",0.7,SR Legacy,pumpkin pasta sauce,172100.0,480.0
+mixed millets,610.0,19.59,53.82,20.9,7.4,4.53,7.591,0.0,313.0,601.0,93.0,2.76,196.0,389.0,3.18,0.4,1.0,"Mixed nuts, NFS",0.6,Survey (FNDDS),mixed millets,2707504.0,480.0
+red baby radish,19.6,0.656,0.083,4.06,1.31,2.64,,,51.2,198.0,21.5,0.0,8.94,17.9,0.104,17.8,,"Radishes, red, raw",0.58,Foundation,red baby radish,2747665.0,474.0
+cardamom pods/seeds,44.0,3.3,0.3,9.5,3.3,5.04,0.079,0.0,4.0,215.0,65.0,1.0,58.0,65.0,0.34,33.0,68.0,"Cowpeas, young pods with seeds, raw",0.6,SR Legacy,cardamom pods/seeds,168405.0,472.0
+rice vinegar,88.0,0.49,0.0,17.0,,15.0,0.0,,23.0,112.0,27.0,0.72,12.0,19.0,0.08,0.0,0.0,"Vinegar, balsamic",0.72,SR Legacy,rice vinegar,172241.0,472.0
+sweet and spicy red chilli sauce,154.0,0.27,0.02,38.22,0.1,18.75,0.0,0.0,539.0,99.0,10.0,0.21,8.0,7.0,0.09,8.7,1.0,Sweet and sour sauce,0.6,Survey (FNDDS),sweet and spicy red chilli sauce,2710296.0,470.0
+shallot,72.0,2.5,0.1,16.8,3.2,7.87,0.017,0.0,12.0,334.0,37.0,1.2,21.0,60.0,0.4,8.0,0.0,"Shallots, raw",0.62,SR Legacy,shallot,170499.0,468.0
+cinnamon powder,250.0,3.69,0.47,79.6,44.5,,0.244,,10.0,2190.0,342.0,8.42,158.0,47.0,0.92,173.0,,Baobab powder,0.67,SR Legacy,cinnamon powder,167806.0,466.0
+chaat masala powder,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3570.0,0.0,0.0,0.0,,,,,,GARAM MASALA POWDER,0.75,Branded,chaat masala powder,2670737.0,463.0
+guacamole,155.0,1.95,14.18,8.45,6.5,0.72,2.057,0.0,344.0,472.0,12.0,0.54,28.0,51.0,0.62,10.2,7.0,"Guacamole, NFS",1.0,Survey (FNDDS),guacamole,2709307.0,462.0
+paprika powder,250.0,3.69,0.47,79.6,44.5,,0.244,,10.0,2190.0,342.0,8.42,158.0,47.0,0.92,173.0,,Baobab powder,0.68,SR Legacy,paprika powder,167806.0,455.0
+drops orange essence,97.0,1.5,0.2,25.0,10.6,,0.024,0.0,3.0,212.0,161.0,0.8,22.0,21.0,0.25,136.0,21.0,"Orange peel, raw",0.61,SR Legacy,drops orange essence,169103.0,455.0
+phyllo dough,299.0,7.1,6.0,52.6,1.9,0.18,1.47,0.0,483.0,74.0,11.0,3.21,15.0,75.0,0.49,0.0,0.0,Phyllo dough,1.1,SR Legacy,phyllo dough,172791.0,454.0
+fettuccine pasta,371.0,13.0,1.51,74.7,3.2,2.67,0.277,0.0,6.0,223.0,21.0,3.3,53.0,189.0,1.41,0.0,0.0,"Pasta, dry, enriched",0.59,SR Legacy,fettuccine pasta,169736.0,450.0
+hot dog bread,243.0,16.56,10.69,20.15,3.4,1.6,1.403,0.0,448.0,100.0,86.0,2.0,20.0,263.0,1.1,0.0,0.0,"Hot dog sandwich, vegetarian, on bread",0.84,Survey (FNDDS),hot dog bread,2707077.0,450.0
+sauerkraut,40.0,0.9,2.53,4.16,2.8,1.73,1.067,4.0,659.0,165.0,30.0,1.42,13.0,20.0,0.18,12.8,26.0,Sauerkraut,1.0,Survey (FNDDS),sauerkraut,2709982.0,450.0
+apple cider vinegar,21.0,0.0,0.0,0.93,0.0,0.4,0.0,0.0,5.0,73.0,7.0,0.2,5.0,8.0,0.04,0.0,0.0,"Vinegar, cider",0.7,SR Legacy,apple cider vinegar,173469.0,448.0
+slivered almonds,600.0,20.0,53.3,20.0,10.0,0.0,3.33,0.0,0.0,0.0,200.0,0.0,,,,,,SLIVERED ALMONDS,1.0,Branded,slivered almonds,2612349.0,447.0
+kasuri methi,74.0,5.85,1.1,14.1,,,0.272,0.0,9.0,176.0,224.0,4.0,8.0,63.0,1.28,45.0,405.0,"Winged bean leaves, raw",0.64,SR Legacy,dried fenugreek leaves,170478.0,447.0
+white vinegar,88.0,0.49,0.0,17.0,,15.0,0.0,,23.0,112.0,27.0,0.72,12.0,19.0,0.08,0.0,0.0,"Vinegar, balsamic",0.7,SR Legacy,white vinegar,172241.0,446.0
+dabur homemade coconut milk,31.0,0.21,2.08,2.92,0.0,2.5,2.083,0.0,19.0,19.0,188.0,0.3,0.0,0.0,0.0,0.0,63.0,Coconut milk,0.56,Survey (FNDDS),dabur homemade coconut milk,2705413.0,440.0
+coconut yogurt,92.0,8.11,1.71,11.0,0.5,,,,33.0,,93.0,0.03,,,,0.6,19.0,"Yogurt, Greek, 2%fat, coconut blend, CHOBANI",0.9,SR Legacy,coconut yogurt,171260.0,440.0
+del monte cheesy garlic mayo,,,,,,,,,,,,,,,,,,,0.0,,del monte cheesy garlic mayo,,437.0
+black grapes,57.0,0.81,0.47,13.9,3.9,,,,1.0,203.0,37.0,0.26,14.0,24.0,0.11,6.5,3.0,"Grapes, muscadine, raw",0.73,SR Legacy,black grapes,173040.0,434.0
+fresh cherries,63.0,1.06,0.2,16.0,2.1,12.8,0.038,0.0,0.0,222.0,13.0,0.36,11.0,21.0,0.07,7.0,3.0,"Cherries, sweet, raw",0.76,SR Legacy,fresh cherries,171719.0,434.0
+dried yellow/white peas,419.0,14.5,10.6,66.3,20.5,21.3,1.97,,4.0,775.0,25.0,2.61,149.0,344.0,3.06,0.0,13.0,"Corn, dried, yellow (Northern Plains Indians)",0.66,SR Legacy,dried yellow,167653.0,432.0
+honey dew melon,36.0,0.54,0.14,9.09,0.8,8.12,0.038,0.0,18.0,228.0,6.0,0.17,10.0,11.0,0.09,18.0,3.0,"Honeydew melon, raw",0.7,Survey (FNDDS),honey dew melon,2709241.0,420.0
+tapioca flour,257.0,5.65,8.2,40.2,2.9,2.98,,,544.0,165.0,41.0,0.89,42.0,128.0,0.77,,,"Rolls, gluten-free, white, made with brown rice flour, tapioca starch, and sorghum flour",0.71,SR Legacy,tapioca flour,171863.0,420.0
+mooli ke patte,43.0,3.81,2.53,3.6,,,0.767,0.0,6.0,86.0,51.0,0.86,44.0,113.0,0.56,28.9,20.0,"Radish seeds, sprouted, raw",0.8,SR Legacy,radish greens,170095.0,420.0
+bamboo shoots,27.0,2.6,0.3,5.2,2.2,3.0,0.069,0.0,4.0,533.0,13.0,0.5,3.0,59.0,1.1,4.0,1.0,"Bamboo shoots, raw",1.15,SR Legacy,bamboo shoots,169210.0,420.0
+fried bread cubes,462.0,8.02,26.2,48.6,1.5,12.2,6.83,,418.0,104.0,215.0,1.78,19.0,157.0,0.91,,,"Restaurant, Latino, bunuelos (fried yeast bread)",0.58,SR Legacy,fried bread cubes,168071.0,420.0
+mixed berries,349.0,14.3,0.39,77.1,13.0,45.6,0.0,0.0,298.0,,190.0,6.8,,,,48.4,,"Goji berries, dried",0.71,SR Legacy,mixed berries,173032.0,420.0
+jamun,52.7,0.578,0.282,13.5,1.35,7.96,,,0.0,186.0,4.03,0.0,6.62,18.6,0.045,1.82,,"Plum, black, with skin, raw",0.94,Foundation,black plum,2710837.0,420.0
+पानी,,,,,,,,,,,,,,,,,,,0.0,,पानी,,420.0
+date syrup,341.0,0.0,0.0,85.1,0.1,53.0,0.0,0.0,0.0,7.0,8.0,0.04,1.0,0.0,0.26,1.6,0.0,Fruit syrup,0.68,SR Legacy,date syrup,167953.0,417.0
+green chili,40.0,2.0,0.2,9.46,1.5,5.1,0.021,0.0,7.0,340.0,18.0,1.2,25.0,46.0,0.3,242.0,59.0,"Peppers, hot chili, green, raw",0.71,SR Legacy,green chili,170497.0,416.0
+figs,74.0,0.75,0.3,19.2,2.9,16.3,0.06,0.0,1.0,232.0,35.0,0.37,17.0,14.0,0.15,2.0,7.0,"Figs, raw",1.15,SR Legacy,figs,173021.0,416.0
+flax seed powder,337.0,49.2,2.39,35.9,,,0.268,0.0,3.0,2490.0,244.0,13.7,306.0,701.0,5.06,0.0,2.0,"Soy meal, defatted, raw",0.69,SR Legacy,flax meal,172445.0,410.0
+fresh turmeric root,72.0,1.53,0.15,17.3,3.3,2.9,0.025,0.0,5.0,308.0,41.0,0.8,38.0,51.0,0.33,3.0,0.0,"Burdock root, raw",0.57,SR Legacy,fresh turmeric root,169974.0,409.0
+double beans,47.0,1.8,3.2,2.8,0.1,0.0,1.17,4.0,2.0,408.0,13.0,1.96,37.0,88.0,0.49,0.0,0.0,"Beans, liquid from stewed kidney beans",0.64,SR Legacy,double beans,169885.0,408.0
+mint,187.0,0.0,0.01,5.75,0.0,5.75,0.0,0.0,4.0,1.0,0.0,0.03,0.0,3.0,0.05,0.0,0.0,Mint julep,0.79,Survey (FNDDS),mint,2710643.0,402.0
+dry ginger powder,389.0,0.1,0.2,99.1,0.0,95.45,0.0,0.0,38.0,6.0,4.0,0.44,1.0,5.0,0.0,0.3,0.0,"Strawberry beverage powder, dry mix, not reconstituted",0.61,Survey (FNDDS),dry ginger powder,2705591.0,402.0
+figaro pure olive oil,900.0,0.0,100.0,0.0,0.0,0.0,15.52,0.0,2.0,1.0,1.0,0.56,0.0,0.0,0.0,0.0,0.0,Olive oil,0.55,Survey (FNDDS),figaro pure olive oil,2710186.0,402.0
+confectioners sugar,399.0,0.0,0.0,99.8,,99.2,,,3.0,29.0,12.0,0.37,2.0,1.0,0.03,,,"Sugar, turbinado",0.56,SR Legacy,confectioners sugar,170674.0,401.0
+lebanese cucumber,56.0,13.0,0.4,0.0,,,,,,,30.0,0.6,,,,,,"Sea cucumber, yane (Alaska Native)",0.73,SR Legacy,lebanese cucumber,167618.0,400.0
+bamboo shots,27.0,2.6,0.3,5.2,2.2,3.0,0.069,0.0,4.0,533.0,13.0,0.5,3.0,59.0,1.1,4.0,1.0,"Bamboo shoots, raw",0.88,SR Legacy,bamboo shots,169210.0,400.0
+english cucumbers,245.0,7.02,1.75,50.2,3.5,1.75,0.0,0.0,386.0,130.0,140.0,2.53,33.0,127.0,0.97,0.0,0.0,"English muffins, whole grain white",0.66,SR Legacy,english cucumbers,174093.0,400.0
+zucchini,35.0,1.0,0.28,7.44,0.8,6.94,0.07,0.0,951.0,217.0,15.0,0.31,15.0,32.0,0.27,12.6,8.0,"Zucchini, pickled",1.0,Survey (FNDDS),zucchini,2710104.0,400.0
+japanese eggplant,25.0,0.98,0.18,5.88,3.0,3.53,0.034,0.0,2.0,229.0,9.0,0.23,14.0,24.0,0.16,2.2,1.0,"Eggplant, raw",0.72,SR Legacy,japanese eggplant,2709785.0,400.0
+dry fruits,,,,,,,,,,,,,,,,,,,0.0,,dry fruits,,399.0
+red poha,70.0,1.89,0.14,15.9,1.7,1.29,0.035,0.0,18.0,455.0,10.0,0.73,22.0,61.0,0.33,8.6,0.0,"Potatoes, red, flesh and skin, raw",0.59,SR Legacy,red poha,170029.0,397.0
+fresh red chillies,19.6,0.656,0.083,4.06,1.31,2.64,,,51.2,198.0,21.5,0.0,8.94,17.9,0.104,17.8,,"Radishes, red, raw",0.65,Foundation,red chillies,2747665.0,397.0
+tagliatelle pasta,371.0,13.0,1.51,74.7,3.2,2.67,0.277,0.0,6.0,223.0,21.0,3.3,53.0,189.0,1.41,0.0,0.0,"Pasta, dry, enriched",0.58,SR Legacy,tagliatelle pasta,169736.0,396.0
+rabodi,386.0,9.88,5.22,74.9,,5.38,0.82,,13.0,511.0,15.0,1.92,124.0,337.0,3.05,0.0,,"Corn, dried (Navajo)",0.63,SR Legacy,dried corn papad,167631.0,396.0
+lotus seeds,89.0,4.13,0.53,17.3,,,0.088,0.0,1.0,367.0,44.0,0.95,56.0,168.0,0.28,0.0,1.0,"Seeds, lotus seeds, raw",0.96,SR Legacy,lotus seeds,168591.0,396.0
+balsamic vinegar,88.0,0.49,0.0,17.0,,15.0,0.0,,23.0,112.0,27.0,0.72,12.0,19.0,0.08,0.0,0.0,"Vinegar, balsamic",0.9,SR Legacy,balsamic vinegar,172241.0,395.0
+olive oil,900.0,0.0,100.0,0.0,0.0,0.0,15.52,0.0,2.0,1.0,1.0,0.56,0.0,0.0,0.0,0.0,0.0,Olive oil,1.0,Survey (FNDDS),olive oil,2710186.0,395.0
+del monte chifferi rigati pasta,,,,,,,,,,,,,,,,,,,0.0,,del monte chifferi rigati pasta,,392.0
+schezwan sauce,438.0,7.68,18.3,60.5,1.0,10.3,8.44,23.0,3200.0,428.0,204.0,0.5,36.0,283.0,1.11,0.9,56.0,"Sauce, cheese sauce mix, dry",0.61,SR Legacy,schezwan sauce,171584.0,391.0
+rose petals,25.0,0.6,0.3,5.7,,,,0.0,0.0,123.0,29.0,0.07,5.0,8.0,0.06,22.3,17.0,"Rose-apples, raw",0.72,SR Legacy,rose petals,168171.0,388.0
+wheat germ,360.0,23.2,9.72,51.8,13.2,,1.66,0.0,12.0,892.0,39.0,6.26,239.0,842.0,12.3,0.0,0.0,"Wheat germ, crude",1.1,SR Legacy,wheat germ,168892.0,387.0
+boiled peanuts,318.0,13.5,22.01,21.26,8.8,2.47,3.055,0.0,751.0,180.0,55.0,1.01,102.0,198.0,1.83,0.0,0.0,"Peanuts, boiled",0.83,Survey (FNDDS),boiled peanuts,2707513.0,386.0
+fried rice,174.0,3.84,3.19,32.5,1.1,0.62,0.493,18.0,361.0,69.0,11.0,0.46,10.0,44.0,0.69,3.8,22.0,"Rice, fried, meatless",0.79,Survey (FNDDS),fried rice,2708951.0,384.0
+green tur dal,,,,,,,,,,,,,,,,,,,0.0,,green tur dal,,384.0
+white beans,188.0,9.04,6.83,23.32,5.9,0.32,0.954,0.0,221.0,521.0,84.0,3.45,59.0,105.0,1.28,0.0,0.0,"White beans, NFS",1.0,Survey (FNDDS),white beans,2707353.0,384.0
+chiroti rava,,,,,,,,,,,,,,,,,,,0.0,,chiroti rava,,382.0
+soya chunks,,,,,,,,,,,,,,,,,,,0.0,,soya chunks,,378.0
+rum,231.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,0.0,0.04,0.0,4.0,0.04,0.0,0.0,Rum,1.0,Survey (FNDDS),rum,2710703.0,377.0
+green chilli sauce,38.0,1.13,0.89,6.36,1.9,3.5,0.0,0.0,906.0,259.0,9.0,0.65,19.0,41.0,0.25,12.3,11.0,"Enchilada sauce, green",0.7,Survey (FNDDS),green chilli sauce,2709742.0,375.0
+flax seeds,545.0,18.04,37.28,34.36,23.1,1.55,3.28,0.0,37.0,793.0,230.0,5.78,372.0,556.0,4.74,0.6,0.0,Flax seeds,1.0,Survey (FNDDS),flax seeds,2707588.0,369.0
+gulkand,,,,,,,,,,,,,,,,,,,0.0,,gulkand,,367.0
+sunflower seeds,567.0,18.45,47.56,25.92,10.6,5.55,4.983,0.0,612.0,812.0,68.0,3.63,123.0,1103.0,5.05,1.3,0.0,"Sunflower seeds, flavored",1.0,Survey (FNDDS),sunflower seeds,2707584.0,365.0
+caramelized onions,70.0,3.98,0.32,13.5,3.5,,0.057,0.0,61.0,203.0,23.0,1.54,21.0,59.0,0.48,14.0,27.0,"Peas and onions, frozen, unprepared",0.65,SR Legacy,caramelized onions,170020.0,363.0
+bourbon biscuits,263.0,6.1,5.6,47.4,,,1.37,0.0,670.0,456.0,17.0,2.75,30.0,236.0,0.6,0.0,0.0,"Biscuits, mixed grain, refrigerated dough",0.68,SR Legacy,bourbon biscuits,172671.0,362.0
+bread,408.0,10.4,20.8,44.8,2.1,2.08,6.25,10.0,750.0,84.0,90.0,2.49,17.0,120.0,0.96,0.0,24.0,"Bread, cheese",1.1,SR Legacy,bread,167944.0,360.0
+raw bananas,89.0,1.09,0.33,22.8,2.6,12.2,0.112,0.0,1.0,358.0,5.0,0.26,27.0,22.0,0.15,8.7,3.0,"Bananas, raw",1.04,SR Legacy,raw bananas,173944.0,360.0
+pickled onions,38.0,0.86,0.08,8.46,1.7,5.8,0.042,0.0,1.0,171.0,17.0,0.24,9.0,33.0,0.17,8.2,0.0,"Onions, raw",0.7,SR Legacy,pickled onions,2709795.0,360.0
+rye bread,259.0,8.5,3.3,48.3,5.8,3.85,0.626,0.0,570.0,166.0,73.0,2.83,40.0,125.0,1.14,0.4,0.0,"Bread, rye",0.96,SR Legacy,rye bread,2707755.0,360.0
+amaranth seeds,23.0,2.46,0.33,4.02,,,0.091,0.0,20.0,611.0,215.0,2.32,55.0,50.0,0.9,43.3,146.0,"Amaranth leaves, raw",0.74,SR Legacy,amaranth seeds,168385.0,360.0
+red radish,19.6,0.656,0.083,4.06,1.31,2.64,,,51.2,198.0,21.5,0.0,8.94,17.9,0.104,17.8,,"Radishes, red, raw",0.73,Foundation,red radish,2747665.0,360.0
+brown bread,195.0,5.2,1.5,43.3,4.7,2.42,0.282,1.0,631.0,318.0,70.0,2.1,63.0,112.0,0.5,0.0,25.0,"Bread, boston brown, canned",0.91,SR Legacy,brown bread,174907.0,360.0
+bisleri fonzo,,,,,,,,,,,,,,,,,,,0.0,,bisleri fonzo,,350.0
+champagne,120.0,0.16,0.06,11.5,0.1,9.52,0.004,0.0,4.0,83.0,8.0,0.25,8.0,11.0,0.1,4.0,0.0,Champagne punch,0.88,Survey (FNDDS),champagne,2710675.0,350.0
+tabasco original,100.0,0.0,6.67,6.67,0.0,0.0,0.0,0.0,67.0,,0.0,0.0,,,,0.0,,SILK Original Creamer,0.62,SR Legacy,tabasco original,175231.0,346.0
+macaroni,367.0,13.1,1.04,74.9,4.3,,0.15,0.0,43.0,285.0,34.0,4.28,46.0,116.0,0.76,0.0,8.0,"Macaroni, vegetable, enriched, dry",1.1,SR Legacy,macaroni,168903.0,346.0
+canned cherries,42.0,0.69,0.21,10.4,1.2,6.99,,,4.0,115.0,11.0,0.64,8.0,16.0,0.07,0.3,,"Cherries, sour, canned, water pack, drained",0.95,SR Legacy,canned cherries,167769.0,343.0
+cane sugar,74.0,0.0,0.0,20.17,0.0,20.17,0.0,0.0,43.0,11.0,7.0,0.1,3.0,3.0,0.02,0.0,0.0,Sugar cane beverage,0.71,Survey (FNDDS),cane sugar,2710606.0,343.0
+semia,,,,,,,,,,,,,,,,,,,0.0,,semia,,336.0
+summer salad,19.0,1.01,0.27,3.88,1.0,2.88,0.093,0.0,2.0,222.0,21.0,0.44,20.0,32.0,0.29,19.3,8.0,"Summer squash, yellow, raw",0.66,Survey (FNDDS),summer salad,2709807.0,336.0
+hash browns,272.0,2.58,17.0,28.9,2.7,0.56,2.54,0.0,566.0,355.0,19.0,0.6,21.0,98.0,0.36,5.4,0.0,"Fast foods, potatoes, hash browns, round pieces or patty",0.84,SR Legacy,hash browns,173273.0,336.0
+chamomile tea,1.0,0.0,0.0,0.2,0.0,0.0,0.002,0.0,1.0,9.0,2.0,0.08,1.0,0.0,0.04,0.0,1.0,"Beverages, tea, herb, brewed, chamomile",0.69,SR Legacy,chamomile tea,174156.0,336.0
+white garbanzo,378.0,20.5,6.04,63.0,12.2,10.7,0.603,0.0,24.0,718.0,57.0,4.31,79.0,252.0,2.76,4.0,3.0,"Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",0.71,SR Legacy,white garbanzo,173756.0,336.0
+khaman dhokla,,,,,,,,,,,,,,,,,,,0.0,,khaman dhokla,,336.0
+shrikhand,,,,,,,,,,,,,,,,,,,0.0,,shrikhand,,336.0
+musk melon,21.0,0.84,0.2,4.06,0.3,3.36,,,11.0,140.0,13.0,0.21,10.0,9.0,0.14,8.1,,"Melon, banana (Navajo)",0.68,SR Legacy,musk melon,167629.0,336.0
+red black eyed beans,181.0,8.23,7.01,22.04,8.1,0.3,0.999,0.0,217.0,330.0,25.0,1.96,65.0,130.0,1.04,0.0,0.0,"Black beans, NFS",0.6,Survey (FNDDS),red black eyed beans,2707359.0,336.0
+fruit,68.0,0.68,0.21,16.24,1.8,12.0,0.052,0.0,1.0,206.0,13.0,0.12,14.0,18.0,0.09,19.8,5.0,"Fruit, NFS",1.0,Survey (FNDDS),fruit,2709213.0,336.0
+roti,297.0,11.2,7.45,46.4,4.9,2.72,1.95,,409.0,266.0,93.0,3.01,62.0,184.0,1.57,,,"Bread, chapati or roti, plain, commercially prepared",0.71,SR Legacy,roti,171844.0,336.0
+kabuli channa,,,,,,,,,,,,,,,,,,,0.0,,kabuli channa,,336.0
+gongura,,,,,,,,,,,,,,,,,,,0.0,,gongura,,336.0
+pita saga,457.0,11.79,15.2,68.26,3.8,4.76,1.342,0.0,854.0,129.0,17.0,4.59,37.0,124.0,0.96,0.0,0.0,Pita chips,0.57,Survey (FNDDS),pita saga,2708215.0,336.0
+tender mango,78.5,0.688,0.681,17.4,1.29,11.1,,,0.0,204.0,10.0,0.0,10.6,17.7,0.102,168.0,,"Mango, Ataulfo, peeled, raw",0.69,Foundation,tender mango,2710834.0,336.0
+beer,43.0,0.46,0.0,3.55,0.0,0.0,0.0,0.0,4.0,27.0,4.0,0.02,6.0,14.0,0.01,0.0,0.0,Beer,1.0,Survey (FNDDS),beer,2710616.0,336.0
+yam,118.0,1.53,0.17,27.9,4.1,0.5,0.037,0.0,9.0,816.0,17.0,0.54,21.0,55.0,0.24,17.1,7.0,"Yam, raw",1.15,SR Legacy,yam,170071.0,334.0
+del monte tandoori mayo,,,,,,,,,,,,,,,,,,,0.0,,del monte tandoori mayo,,333.0
+oysters,51.0,5.71,1.71,2.72,0.0,0.62,0.474,40.0,85.0,156.0,59.0,4.61,18.0,97.0,39.3,0.0,13.0,"Oysters, raw",1.05,Survey (FNDDS),oysters,2706351.0,330.0
+mustard sauce,22.0,2.2,0.3,3.9,2.8,,0.015,0.0,21.0,449.0,210.0,1.5,11.0,28.0,0.17,130.0,495.0,"Mustard spinach, (tendergreen), raw",0.79,SR Legacy,mustard sauce,168438.0,328.0
+custard powder,101.0,1.7,0.6,25.2,2.4,,0.231,0.0,4.0,382.0,30.0,0.71,18.0,21.0,,19.2,2.0,"Custard-apple, (bullock's-heart), raw",0.73,SR Legacy,custard powder,171725.0,322.0
+dark soy sauce,53.0,8.14,0.57,4.93,0.8,0.4,0.073,0.0,5493.0,435.0,33.0,1.45,74.0,166.0,0.87,0.0,0.0,Soy sauce,0.72,Survey (FNDDS),dark soy sauce,2707442.0,321.0
+watermelon seeds,557.0,28.3,47.4,15.3,,,9.78,0.0,99.0,648.0,54.0,7.28,515.0,755.0,10.2,0.0,0.0,"Seeds, watermelon seed kernels, dried",0.84,SR Legacy,watermelon seeds,169407.0,315.0
+linguine pasta,371.0,13.0,1.51,74.7,3.2,2.67,0.277,0.0,6.0,223.0,21.0,3.3,53.0,189.0,1.41,0.0,0.0,"Pasta, dry, enriched",0.61,SR Legacy,linguine pasta,169736.0,312.0
+wild rice,357.0,14.7,1.08,74.9,6.2,2.5,0.156,0.0,7.0,427.0,21.0,1.96,177.0,433.0,5.96,0.0,1.0,"Wild rice, raw",1.15,SR Legacy,wild rice,169726.0,312.0
+bulgur wheat,372.0,11.8,2.42,75.9,11.7,,,,2.18,358.0,34.1,2.62,119.0,312.0,2.15,,,"Bulgur, dry, raw",0.73,Foundation,bulgur wheat,2710820.0,312.0
+decorative sugar,399.0,0.0,0.0,99.8,,99.2,,,3.0,29.0,12.0,0.37,2.0,1.0,0.03,,,"Sugar, turbinado",0.59,SR Legacy,decorative sugar,170674.0,310.0
+jam,278.0,0.37,0.07,68.86,1.1,48.5,0.01,0.0,32.0,77.0,20.0,0.49,4.0,19.0,0.06,8.8,0.0,Jam,1.0,Survey (FNDDS),jam,2710301.0,308.0
+pomegranate,83.0,1.67,1.17,18.7,4.0,13.67,0.12,0.0,3.0,236.0,10.0,0.3,12.0,36.0,0.35,10.2,0.0,"Pomegranate, raw",1.05,Survey (FNDDS),pomegranate,2709267.0,308.0
+pitted cherries,83.0,0.73,0.21,21.1,2.3,16.2,0.041,0.0,3.0,148.0,10.0,0.35,9.0,20.0,0.1,3.6,12.0,"Cherries, sweet, canned, pitted, heavy syrup, drained",0.95,SR Legacy,pitted cherries,167770.0,307.0
+fennel bulb,31.0,1.24,0.2,7.3,3.1,3.93,0.09,0.0,52.0,414.0,49.0,0.73,17.0,50.0,0.2,12.0,48.0,"Fennel bulb, raw",1.05,Survey (FNDDS),fennel bulb,2709779.0,306.0
+millet flour,382.0,10.8,4.25,75.1,3.5,1.66,0.536,,4.0,224.0,14.0,3.94,119.0,285.0,2.63,0.0,,Millet flour,1.1,SR Legacy,millet flour,172023.0,300.0
+maida,364.0,10.3,0.98,76.3,2.7,0.27,0.155,0.0,2.0,107.0,15.0,1.17,22.0,108.0,0.7,0.0,0.0,"Wheat flour, white, all-purpose, unenriched",0.86,SR Legacy,"wheat flour, white, all-purpose",169761.0,300.0
+idiyappam,,,,,,,,,,,,,,,,,,,0.0,,idiyappam,,300.0
+radishes,16.0,0.68,0.1,3.4,1.6,1.86,0.032,0.0,39.0,233.0,25.0,0.34,10.0,20.0,0.28,14.8,0.0,"Radishes, raw",1.15,SR Legacy,radishes,169276.0,300.0
+gongura leaves,93.0,5.6,2.12,17.3,11.0,6.3,0.336,0.0,9.0,272.0,363.0,2.63,95.0,91.0,0.67,11.1,1380.0,"Grape leaves, raw",0.78,SR Legacy,gongura leaves,168575.0,300.0
+cowpea pods,44.0,3.3,0.3,9.5,3.3,5.04,0.079,0.0,4.0,215.0,65.0,1.0,58.0,65.0,0.34,33.0,68.0,"Cowpeas, young pods with seeds, raw",0.79,SR Legacy,cowpea pods,168405.0,300.0
+del monte tricolour spirali pasta,,,,,,,,,,,,,,,,,,,0.0,,del monte tricolour spirali pasta,,300.0
+mutton liver,234.0,33.4,11.1,0.08,,,5.14,109.0,135.0,409.0,10.0,4.76,31.0,272.0,5.93,,,"Mutton, cooked, roasted (Navajo)",0.58,SR Legacy,mutton liver,167634.0,300.0
+pohala fish,124.0,20.0,4.24,0.0,0.0,,0.915,59.0,60.0,372.0,7.0,0.48,33.0,227.0,0.81,0.0,120.0,"Fish, bluefish, raw",0.67,SR Legacy,pohala fish,171949.0,300.0
+maltesers,505.0,8.1,24.8,61.7,,51.9,,,,,,,,,,,,"MALTESERS, CHOCOLATE MALT BALLS",1.0,Branded,maltesers,2088640.0,300.0
+quinoa flour,385.0,11.9,6.6,69.5,6.3,,,,6.32,551.0,37.6,4.53,164.0,369.0,2.77,,,"Flour, quinoa",0.89,Foundation,quinoa flour,2512372.0,300.0
+potato masala,157.0,1.96,9.4,16.2,1.3,4.95,1.44,17.0,329.0,242.0,15.0,0.5,15.0,53.0,0.33,0.8,19.0,Potato salad with egg,0.67,SR Legacy,potato masala,173343.0,300.0
+whole wheat pita bread,262.0,9.8,1.71,55.9,6.1,2.87,0.208,0.0,421.0,170.0,15.0,3.06,69.0,180.0,1.52,0.0,0.0,"Bread, pita, whole-wheat",0.79,SR Legacy,whole wheat pita bread,174916.0,300.0
+del monte black olives,,,,,,,,,,,,,,,,,,,0.0,,del monte black olives,,292.0
+red chili,40.0,1.87,0.44,8.81,1.5,5.3,0.042,0.0,9.0,322.0,14.0,1.03,23.0,43.0,0.26,144.0,48.0,"Peppers, hot chili, red, raw",0.71,SR Legacy,red chili,170106.0,289.0
+sprouted ragi,122.0,13.1,6.7,9.57,1.1,,0.929,0.0,14.0,484.0,67.0,2.1,72.0,164.0,1.17,15.3,1.0,"Soybeans, mature seeds, sprouted, raw",0.59,SR Legacy,sprouted ragi,169284.0,288.0
+kokum,57.0,0.09,0.12,14.7,0.5,12.7,,0.0,7.0,27.0,10.0,0.75,4.0,2.0,0.02,7.1,0.0,"Tamarind nectar, canned",0.61,SR Legacy,malabar tamarind,167786.0,286.0
+multigrain flour,456.0,2.5,15.4,76.9,3.0,3.9,5.71,,890.0,86.0,28.0,0.56,15.0,57.0,0.44,,,"Crackers, gluten-free, multigrain and vegetable, made with corn starch and white rice flour",0.72,SR Legacy,multigrain flour,174103.0,285.0
+thai red curry paste,19.0,0.0,15.6,12.5,,,,,1120.0,,,,,,,,,"THAI RED CURRY PASTE, THAI RED CURRY",1.0,Branded,thai red curry paste,1978518.0,284.0
+thai yellow curry paste,233.0,0.0,16.7,20.0,6.7,6.67,0.0,0.0,2000.0,,133.0,4.8,,,,0.0,,"THAI YELLOW CURRY PASTE, MEDIUM SPICY",1.0,Branded,thai yellow curry paste,1899749.0,284.0
+oats,381.0,12.5,5.8,69.8,,,,,0.311,376.0,51.3,3.8,129.0,417.0,2.84,,,"Oats, whole grain, steel cut",1.1,Foundation,oats,2346397.0,280.0
+singoda flour,327.0,51.5,1.22,33.9,17.5,16.4,0.136,0.0,20.0,2380.0,241.0,9.24,290.0,674.0,2.46,0.0,2.0,"Soy flour, defatted",0.71,SR Legacy,singoda flour,174275.0,280.0
+puff pastry sheet,551.0,7.3,38.1,45.1,1.5,0.74,9.64,0.0,249.0,61.0,10.0,2.56,16.0,60.0,0.53,0.0,0.0,"Puff pastry, frozen, ready-to-bake",0.83,SR Legacy,puff pastry sheet,172790.0,275.0
+pumpkin seeds,567.0,29.49,48.47,14.54,6.4,1.27,8.443,0.0,477.0,779.0,52.0,7.97,543.0,1160.0,7.55,1.8,0.0,"Pumpkin seeds, salted",1.0,Survey (FNDDS),pumpkin seeds,2707580.0,273.0
+sundakkai,201.0,13.3,16.0,0.0,0.0,,5.31,95.0,48.0,173.0,145.0,1.61,13.0,115.0,2.9,0.0,0.0,"Turkey, mechanically deboned, from turkey frames, raw",0.7,SR Legacy,turkey berries,171504.0,273.0
+chironji,,,,,,,,,,,,,,,,,,,0.0,,chironji,,272.0
+chocolate wafers,433.0,6.6,14.2,72.7,3.4,37.4,4.24,2.0,580.0,210.0,31.0,4.01,53.0,132.0,1.09,0.0,3.0,"Cookies, chocolate wafers",0.77,SR Legacy,chocolate wafers,172714.0,270.0
+bread crumbs,395.0,13.4,5.3,72.0,4.5,6.2,1.2,0.0,732.0,196.0,183.0,4.83,43.0,165.0,1.45,0.0,0.0,"Bread, crumbs, dry, grated, plain",0.89,SR Legacy,bread crumbs,174928.0,270.0
+crusty bread log,298.0,8.51,9.57,44.7,2.1,2.13,2.13,0.0,532.0,,43.0,2.3,,,,0.0,,CRUSTY GARLIC BREAD LOAF,0.71,Branded,crusty bread log,2055728.0,270.0
+black sesame seeds,631.0,20.45,61.21,11.73,11.6,0.48,9.055,0.0,47.0,370.0,60.0,6.36,345.0,667.0,6.73,0.0,3.0,Sesame seeds,0.73,Survey (FNDDS),black sesame seeds,2707586.0,270.0
+star fruit,322.0,0.34,0.07,82.7,1.6,80.7,0.01,0.0,98.0,56.0,18.0,0.17,4.0,5.0,0.05,0.0,1.0,Candied fruit,0.65,SR Legacy,star fruit,167781.0,268.0
+flaxmeal egg replacer,250.0,0.0,0.0,83.3,16.7,0.0,0.0,0.0,2500.0,,333.0,0.0,,,,0.0,,EGG REPLACER,0.7,Branded,flaxmeal egg replacer,1777364.0,268.0
+bacon strips,309.0,11.69,29.52,5.31,2.6,0.0,4.622,0.0,1465.0,170.0,23.0,2.41,19.0,70.0,0.42,0.0,4.0,"Bacon strip, meatless",0.73,Survey (FNDDS),bacon strips,2707465.0,268.0
+wheat bran,216.0,15.6,4.25,64.5,42.8,0.41,0.63,0.0,2.0,1180.0,73.0,10.6,611.0,1010.0,7.27,0.0,0.0,"Wheat bran, crude",1.1,SR Legacy,wheat bran,169722.0,267.0
+dried oregano,265.0,9.0,4.28,68.9,42.5,4.09,1.55,0.0,25.0,1260.0,1600.0,36.8,270.0,148.0,2.69,2.3,85.0,"Spices, oregano, dried",0.71,SR Legacy,dried oregano,171328.0,266.0
+green grapes,80.1,0.899,0.232,18.6,,16.1,,,3.17,218.0,9.9,0.199,7.12,22.0,0.027,3.02,,"Grapes, green, seedless, raw",0.98,Foundation,green grapes,2346413.0,266.0
+green chilies,15.0,0.69,0.08,3.62,,,0.011,0.0,401.0,107.0,20.0,0.26,11.0,14.0,0.13,6.2,20.0,"Tomatoes, red, ripe, canned, with green chilies",0.7,SR Legacy,green chilies,170053.0,265.0
+napa cabbage,12.0,1.1,0.17,2.23,,,,0.0,11.0,87.0,29.0,0.74,8.0,19.0,0.14,3.2,13.0,"Cabbage, napa, cooked",0.87,SR Legacy,napa cabbage,168572.0,264.0
+bud garlic,143.0,6.62,0.38,28.2,2.7,1.0,0.089,0.0,17.0,401.0,181.0,1.7,25.0,153.0,1.16,10.0,0.0,"Garlic, raw",0.78,Foundation,bud garlic,2709786.0,264.0
+prunes,113.0,1.23,0.24,29.7,,,0.02,0.0,2.0,353.0,24.0,1.17,21.0,37.0,0.25,0.0,26.0,"Prunes, dehydrated (low-moisture), stewed",1.1,SR Legacy,prunes,168161.0,262.0
+laung,,,,,,,,,,,,,,,,,,,0.0,,laung,,257.0
+baking soda,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,27400.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"Leavening agents, baking soda",0.82,SR Legacy,baking soda,175040.0,256.0
+rice ada,243.0,8.9,4.6,43.5,4.9,4.67,0.709,0.0,269.0,215.0,69.0,3.61,80.0,178.0,1.31,0.0,0.0,"Bread, rice bran",0.66,SR Legacy,rice ada,174923.0,256.0
+cheese spread,295.0,7.1,28.6,3.5,0.0,3.5,18.0,90.0,436.0,112.0,71.0,1.13,6.0,91.0,0.51,0.0,302.0,"Cheese spread, cream cheese base",1.1,SR Legacy,cheese spread,169081.0,256.0
+white onion,155.0,10.9,2.37,22.5,1.2,6.06,0.505,22.0,305.0,285.0,142.0,1.52,23.0,139.0,0.64,1.1,3.0,"Fast foods, submarine sandwich, sweet onion chicken teriyaki on white bread with lettuce, tomato and sweet onion sauce",0.79,SR Legacy,white onion,170306.0,254.0
+barbeque sauce,172.0,0.82,0.63,40.77,0.9,33.24,0.045,0.0,1027.0,232.0,33.0,0.64,13.0,20.0,0.17,0.6,11.0,Barbecue sauce,0.71,Survey (FNDDS),barbeque sauce,2709750.0,253.0
+save,267.0,0.0,26.7,6.67,0.0,3.33,3.33,33.0,767.0,,0.0,0.0,,,,0.0,,"SAVE TODAY, DRESSING, RANCH, RANCH",0.79,Branded,save,1856424.0,252.0
+pigeonpea,136.0,7.2,1.64,23.9,5.1,3.0,0.354,0.0,5.0,552.0,42.0,1.6,68.0,127.0,1.04,39.0,3.0,"Pigeonpeas, immature seeds, raw",0.62,SR Legacy,pigeonpea,170025.0,252.0
+kidney beans,177.0,8.06,6.97,21.19,6.9,0.3,0.936,0.0,218.0,375.0,26.0,2.74,42.0,132.0,1.0,1.1,0.0,"Kidney beans, NFS",1.0,Survey (FNDDS),kidney beans,2707379.0,252.0
+roasted chana dal,380.0,22.0,6.0,60.0,18.0,12.0,2.0,0.0,50.0,,80.0,3.6,,,,0.0,,CHANA DAL,0.68,Branded,roasted chana dal,2281793.0,252.0
+hazelnut,133.0,0.0,6.67,20.0,0.0,20.0,0.0,0.0,67.0,,0.0,0.0,,,,200.0,,SILK Hazelnut Creamer,0.88,SR Legacy,hazelnut,173782.0,252.0
+oatmeal,56.0,2.12,0.46,12.19,2.0,0.41,0.076,0.0,70.0,51.0,9.0,0.46,20.0,55.0,0.55,0.0,0.0,"Oatmeal, multigrain",1.0,Survey (FNDDS),oatmeal,2708398.0,252.0
+risotto,157.0,12.9,1.43,109.0,1.4,1.43,1.43,0.0,1430.0,,0.0,0.0,,,,0.0,,RISOTTO,1.0,Branded,risotto,777970.0,252.0
+plantain stem,122.0,1.3,0.35,31.89,1.7,17.51,0.0,0.0,4.0,487.0,3.0,0.55,36.0,32.0,0.19,18.4,56.0,"Plantain, raw",0.68,Survey (FNDDS),plantain stem,2709560.0,252.0
+jawla fish,124.0,20.0,4.24,0.0,0.0,,0.915,59.0,60.0,372.0,7.0,0.48,33.0,227.0,0.81,0.0,120.0,"Fish, bluefish, raw",0.69,SR Legacy,jawla fish,171949.0,250.0
+beef,198.0,14.7,14.9,0.14,0.0,,4.73,54.0,1220.0,297.0,7.0,1.69,14.0,117.0,2.85,27.0,0.0,"Beef, cured, corned beef, brisket, raw",1.15,SR Legacy,beef,170199.0,250.0
+stock lemon grass,99.0,1.82,0.49,25.3,,,0.119,0.0,6.0,723.0,65.0,8.17,60.0,101.0,2.23,2.6,0.0,"Lemon grass (citronella), raw",0.75,SR Legacy,stock lemon grass,168573.0,250.0
+squid,43.9,8.81,0.551,0.932,,,,,272.0,9.48,10.6,0.0,10.5,63.8,0.527,,,"Squid (calamari), frozen, tubes only",0.84,Foundation,squid,2747671.0,250.0
+shell pasta,371.0,13.0,1.51,74.7,3.2,2.67,0.277,0.0,6.0,223.0,21.0,3.3,53.0,189.0,1.41,0.0,0.0,"Pasta, dry, enriched",0.66,SR Legacy,shell pasta,169736.0,250.0
+chinese potato,97.0,1.4,0.1,23.9,3.0,4.8,0.026,0.0,14.0,584.0,11.0,0.06,22.0,63.0,0.5,4.0,0.0,"Waterchestnuts, chinese, (matai), raw",0.61,SR Legacy,chinese potato,170066.0,250.0
+kunafa dough,299.0,7.1,6.0,52.6,1.9,0.18,1.47,0.0,483.0,74.0,11.0,3.21,15.0,75.0,0.49,0.0,0.0,Phyllo dough,0.6,SR Legacy,kunafa dough,172791.0,250.0
+ash gourd,20.0,1.2,0.2,4.35,1.1,2.02,0.016,0.0,3.0,139.0,20.0,0.36,14.0,32.0,0.07,12.0,,"Gourd, dishcloth (towelgourd), raw",0.76,SR Legacy,ash gourd,168414.0,250.0
+jackfruit,95.0,1.72,0.64,23.2,1.5,19.1,0.195,0.0,2.0,448.0,24.0,0.23,29.0,21.0,0.13,13.7,5.0,"Jackfruit, raw",1.15,SR Legacy,jackfruit,174687.0,250.0
+falsa,,,,,,,,,,,,,,,,,,,0.0,,falsa,,250.0
+bitter sweet chocolate,,,,,,,,,,,,,,,,,,,0.0,,bitter sweet chocolate,,250.0
+whole wheat oatmeal cookies,421.0,5.48,14.1,68.2,2.9,34.5,3.2,10.0,394.0,219.0,35.0,2.45,,,,0.0,,"Archway Home Style Cookies, Oatmeal",0.6,SR Legacy,whole wheat oatmeal cookies,175074.0,250.0
+lasagna sheets,130.0,6.54,5.33,13.8,1.7,4.23,2.11,13.0,284.0,182.0,111.0,1.27,21.0,107.0,0.91,17.1,46.0,"Lasagna, cheese, frozen, prepared",0.68,SR Legacy,lasagna sheets,173333.0,250.0
+batua,,,,,,,,,,,,,,,,,,,0.0,,batua,,250.0
+arabica,56.0,1.85,0.0,11.8,,11.1,0.0,,56.0,,56.0,,,,,,,"100% ARABICA BEANS, CARAMEL MACCHIATO",0.78,Branded,arabica,1910718.0,250.0
+instant coffee powder,351.0,11.6,0.2,76.0,0.0,0.0,0.101,0.0,23.0,3500.0,140.0,3.8,311.0,286.0,0.11,0.0,0.0,"Beverages, coffee, instant, decaffeinated, powder",0.7,SR Legacy,instant coffee powder,174133.0,244.0
+coffee decoction,62.0,2.06,1.44,10.3,0.0,9.47,0.206,0.0,41.0,132.0,123.0,0.0,0.0,,0.37,0.0,,"SILK Coffee, soymilk",0.57,SR Legacy,coffee decoction,175224.0,241.0
+spinach basil sauce,372.0,4.16,36.4,6.93,2.1,2.6,6.72,,1030.0,195.0,166.0,0.71,40.0,97.0,0.68,0.0,96.0,"Sauce, pesto, CLASSICO, basil pesto, ready-to-serve",0.64,SR Legacy,spinach basil sauce,171582.0,240.0
+multigrain digestive biscuits,,,,,,,,,,,,,,,,,,,0.0,,multigrain digestive biscuits,,240.0
+classic alfredo pasta sauce,150.0,2.12,15.0,1.77,0.0,0.9,8.523,44.0,552.0,39.0,66.0,0.02,4.0,50.0,0.29,0.2,137.0,Alfredo sauce,0.57,Survey (FNDDS),classic alfredo pasta sauce,2705809.0,240.0
+guava juice,23.0,0.4,0.3,4.8,0.3,4.5,0.068,0.0,3.0,97.0,10.0,0.5,12.0,9.0,0.1,1600.0,25.0,"Acerola juice, raw",0.73,SR Legacy,guava juice,171687.0,240.0
+reserved water,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,240.0
+kerala matta rice,363.0,7.23,2.78,76.5,4.6,0.0,0.0,0.0,0.0,,,,,,,,,PALAKKADAN MATTA RICE,0.7,Branded,kerala matta rice,694626.0,240.0
+chana stock,,,,,,,,,,,,,,,,,,,0.0,,chana stock,,240.0
+watermelon rind,19.4,0.531,0.07,4.17,1.54,2.22,,,3.76,272.0,16.9,0.0,9.67,20.7,0.121,7.09,,"Watermelon, seedless, rind only, raw",1.05,Foundation,watermelon rind,2747676.0,240.0
+homemade marinara sauce,147.0,3.84,10.6,9.17,0.2,4.38,2.85,7.0,354.0,156.0,118.0,0.33,14.0,98.0,0.41,0.8,104.0,"Sauce, homemade, white, medium",0.61,SR Legacy,homemade marinara sauce,174525.0,240.0
+green capsicum,81.0,5.42,0.4,14.45,5.7,5.67,0.071,0.0,5.0,244.0,25.0,1.47,33.0,108.0,1.24,40.0,38.0,"Green peas, raw",0.63,Survey (FNDDS),green capsicum,2709797.0,240.0
+/ 2 cup tomato puree,38.0,1.65,0.21,8.98,1.9,4.83,0.029,0.0,202.0,439.0,18.0,1.78,23.0,40.0,0.36,10.6,26.0,"Tomato products, canned, puree, with salt added",0.69,SR Legacy,/ 2 cup tomato puree,170546.0,240.0
+sorrel leaves,93.0,5.6,2.12,17.3,11.0,6.3,0.336,0.0,9.0,272.0,363.0,2.63,95.0,91.0,0.67,11.1,1380.0,"Grape leaves, raw",0.76,SR Legacy,sorrel leaves,168575.0,240.0
+grape juice,60.0,0.37,0.13,14.8,0.2,14.2,0.025,0.0,5.0,104.0,11.0,0.25,10.0,14.0,0.07,25.0,0.0,"Grape juice, canned or bottled, unsweetened, with added ascorbic acid",1.1,SR Legacy,grape juice,173041.0,240.0
+teriyaki sauce,89.0,5.93,0.02,15.56,0.1,14.1,0.0,0.0,3833.0,225.0,25.0,1.7,61.0,154.0,0.1,0.0,0.0,Teriyaki sauce,1.0,Survey (FNDDS),teriyaki sauce,2707445.0,240.0
+panini bread,408.0,10.4,20.8,44.8,2.1,2.08,6.25,10.0,750.0,84.0,90.0,2.49,17.0,120.0,0.96,0.0,24.0,"Bread, cheese",0.64,SR Legacy,panini bread,167944.0,240.0
+green olives,130.0,1.15,12.9,4.96,4.0,0.0,2.3,,1620.0,43.0,121.0,0.31,12.4,7.0,0.09,0.0,25.0,"Olives, green, Manzanilla, stuffed with pimiento",0.93,Foundation,green olives,332791.0,240.0
+coconut curd,357.0,1.17,16.31,53.21,0.2,51.5,15.472,0.0,36.0,101.0,4.0,0.13,17.0,22.0,0.6,0.0,0.0,"Coconut cream, canned, sweetened",0.65,Survey (FNDDS),coconut curd,2707571.0,240.0
+uncooked bananas,89.0,1.09,0.33,22.8,2.6,12.2,0.112,0.0,1.0,358.0,5.0,0.26,27.0,22.0,0.15,8.7,3.0,"Bananas, raw",0.7,SR Legacy,uncooked bananas,173944.0,240.0
+drumsticks,440.0,9.58,44.2,0.79,0.0,0.0,12.1,105.0,51.0,119.0,6.0,0.37,8.0,95.0,0.65,0.0,59.0,"Chicken, skin (drumsticks and thighs), raw",0.83,SR Legacy,drumsticks,172855.0,240.0
+homemade mole sauce,75.0,0.98,3.82,10.77,1.0,7.1,1.875,0.0,493.0,127.0,10.0,0.92,17.0,23.0,0.24,0.3,32.0,Mole sauce,0.68,Survey (FNDDS),homemade mole sauce,2707151.0,240.0
+papaya juice,57.0,0.17,0.15,14.51,0.6,13.91,0.047,0.0,5.0,31.0,10.0,0.34,3.0,0.0,0.15,3.0,18.0,"Papaya juice, 100%",1.0,Survey (FNDDS),papaya juice,2709327.0,240.0
+kala jeera,,,,,,,,,,,,,,,,,,,0.0,,kala jeera,,239.0
+enos fruit salt,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,38758.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,238.0
+peppermint,70.0,3.75,0.94,14.9,8.0,,0.246,0.0,31.0,569.0,243.0,5.08,80.0,73.0,1.11,31.8,212.0,"Peppermint, fresh",1.1,SR Legacy,peppermint,173474.0,235.0
+canned tuna,198.0,29.1,8.21,0.0,0.0,0.0,1.53,18.0,416.0,207.0,13.0,1.39,31.0,311.0,0.9,0.0,23.0,"Fish, tuna, light, canned in oil, drained solids",0.6,SR Legacy,canned tuna,173708.0,235.0
+corn kernels,84.6,2.79,1.63,14.7,2.43,7.37,,,0.0,237.0,0.656,0.388,25.8,75.5,0.556,,,"Corn, sweet, yellow and white kernels,  fresh, raw",0.9,Foundation,corn kernels,2710826.0,234.0
+badi hari mirch,,,,,,,,,,,,,,,,,,,0.0,,badi hari mirch,,234.0
+green onion leaves,93.0,5.6,2.12,17.3,11.0,6.3,0.336,0.0,9.0,272.0,363.0,2.63,95.0,91.0,0.67,11.1,1380.0,"Grape leaves, raw",0.65,SR Legacy,green onion leaves,168575.0,225.0
+coca cola,46.0,0.0,0.0,12.1,0.0,11.7,0.0,0.0,6.0,10.0,2.0,0.0,2.0,1.0,0.01,3.1,0.0,"Beverages, The COCA-COLA company, Minute Maid, Lemonade",0.66,SR Legacy,coca cola,171884.0,224.0
+dijon mustard,100.0,0.0,0.0,0.0,,,,,900.0,,,,,,,,,DIJON MUSTARD,1.0,Branded,dijon mustard,2009723.0,221.0
+khurchan,,,,,,,,,,,,,,,,,,,0.0,,khurchan,,221.0
+mango powder,302.0,12.9,0.44,74.7,16.5,43.9,0.062,0.0,134.0,1930.0,166.0,4.56,178.0,295.0,1.71,117.0,862.0,Tomato powder,0.75,SR Legacy,mango powder,170461.0,220.0
++ 1 onion,346.0,2.15,35.77,3.92,0.2,2.64,8.745,38.0,563.0,103.0,65.0,0.1,7.0,65.0,0.29,0.9,73.0,"Onion dip, regular",0.78,Survey (FNDDS),+ 1 onion,2705621.0,220.0
+sugar syrup,43.0,2.87,2.03,14.2,2.9,0.27,0.746,0.0,343.0,388.0,0.0,2.06,74.0,113.0,0.99,0.0,0.0,"Syrups, chocolate, HERSHEY'S Sugar free, Genuine Chocolate Flavored, Lite Syrup",0.89,SR Legacy,sugar syrup,170677.0,220.0
+glazed cherries,63.0,1.06,0.2,16.0,2.1,12.8,0.038,0.0,0.0,222.0,13.0,0.36,11.0,21.0,0.07,7.0,3.0,"Cherries, sweet, raw",0.75,SR Legacy,glazed cherries,171719.0,220.0
+red onions,44.0,0.94,0.1,9.93,2.2,5.76,,,1.0,197.0,17.0,0.24,11.4,41.0,0.17,8.1,,"Onions, red, raw",1.02,Foundation,red onions,790577.0,220.0
+chakundar,,,,,,,,,,,,,,,,,,,0.0,,chakundar,,218.0
+lahsun ki chutney,143.0,6.62,0.38,28.2,2.7,1.0,0.089,0.0,17.0,401.0,181.0,1.7,25.0,153.0,1.16,10.0,0.0,"Garlic, raw",0.57,Foundation,red garlic chutney,2709786.0,216.0
+cinnamon,452.0,4.45,26.6,48.6,1.2,25.7,12.6,5.0,305.0,102.0,183.0,1.37,14.0,131.0,0.53,0.3,0.0,"Cinnamon buns, frosted (includes honey buns)",0.98,SR Legacy,cinnamon,167940.0,214.0
+kalonji,,,,,,,,,,,,,,,,,,,0.0,,kalonji,,212.0
+turmeric,312.0,9.68,3.25,67.1,22.7,3.21,1.84,0.0,27.0,2080.0,168.0,55.0,208.0,299.0,4.5,0.7,0.0,"Spices, turmeric, ground",0.74,SR Legacy,turmeric,172231.0,211.0
+malabar spinach leaves,23.0,2.98,0.78,2.71,2.1,,,0.0,55.0,256.0,124.0,1.48,48.0,36.0,0.3,5.9,58.0,"Malabar spinach, cooked",0.74,SR Legacy,malabar spinach leaves,169400.0,210.0
+red chili powder,40.0,1.87,0.44,8.81,1.5,5.3,0.042,0.0,9.0,322.0,14.0,1.03,23.0,43.0,0.26,144.0,48.0,"Peppers, hot chili, red, raw",0.66,SR Legacy,red chili powder,170106.0,210.0
+नारीयल पानी,,,,,,,,,,,,,,,,,,,0.0,,नारीयल पानी,,210.0
+nylon sabakki,,,,,,,,,,,,,,,,,,,0.0,,nylon sabakki,,210.0
+red grapes,85.9,0.914,0.164,20.2,,17.3,,,7.0,229.0,10.2,0.162,8.56,24.9,0.036,3.31,,"Grapes, red, seedless, raw",1.02,Foundation,red grapes,2346412.0,210.0
+kalmatta olives,130.0,1.15,12.9,4.96,4.0,0.0,2.3,,1620.0,43.0,121.0,0.31,12.4,7.0,0.09,0.0,25.0,"Olives, green, Manzanilla, stuffed with pimiento",0.64,Foundation,kalmatta olives,332791.0,207.0
+green chilli paste,50.0,0.0,0.0,10.0,5.0,0.0,0.0,0.0,3000.0,,100.0,5.4,,,,0.0,,GREEN CHILLI PASTE,1.0,Branded,green chilli paste,2442208.0,206.0
+melon seeds,191.0,7.4,5.59,29.2,5.2,,1.51,0.0,25.0,941.0,36.0,3.67,54.0,175.0,0.9,6.6,13.0,"Seeds, breadfruit seeds, raw",0.71,SR Legacy,melon seeds,170144.0,205.0
+sugar snap peas,41.0,2.35,0.0,7.06,2.4,3.53,0.0,0.0,0.0,200.0,47.0,2.12,,,,,,SUGAR SNAP PEAS,1.0,Branded,sugar snap peas,2413341.0,204.0
+lemon zest,47.0,1.5,0.3,16.0,10.6,4.17,0.039,0.0,6.0,160.0,134.0,0.8,15.0,12.0,0.25,129.0,3.0,"Lemon peel, raw",0.75,SR Legacy,lemon zest,167749.0,202.0
+rice wine vinegar,19.0,0.04,0.0,0.27,0.0,0.0,0.0,,8.0,39.0,6.0,0.45,4.0,8.0,0.03,0.5,0.0,"Vinegar, red wine",0.72,SR Legacy,rice wine vinegar,172240.0,202.0
+chyawanprash,,,,,,,,,,,,,,,,,,,0.0,,chyawanprash,,200.0
+beetroot greens,22.0,2.2,0.13,4.33,3.7,0.5,0.02,0.0,226.0,762.0,117.0,2.57,70.0,41.0,0.38,30.0,316.0,"Beet greens, raw",0.82,SR Legacy,beetroot greens,2709570.0,200.0
+carp fish,127.0,17.8,5.6,0.0,0.0,0.0,1.08,66.0,49.0,333.0,41.0,1.24,29.0,415.0,1.48,1.6,9.0,"Fish, carp, raw",0.96,SR Legacy,carp fish,171952.0,200.0
+kunafa pastry,551.0,7.3,38.1,45.1,1.5,0.74,9.64,0.0,249.0,61.0,10.0,2.56,16.0,60.0,0.53,0.0,0.0,"Puff pastry, frozen, ready-to-bake",0.72,SR Legacy,kunafa pastry,172790.0,200.0
+achari mayo,,,,,,,,,,,,,,,,,,,0.0,,achari mayo,,200.0
+manathakkali keerai,,,,,,,,,,,,,,,,,,,0.0,,manathakkali keerai,,200.0
+/ 2 teaspoon mango powder,302.0,12.9,0.44,74.7,16.5,43.9,0.062,0.0,134.0,1930.0,166.0,4.56,178.0,295.0,1.71,117.0,862.0,Tomato powder,0.58,SR Legacy,/ 2 teaspoon mango powder,170461.0,200.0
+mango ginger,51.0,0.11,0.06,13.1,0.3,12.4,0.014,0.0,5.0,24.0,17.0,0.36,3.0,2.0,0.02,15.2,35.0,"Mango nectar, canned",0.72,SR Legacy,mango ginger,167785.0,200.0
+great northern beans,343.0,22.9,,62.9,20.0,2.86,,,,,,,,,,,,GREAT NORTHERN BEANS,1.0,Branded,great northern beans,2008714.0,200.0
+basella,19.0,1.8,0.3,3.4,,,,0.0,24.0,510.0,109.0,1.2,65.0,52.0,0.43,102.0,400.0,"Vinespinach, (basella), raw",0.71,SR Legacy,basella,170474.0,200.0
+chocolate cake,399.0,3.63,15.9,60.3,3.2,37.8,4.88,0.0,332.0,176.0,116.0,3.6,36.0,87.0,1.04,1.9,1.0,"Cake, snack cakes, creme-filled, chocolate with frosting",0.82,SR Legacy,chocolate cake,174942.0,200.0
+lime wedges,25.0,0.42,0.07,8.42,0.4,1.69,0.008,0.0,2.0,117.0,14.0,0.09,8.0,14.0,0.08,30.0,2.0,"Lime juice, raw",0.69,SR Legacy,lime wedges,168156.0,200.0
+chhedar cheese,157.0,13.83,10.9,0.0,0.0,0.0,3.402,69.0,941.0,31.0,16.0,1.5,9.0,56.0,0.97,0.0,0.0,Head cheese,0.65,Survey (FNDDS),chhedar cheese,2706180.0,200.0
+yakisoba noodles,364.0,5.95,0.56,80.2,1.6,0.12,0.153,0.0,182.0,30.0,18.0,0.7,12.0,153.0,0.74,0.0,0.0,"Rice noodles, dry",0.67,SR Legacy,yakisoba noodles,169742.0,200.0
+granola,84.0,3.36,1.01,15.9,1.1,11.7,0.525,3.0,49.0,189.0,105.0,0.49,17.0,93.0,0.89,14.3,30.0,"Yogurt parfait, lowfat, with fruit and granola",0.79,SR Legacy,granola,170355.0,198.0
+pine nuts,673.0,13.69,68.37,13.08,3.7,3.59,4.899,0.0,2.0,597.0,16.0,5.53,251.0,575.0,6.45,0.8,1.0,Pine nuts,1.0,Survey (FNDDS),pine nuts,2707526.0,198.0
+mixed herbs,580.0,21.96,49.61,21.73,10.0,2.37,6.05,0.0,7.0,834.0,66.0,4.87,234.0,1160.0,5.88,1.5,0.0,Mixed seeds,0.61,Survey (FNDDS),mixed herbs,2707589.0,195.0
+thandai powder,250.0,3.69,0.47,79.6,44.5,,0.244,,10.0,2190.0,342.0,8.42,158.0,47.0,0.92,173.0,,Baobab powder,0.68,SR Legacy,thandai powder,167806.0,195.0
+harissa paste,292.0,2.23,10.9,46.13,6.1,13.2,2.031,0.0,3390.0,182.0,41.0,0.5,21.0,26.0,0.61,0.0,0.0,Wasabi paste,0.61,Survey (FNDDS),harissa paste,2710103.0,194.0
+corn flakes,384.0,5.9,0.91,88.0,2.7,7.84,0.227,0.0,571.0,107.0,2.0,19.4,7.0,33.0,0.2,65.0,981.0,"Cereals ready-to-eat, RALSTON Corn Flakes",0.7,SR Legacy,corn flakes,174648.0,194.0
+goat cheese,452.0,30.5,35.6,2.17,0.0,2.17,24.6,105.0,423.0,48.0,895.0,1.88,54.0,729.0,1.59,0.0,486.0,"Cheese, goat, hard type",0.95,SR Legacy,goat cheese,172197.0,194.0
+canned beans,83.0,5.28,0.87,13.5,4.7,0.59,0.142,,430.0,344.0,35.0,1.7,38.0,114.0,0.74,,,"Refried beans, canned, vegetarian",0.92,SR Legacy,canned beans,174296.0,192.0
+udon noodles,364.0,5.95,0.56,80.2,1.6,0.12,0.153,0.0,182.0,30.0,18.0,0.7,12.0,153.0,0.74,0.0,0.0,"Rice noodles, dry",0.68,SR Legacy,udon noodles,169742.0,192.0
+peruvian beans,192.0,8.51,7.51,23.49,9.7,0.32,1.129,0.0,220.0,302.0,58.0,2.32,69.0,170.0,0.98,1.6,0.0,"Peruvian beans, from dried",1.0,Survey (FNDDS),peruvian beans,2707387.0,192.0
+light soy sauce,90.0,8.19,0.31,14.4,0.3,5.63,0.02,0.0,2890.0,3100.0,11.0,0.43,34.0,89.0,0.25,0.0,0.0,"Soy sauce, reduced sodium, made from hydrolyzed vegetable protein",0.81,SR Legacy,light soy sauce,172474.0,192.0
+mint rice,112.0,5.12,2.25,17.25,0.6,0.87,0.403,53.0,316.0,85.0,15.0,1.77,9.0,63.0,0.78,5.4,208.0,Dirty rice,0.62,Survey (FNDDS),mint rice,2709078.0,192.0
+ziti pasta,371.0,13.0,1.51,74.7,3.2,2.67,0.277,0.0,6.0,223.0,21.0,3.3,53.0,189.0,1.41,0.0,0.0,"Pasta, dry, enriched",0.68,SR Legacy,ziti pasta,169736.0,192.0
+french beans,343.0,18.8,2.02,64.1,25.2,,0.221,0.0,18.0,1320.0,186.0,3.4,188.0,304.0,1.9,4.6,0.0,"Beans, french, mature seeds, raw",0.94,SR Legacy,french beans,173738.0,192.0
+pinto beans,167.0,19.4,0.0,61.1,38.9,2.78,0.0,0.0,42.0,,111.0,7.5,,,,0.0,,PINTO BEANS,1.0,Branded,pinto beans,1478888.0,192.0
+elbow pasta,371.0,13.0,1.51,74.7,3.2,2.67,0.277,0.0,6.0,223.0,21.0,3.3,53.0,189.0,1.41,0.0,0.0,"Pasta, dry, enriched",0.66,SR Legacy,elbow pasta,169736.0,192.0
+golden harvest sona masuri rice,,,,,,,,,,,,,,,,,,,0.0,,golden harvest sona masuri rice,,192.0
+baked beans,105.0,4.52,0.89,21.57,4.4,8.23,0.231,7.0,391.0,231.0,39.0,1.4,30.0,88.0,0.51,0.0,1.0,Baked beans,1.0,Survey (FNDDS),baked beans,2707390.0,192.0
+mixed beans,37.0,1.4,0.2,7.31,3.1,2.41,0.039,0.0,26.0,138.0,21.0,0.65,15.0,37.0,0.51,3.8,583.0,"Vegetables, mixed (corn, lima beans, peas, green beans, carrots) canned, no salt added",0.79,SR Legacy,mixed beans,169085.0,192.0
+samvat rice,,,,,,,,,,,,,,,,,,,0.0,,samvat rice,,192.0
+mixed lentils,352.0,24.6,1.06,63.4,10.7,2.03,0.154,0.0,6.0,677.0,35.0,6.51,47.0,281.0,3.27,4.5,2.0,"Lentils, raw",0.75,SR Legacy,mixed lentils,172420.0,192.0
+rice puttu,154.0,3.35,6.58,20.08,0.9,0.62,1.72,43.0,416.0,130.0,31.0,1.11,14.0,56.0,0.51,2.1,28.0,Rice croquette,0.58,Survey (FNDDS),rice puttu,2709071.0,192.0
+kulith dal,,,,,,,,,,,,,,,,,,,0.0,,kulith dal,,192.0
+lentils,219.0,25.0,0.0,59.4,28.1,0.0,0.0,0.0,16.0,,0.0,8.44,,,,0.0,,LENTILS,1.0,Branded,lentils,1469497.0,192.0
+chickpea gram or chickpeas,383.0,21.3,6.27,60.4,,,,,8.78,1070.0,111.0,5.09,135.0,353.0,3.12,,,"Chickpeas, (garbanzo beans, bengal gram), dry",0.61,Foundation,chickpea gram or chickpeas,2644282.0,192.0
+lemon grass,99.0,1.82,0.49,25.3,,,0.119,0.0,6.0,723.0,65.0,8.17,60.0,101.0,2.23,2.6,0.0,"Lemon grass (citronella), raw",0.96,SR Legacy,lemon grass,168573.0,190.0
+del monte cheesy dip,,,,,,,,,,,,,,,,,,,0.0,,del monte cheesy dip,,188.0
+wheat flakes,332.0,9.61,1.95,74.5,13.1,1.02,0.43,0.0,3.0,394.0,33.0,3.71,117.0,323.0,2.96,0.0,0.0,"Wheat flour, whole-grain, soft wheat",0.7,SR Legacy,wheat flakes,168944.0,184.0
+homemade basil pesto,,,,,,,,,,,,,,,,,,,0.0,,homemade basil pesto,,183.0
+fish sauce,35.0,5.06,0.01,3.64,0.0,3.64,0.003,0.0,7851.0,288.0,43.0,0.78,175.0,7.0,0.2,0.5,4.0,Fish sauce,1.0,Survey (FNDDS),fish sauce,2706457.0,183.0
+wood apple,51.0,0.5,0.5,12.5,3.0,,0.136,0.0,15.0,47.0,11.0,0.7,16.0,11.0,0.1,14.0,12.0,"Mammy-apple, (mamey), raw",0.64,SR Legacy,wood apple,169909.0,180.0
+rye,259.0,8.5,3.3,48.3,5.8,3.85,0.626,0.0,570.0,166.0,73.0,2.83,40.0,125.0,1.14,0.4,0.0,"Bread, rye",0.85,SR Legacy,rye,2707755.0,180.0
+lettuce,17.1,0.742,0.074,3.37,,,,,16.1,139.0,14.2,0.033,6.31,19.2,0.173,,,"Lettuce, iceberg, raw",1.15,Foundation,lettuce,2346388.0,180.0
+ciabatta bread,408.0,10.4,20.8,44.8,2.1,2.08,6.25,10.0,750.0,84.0,90.0,2.49,17.0,120.0,0.96,0.0,24.0,"Bread, cheese",0.61,SR Legacy,ciabatta bread,167944.0,180.0
+manathakkali kai vathal,,,,,,,,,,,,,,,,,,,0.0,,manathakkali kai vathal,,178.0
+nutralite cheesy garlic mayo,,,,,,,,,,,,,,,,,,,0.0,,nutralite cheesy garlic mayo,,177.0
+del monte sandwich spread,149.0,8.0,9.0,9.0,3.3,1.9,1.42,0.0,630.0,340.0,44.0,1.5,20.0,220.0,1.3,0.0,0.0,"Sandwich spread, meatless",0.72,SR Legacy,del monte sandwich spread,169069.0,177.0
+portobello mushrooms,44.1,2.41,0.195,8.17,4.17,,,,0.936,243.0,0.766,0.144,14.1,75.8,0.764,,,"Mushrooms, shiitake",0.66,Foundation,portobello mushrooms,1999628.0,176.0
+black salt,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,38758.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,171.0
+orange marmalade jam,246.0,0.3,0.0,66.3,0.7,60.0,0.0,0.0,56.0,37.0,38.0,0.15,2.0,4.0,0.04,4.8,3.0,"Marmalade, orange",0.74,SR Legacy,orange marmalade jam,168819.0,170.0
+herb butter,900.0,0.0,100.0,0.0,0.0,0.0,60.0,300.0,0.0,,0.0,0.0,,,,0.0,,"Butter, Clarified butter (ghee)",0.7,SR Legacy,herb butter,171314.0,169.0
+sweet boondi,42.0,2.49,0.51,8.82,5.3,,0.111,0.0,6.0,508.0,78.0,0.97,70.0,81.0,,11.0,189.0,"Sweet potato leaves, raw",0.66,SR Legacy,sweet boondi,169303.0,168.0
+pretzels,338.0,8.2,3.1,69.4,1.7,0.25,0.695,0.0,203.0,88.0,23.0,3.92,21.0,79.0,0.94,0.0,0.0,"Pretzels, soft",1.1,SR Legacy,pretzels,169064.0,168.0
+masauras,,,,,,,,,,,,,,,,,,,0.0,,masauras,,168.0
+pirandai,,,,,,,,,,,,,,,,,,,0.0,,pirandai,,168.0
+long string bean,,,,,,,,,,,,,,,,,,,0.0,,long string bean,,168.0
+all purpose pie crust,484.0,6.08,22.4,64.5,2.7,26.3,4.72,0.0,503.0,187.0,32.0,4.3,40.0,120.0,2.1,0.0,0.0,"Pie Crust, Cookie-type, Chocolate, Ready Crust",0.65,SR Legacy,all purpose pie crust,167521.0,168.0
+bhakarwdis,,,,,,,,,,,,,,,,,,,0.0,,bhakarwdis,,168.0
+mango shrikhand,78.5,0.688,0.681,17.4,1.29,11.1,,,0.0,204.0,10.0,0.0,10.6,17.7,0.102,168.0,,"Mango, Ataulfo, peeled, raw",0.65,Foundation,mango shrikhand,2710834.0,168.0
+mandi,,,,,,,,,,,,,,,,,,,0.0,,mandi,,168.0
+mangodi,,,,,,,,,,,,,,,,,,,0.0,,mangodi,,168.0
+soda,25.0,0.0,0.0,6.76,,6.76,,,15.0,,,,,,,,,SODA,1.0,Branded,soda,422335.0,168.0
+fresh fruits,59.0,0.64,0.21,13.94,1.5,10.45,0.045,0.0,4.0,190.0,9.0,0.18,14.0,19.0,0.14,19.7,31.0,"Fruit salad, fresh or raw, excluding citrus fruits, no dressing",0.81,Survey (FNDDS),fresh fruits,2709287.0,168.0
+ice,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,168.0
+गोभी,,,,,,,,,,,,,,,,,,,0.0,,गोभी,,168.0
+purple yam,118.0,1.53,0.17,27.9,4.1,0.5,0.037,0.0,9.0,816.0,17.0,0.54,21.0,55.0,0.24,17.1,7.0,"Yam, raw",0.63,SR Legacy,purple yam,170071.0,168.0
+prune,240.0,2.18,0.38,63.88,7.1,38.13,0.088,0.0,2.0,732.0,43.0,0.93,41.0,69.0,0.44,0.6,39.0,"Prune, dried",1.0,Survey (FNDDS),prune,2709211.0,168.0
+khichdi,,,,,,,,,,,,,,,,,,,0.0,,khichdi,,168.0
+kinua,,,,,,,,,,,,,,,,,,,0.0,,kinua,,168.0
+kenua,,,,,,,,,,,,,,,,,,,0.0,,kenua,,168.0
+rabri,,,,,,,,,,,,,,,,,,,0.0,,rabri,,168.0
+ada,,,,,,,,,,,,,,,,,,,0.0,,ada,,168.0
+kimchi,15.0,1.1,0.5,2.4,1.6,1.06,0.067,0.0,498.0,151.0,33.0,2.5,14.0,24.0,0.22,0.0,5.0,Kimchi,1.0,Survey (FNDDS),kimchi,2710077.0,168.0
+aamras,,,,,,,,,,,,,,,,,,,0.0,,aamras,,168.0
+khichdi/pongal,,,,,,,,,,,,,,,,,,,0.0,,khichdi/pongal,,168.0
+papdi puris,,,,,,,,,,,,,,,,,,,0.0,,papdi puris,,168.0
+fennel powder,26.9,0.922,0.14,5.49,2.05,3.2,,,49.0,332.0,41.3,0.0,15.0,33.4,0.141,14.7,,"Fennel, bulb, raw",0.72,Foundation,fennel powder,2747655.0,166.0
+thai green curry paste,125.0,0.0,9.38,12.5,,,,,2000.0,,,,,,,,,"THAI GREEN CURRY PASTE, THAI GREEN",1.0,Branded,thai green curry paste,2148866.0,165.0
+cloves,274.0,5.97,13.0,65.5,33.9,2.38,3.95,0.0,277.0,1020.0,632.0,11.8,259.0,104.0,2.32,0.2,8.0,"Spices, cloves, ground",0.85,SR Legacy,cloves,171321.0,163.0
+almond butter,645.0,20.8,53.0,21.2,9.72,,4.25,,0.996,745.0,264.0,4.11,268.0,507.0,3.18,,,"Almond butter, creamy",1.1,Foundation,almond butter,2262074.0,162.0
+kasundi mustard sauce,22.0,2.2,0.3,3.9,2.8,,0.015,0.0,21.0,449.0,210.0,1.5,11.0,28.0,0.17,130.0,495.0,"Mustard spinach, (tendergreen), raw",0.62,SR Legacy,kasundi mustard sauce,168438.0,160.0
+long garlic,143.0,6.62,0.38,28.2,2.7,1.0,0.089,0.0,17.0,401.0,181.0,1.7,25.0,153.0,1.16,10.0,0.0,"Garlic, raw",0.75,Foundation,long garlic,2709786.0,159.0
+kashmiri dry red chillies,,,,,,,,,,,,,,,,,,,0.0,,kashmiri dry red chillies,,154.0
+del monte mint mayo,,,,,,,,,,,,,,,,,,,0.0,,del monte mint mayo,,152.0
+green romaine lettuce,20.8,0.977,0.071,4.06,,,,,23.0,260.0,27.6,0.267,12.0,23.4,0.252,,,"Lettuce, romaine, green, raw",0.9,Foundation,green romaine lettuce,2346389.0,150.0
+goond,360.0,0.0,0.3,96.7,2.4,66.1,0.042,0.0,1.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,Chewing gum,0.64,SR Legacy,edible gum,168771.0,150.0
+mixed greens,21.0,1.31,0.21,3.43,1.4,0.97,0.034,0.0,41.0,316.0,39.0,0.46,27.0,26.0,0.3,11.7,298.0,"Mixed salad greens, raw",0.95,Survey (FNDDS),mixed greens,2709792.0,150.0
+nachos,242.0,11.2,13.33,19.87,1.4,0.32,2.738,40.0,430.0,143.0,61.0,0.86,31.0,146.0,0.92,0.0,12.0,"Nachos, chicken",1.0,Survey (FNDDS),nachos,2708580.0,150.0
+ginger cookies,424.0,4.67,11.1,76.2,1.1,36.3,2.6,1.0,406.0,309.0,62.0,12.6,,,,,,"Archway Home Style Cookies, Reduced Fat Ginger Snaps",0.82,SR Legacy,ginger cookies,175077.0,150.0
+/ 2 cup potato masala,,,,,,,,,,,,,,,,,,,0.0,,/ 2 cup potato masala,,150.0
+dried mushrooms,296.0,9.58,0.99,75.4,11.5,2.21,0.225,0.0,13.0,1530.0,11.0,1.72,132.0,294.0,7.66,3.5,0.0,"Mushrooms, shiitake, dried",0.97,SR Legacy,dried mushrooms,168436.0,150.0
+or 2 potatoes,103.0,1.99,3.39,16.26,2.1,0.96,0.443,0.0,147.0,435.0,8.0,0.38,23.0,54.0,0.37,15.1,0.0,Stewed potatoes,0.57,Survey (FNDDS),or 2 potatoes,2709554.0,150.0
+soba noodles,336.0,14.4,0.71,74.6,,,0.136,0.0,792.0,252.0,35.0,2.7,95.0,254.0,1.71,0.0,0.0,"Noodles, japanese, soba, dry",0.97,SR Legacy,soba noodles,168906.0,150.0
+gelatin,381.0,7.8,0.0,90.5,0.0,86.0,0.0,0.0,466.0,7.0,3.0,0.13,2.0,141.0,0.01,0.0,0.0,"Gelatin desserts, dry mix",0.9,SR Legacy,gelatin,168775.0,149.0
+bay leaf,313.0,7.61,8.36,75.0,26.3,,2.28,0.0,23.0,529.0,834.0,43.0,120.0,113.0,3.7,46.5,309.0,"Spices, bay leaf",0.67,SR Legacy,bay leaf,170917.0,149.0
+homemade hoisin sauce,220.0,3.31,3.39,44.08,2.8,27.26,0.568,3.0,1615.0,119.0,32.0,1.01,24.0,38.0,0.32,0.4,0.0,Hoisin sauce,0.7,Survey (FNDDS),homemade hoisin sauce,2707441.0,148.0
+makhana,,,,,,,,,,,,,,,,,,,0.0,,makhana,,148.0
+eggless mayonnaise,322.0,5.95,31.8,3.06,1.1,0.85,2.92,0.0,773.0,66.0,53.0,0.27,52.0,49.0,0.4,0.0,2.0,"Mayonnaise, made with tofu",0.71,SR Legacy,eggless mayonnaise,167695.0,145.0
+hariyali chicken tikka,,,,,,,,,,,,,,,,,,,0.0,,hariyali chicken tikka,,144.0
+pink flesh dragon fruit/pitaya,68.0,0.68,0.21,16.24,1.8,12.0,0.052,0.0,1.0,206.0,13.0,0.12,14.0,18.0,0.09,19.8,5.0,Dragon fruit,0.59,Survey (FNDDS),pink flesh dragon fruit,2709234.0,144.0
+cranberry juice,46.0,0.39,0.13,12.2,0.1,12.1,0.01,0.0,2.0,77.0,8.0,0.25,6.0,13.0,0.1,9.3,2.0,"Cranberry juice, unsweetened",1.1,SR Legacy,cranberry juice,168117.0,144.0
+sprig ginger teriyaki sauce,89.0,5.93,0.02,15.56,0.1,14.1,0.0,0.0,3833.0,225.0,25.0,1.7,61.0,154.0,0.1,0.0,0.0,Teriyaki sauce,0.59,Survey (FNDDS),sprig ginger teriyaki sauce,2707445.0,144.0
+coriander leaves finely chopped salt,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,38758.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,144.0
+small onion sambar ones,,,,,,,,,,,,,,,,,,,0.0,,small onion sambar ones,,144.0
+tender coconut meat,354.0,3.33,33.5,15.2,9.0,6.23,29.7,0.0,20.0,356.0,14.0,2.43,32.0,113.0,1.1,3.3,0.0,"Nuts, coconut meat, raw",0.61,SR Legacy,tender coconut meat,170169.0,144.0
+whole pepper,27.0,1.66,0.45,5.35,3.4,1.95,0.048,0.0,13.0,256.0,14.0,0.46,17.0,32.0,0.25,82.7,17.0,"Pepper, banana, raw",0.73,SR Legacy,whole pepper,169394.0,142.0
+arrowroot flour,357.0,0.3,0.1,88.2,3.4,,0.019,0.0,2.0,11.0,40.0,0.33,3.0,5.0,0.07,0.0,0.0,Arrowroot flour,1.1,SR Legacy,arrowroot flour,170684.0,141.0
+purple carrots,44.0,0.87,0.24,9.68,2.9,4.75,0.028,0.0,75.0,258.0,36.0,0.12,12.0,35.0,0.2,4.2,762.0,"Carrots, raw",0.73,SR Legacy,purple carrots,2709660.0,140.0
+gruyere cheese,413.0,29.8,32.3,0.36,0.0,0.36,18.9,110.0,714.0,81.0,1010.0,0.17,36.0,605.0,3.9,0.0,271.0,"Cheese, gruyere",0.9,SR Legacy,gruyere cheese,171242.0,135.0
+french bread,272.0,10.8,2.42,51.9,2.2,4.62,0.529,0.0,602.0,117.0,52.0,3.91,32.0,105.0,1.04,0.0,0.0,"Bread, french or vienna (includes sourdough)",0.89,SR Legacy,french bread,172675.0,135.0
+panch phoran masala,,,,,,,,,,,,,,,,,,,0.0,,panch phoran masala,,134.0
+fenugreek seeds,191.0,7.4,5.59,29.2,5.2,,1.51,0.0,25.0,941.0,36.0,3.67,54.0,175.0,0.9,6.6,13.0,"Seeds, breadfruit seeds, raw",0.65,SR Legacy,fenugreek seeds,170144.0,134.0
+coconut cream,357.0,1.17,16.31,53.21,0.2,51.5,15.472,0.0,36.0,101.0,4.0,0.13,17.0,22.0,0.6,0.0,0.0,"Coconut cream, canned, sweetened",1.0,Survey (FNDDS),coconut cream,2707571.0,133.0
+nutmeg powder,302.0,12.9,0.44,74.7,16.5,43.9,0.062,0.0,134.0,1930.0,166.0,4.56,178.0,295.0,1.71,117.0,862.0,Tomato powder,0.7,SR Legacy,nutmeg powder,170461.0,132.0
+brie cheese,334.0,20.8,27.7,0.45,0.0,0.45,17.4,100.0,629.0,152.0,184.0,0.5,20.0,188.0,2.38,0.0,174.0,"Cheese, brie",0.95,SR Legacy,brie cheese,172177.0,132.0
+worcestershire sauce,77.0,0.0,0.0,19.17,0.0,10.03,0.0,0.0,1300.0,800.0,107.0,5.3,13.0,60.0,0.19,13.0,5.0,Worcestershire sauce,1.0,Survey (FNDDS),worcestershire sauce,2707447.0,131.0
+large spoon lemon juice,22.0,0.35,0.24,6.9,0.3,2.52,0.04,0.0,1.0,103.0,6.0,0.08,6.0,8.0,0.05,38.7,0.0,"Lemon juice, raw",0.72,SR Legacy,large spoon lemon juice,167747.0,130.0
+large whole eggs,148.0,12.4,9.96,0.96,0.0,0.2,3.2,411.0,129.0,132.0,48.0,1.67,11.4,184.0,1.24,,180.0,"Eggs, Grade A, Large, egg whole",0.8,Foundation,large whole eggs,748967.0,130.0
+punjabi style mango pickle,,,,,,,,,,,,,,,,,,,0.0,,punjabi style mango pickle,,129.0
+gond,360.0,0.0,0.3,96.7,2.4,66.1,0.042,0.0,1.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,Chewing gum,0.58,SR Legacy,natural gum,168771.0,128.0
+dry dates powder,389.0,0.1,0.2,99.1,0.0,95.45,0.0,0.0,38.0,6.0,4.0,0.44,1.0,5.0,0.0,0.3,0.0,"Strawberry beverage powder, dry mix, not reconstituted",0.62,Survey (FNDDS),dry dates powder,2705591.0,127.0
+hung-fat,900.0,0.0,99.8,0.0,0.0,0.0,29.8,85.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"Fat, chicken",0.62,SR Legacy,hung-fat,173564.0,126.0
+alfalfa sprouts,23.0,3.99,0.69,2.1,1.9,0.2,0.069,0.0,6.0,79.0,32.0,0.96,27.0,70.0,0.92,8.2,8.0,"Alfalfa sprouts, raw",1.05,Survey (FNDDS),alfalfa sprouts,2709765.0,126.0
+mixed grains,235.0,9.1,1.8,46.3,2.8,0.81,0.23,0.0,298.0,156.0,196.0,3.02,41.0,81.0,1.39,0.0,0.0,"Muffins, English, mixed-grain (includes granola)",0.56,SR Legacy,mixed grains,174996.0,126.0
+fresh jasmine buds,,,,,,,,,,,,,,,,,,,0.0,,fresh jasmine buds,,126.0
+black raisins,296.0,2.52,0.54,78.5,6.8,,0.178,0.0,28.0,825.0,28.0,2.59,30.0,75.0,0.18,5.4,0.0,"Raisins, seeded",0.7,SR Legacy,black raisins,168166.0,126.0
+हरा धनिया,,,,,,,,,,,,,,,,,,,0.0,,हरा धनिया,,126.0
+sangri,,,,,,,,,,,,,,,,,,,0.0,,sangri,,126.0
+shiitake mushrooms,34.0,2.24,0.49,6.79,2.5,2.38,,,9.0,304.0,2.0,0.41,20.0,112.0,1.03,,,"Mushrooms, shiitake, raw",0.98,SR Legacy,shiitake mushrooms,169242.0,126.0
+white wine vinegar,19.0,0.04,0.0,0.27,0.0,0.0,0.0,,8.0,39.0,6.0,0.45,4.0,8.0,0.03,0.5,0.0,"Vinegar, red wine",0.71,SR Legacy,white wine vinegar,172240.0,124.0
+green onions,27.0,0.97,0.47,5.74,1.8,3.91,0.165,0.0,15.0,159.0,52.0,0.51,16.0,25.0,0.2,13.4,200.0,"Onions, young green, tops only",0.93,SR Legacy,green onions,170006.0,122.0
+orange zest,97.0,1.5,0.2,25.0,10.6,,0.024,0.0,3.0,212.0,161.0,0.8,22.0,21.0,0.25,136.0,21.0,"Orange peel, raw",0.76,SR Legacy,orange zest,169103.0,121.0
+/ 2 capsicum,81.0,5.42,0.4,14.45,5.7,5.67,0.071,0.0,5.0,244.0,25.0,1.47,33.0,108.0,1.24,40.0,38.0,"Green peas, raw",0.88,Survey (FNDDS),green,2709797.0,120.0
+aloe vera extract,15.0,0.0,0.0,3.75,0.0,3.75,0.0,0.0,8.0,0.0,8.0,0.15,0.0,0.0,0.0,3.8,0.0,"Beverages, aloe vera juice drink, fortified with Vitamin C",0.66,SR Legacy,aloe vera extract,174131.0,120.0
+tomato-puree,40.8,1.58,0.265,8.04,1.97,4.31,,,29.4,416.0,17.6,1.24,19.3,34.1,0.208,10.4,,"Tomato, puree, canned",0.93,Foundation,tomato-puree,2685582.0,120.0
+blueberry jam,42.0,0.46,0.2,9.47,1.6,6.08,0.018,0.0,1.0,56.0,9.0,0.22,4.0,8.0,0.06,5.3,2.0,Blueberry juice,0.64,Survey (FNDDS),blueberry jam,2709323.0,120.0
+reacheado masala,,,,,,,,,,,,,,,,,,,0.0,,reacheado masala,,120.0
+horse gram flour,325.0,15.9,2.22,68.6,23.8,2.31,0.269,0.0,2.0,717.0,37.0,4.97,160.0,499.0,5.04,0.0,1.0,"Rye flour, dark",0.59,SR Legacy,horse gram flour,168885.0,120.0
+ragi rava,,,,,,,,,,,,,,,,,,,0.0,,ragi rava,,120.0
+bay leaves,42.0,4.98,0.74,6.7,3.7,3.01,0.151,0.0,3.0,648.0,107.0,2.25,45.0,60.0,0.41,52.0,241.0,"Taro leaves, raw",0.78,SR Legacy,bay leaves,168487.0,120.0
+beetroot puree,257.0,2.1,0.2,65.1,3.3,39.0,0.016,0.0,23.0,852.0,31.0,2.8,,72.0,,4.3,100.0,Prune puree,0.63,SR Legacy,beetroot puree,167780.0,120.0
+instant dosa mix powder,358.0,35.8,5.1,41.0,2.0,39.0,2.162,44.0,717.0,1705.0,500.0,2.3,410.0,500.0,15.4,138.0,2686.0,"Nutritional powder mix, sugar free (Carnation Instant Breakfast)",0.6,Survey (FNDDS),instant dosa mix powder,2710730.0,120.0
+orange juice,47.0,0.68,0.15,11.0,0.3,8.76,0.018,0.0,4.0,184.0,10.0,0.1,10.0,17.0,0.04,30.1,9.0,"Orange juice, canned, unsweetened",1.1,SR Legacy,orange juice,169099.0,120.0
+cherry preserve /jam,59.0,0.31,0.54,13.7,,12.2,,0.0,4.0,161.0,13.0,0.42,11.0,17.0,0.03,0.0,,"Cherry juice, tart",0.65,SR Legacy,cherry preserve,167807.0,120.0
+chinese rice wine,151.0,3.2,0.27,33.9,0.9,,,,5.0,20.0,5.0,0.39,5.0,33.0,0.68,,,"Rice, white, steamed, Chinese restaurant",0.62,SR Legacy,chinese rice wine,169712.0,120.0
+oats dosa batter,175.0,6.4,2.09,33.0,1.0,0.0,0.09,0.0,198.0,,26.0,1.36,,,,0.0,,OATS DOSA,0.69,Branded,oats dosa batter,2429263.0,120.0
+ice cream,216.0,3.8,11.0,28.2,1.2,25.36,6.8,34.0,76.0,249.0,109.0,0.93,29.0,107.0,0.58,0.7,118.0,"Ice cream, chocolate",1.0,Survey (FNDDS),ice cream,2705632.0,120.0
+dry corn kernals,376.0,7.56,4.34,76.7,7.04,,,,2.73,277.0,112.0,1.7,93.3,241.0,1.62,,,"Corn flour, masa harina, white or yellow, dry, raw",0.71,Foundation,dry corn kernals,2710835.0,120.0
+apple puree,257.0,2.1,0.2,65.1,3.3,39.0,0.016,0.0,23.0,852.0,31.0,2.8,,72.0,,4.3,100.0,Prune puree,0.71,SR Legacy,apple puree,167780.0,120.0
+thin semiya,247.0,13.0,9.91,26.5,3.0,,4.6,21.0,506.0,233.0,275.0,0.68,27.0,236.0,1.8,0.1,64.0,"DIGIORNO Pizza, cheese topping, thin crispy crust, frozen, baked",0.55,SR Legacy,thin semiya,170758.0,120.0
+ice wine,6.0,0.5,0.0,1.1,0.0,1.1,0.0,0.0,7.0,88.0,9.0,0.4,10.0,15.0,0.08,0.0,0.0,"Wine, nonalcoholic",0.58,Survey (FNDDS),ice wine,2710609.0,120.0
+/ 2 tomatoes,16.0,0.79,0.25,3.47,1.9,2.55,0.034,0.0,115.0,191.0,33.0,0.57,10.0,17.0,0.12,12.6,20.0,"Tomatoes, red, ripe, canned, packed in tomato juice",1.0,SR Legacy,/ 2 tomatoes,170051.0,120.0
+goan recheado masala,,,,,,,,,,,,,,,,,,,0.0,,goan recheado masala,,120.0
+salad leaves,42.0,4.98,0.74,6.7,3.7,3.01,0.151,0.0,3.0,648.0,107.0,2.25,45.0,60.0,0.41,52.0,241.0,"Taro leaves, raw",0.75,SR Legacy,salad leaves,168487.0,120.0
+/ 3 cups capsicum,,,,,,,,,,,,,,,,,,,0.0,,/ 3 cups capsicum,,120.0
+pudina dahi chutney,,,,,,,,,,,,,,,,,,,0.0,,pudina dahi chutney,,120.0
+banana leaves,42.0,4.98,0.74,6.7,3.7,3.01,0.151,0.0,3.0,648.0,107.0,2.25,45.0,60.0,0.41,52.0,241.0,"Taro leaves, raw",0.73,SR Legacy,banana leaves,168487.0,120.0
+maize flour,382.0,10.8,4.25,75.1,3.5,1.66,0.536,,4.0,224.0,14.0,3.94,119.0,285.0,2.63,0.0,,Millet flour,0.74,SR Legacy,maize flour,172023.0,120.0
+orange bell pepper,31.7,0.882,0.156,6.7,0.967,,,,0.0,201.0,4.9,0.365,10.4,26.6,0.242,158.0,,"Peppers, bell, orange, raw",0.72,Foundation,orange bell pepper,2258591.0,120.0
+foxtail millet flour,382.0,10.8,4.25,75.1,3.5,1.66,0.536,,4.0,224.0,14.0,3.94,119.0,285.0,2.63,0.0,,Millet flour,0.81,SR Legacy,foxtail millet flour,172023.0,120.0
+spoon gram flour,357.0,6.9,0.34,83.1,5.9,3.52,0.09,0.0,55.0,1000.0,65.0,1.38,65.0,168.0,0.54,3.8,0.0,Potato flour,0.59,SR Legacy,spoon gram flour,168446.0,120.0
+bread loaf,173.0,15.8,8.9,6.4,0.0,,3.17,37.0,1330.0,329.0,55.0,1.16,17.0,132.0,2.46,0.0,3.0,"Barbecue loaf, pork, beef",0.7,SR Legacy,bread loaf,171601.0,120.0
+brahmi leaves,93.0,5.6,2.12,17.3,11.0,6.3,0.336,0.0,9.0,272.0,363.0,2.63,95.0,91.0,0.67,11.1,1380.0,"Grape leaves, raw",0.76,SR Legacy,brahmi leaves,168575.0,120.0
+chilli oil,902.0,0.0,100.0,0.0,0.0,,21.3,766.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"Fish oil, herring",0.63,SR Legacy,chilli oil,172340.0,119.0
+dried rose petals,25.0,0.6,0.3,5.7,,,,0.0,0.0,123.0,29.0,0.07,5.0,8.0,0.06,22.3,17.0,"Rose-apples, raw",0.57,SR Legacy,dried rose petals,168171.0,116.0
+aloo bhujia,,,,,,,,,,,,,,,,,,,0.0,,aloo bhujia,,114.0
+lettuce leaves,17.1,0.742,0.074,3.37,,,,,16.1,139.0,14.2,0.033,6.31,19.2,0.173,,,"Lettuce, iceberg, raw",0.73,Foundation,lettuce leaves,2346388.0,114.0
+del monte green olives,130.0,1.15,12.9,4.96,4.0,0.0,2.3,,1620.0,43.0,121.0,0.31,12.4,7.0,0.09,0.0,25.0,"Olives, green, Manzanilla, stuffed with pimiento",0.56,Foundation,del monte green olives,332791.0,112.0
+tandoori masala,375.0,12.5,12.5,37.5,25.0,12.5,0.0,0.0,6250.0,,250.0,9.0,,,,15.0,,TANDOORI MASALA,1.0,Branded,tandoori masala,1126622.0,112.0
+pav bhaji masala,380.0,20.0,20.0,40.0,0.0,,0.0,0.0,2800.0,,120.0,0.0,,,,0.0,,PAV BHAJI MASALA,1.0,Branded,pav bhaji masala,454412.0,111.0
+urad dal,343.0,22.9,1.43,60.0,28.6,2.86,0.0,0.0,43.0,,171.0,7.71,,,,0.0,,URAD DAL,1.0,Branded,urad dal,2443164.0,109.0
+coconut flakes,460.0,3.02,22.6,61.2,5.1,45.2,20.1,0.0,241.0,123.0,5.0,0.82,29.0,68.0,0.73,0.0,0.0,"Cookies, coconut macaroon",0.64,SR Legacy,coconut flakes,171847.0,108.0
+bocconcini cheese,353.0,21.4,28.7,2.34,0.0,0.5,18.7,75.0,1150.0,256.0,528.0,0.31,23.0,387.0,2.66,0.0,198.0,"Cheese, blue",0.61,SR Legacy,bocconcini cheese,172175.0,108.0
+processed cheese,307.0,16.09,23.06,8.85,0.0,6.24,12.931,78.0,1279.0,295.0,1375.0,0.95,34.0,768.0,2.21,0.0,270.0,"Cheese, processed cheese food",0.77,Survey (FNDDS),processed cheese,2705770.0,108.0
+cup cheese,353.0,21.4,28.7,2.34,0.0,0.5,18.7,75.0,1150.0,256.0,528.0,0.31,23.0,387.0,2.66,0.0,198.0,"Cheese, blue",0.72,SR Legacy,cup cheese,172175.0,108.0
+gouda cheese,356.0,24.9,27.4,2.22,0.0,2.22,17.6,114.0,819.0,121.0,700.0,0.24,29.0,546.0,3.9,0.0,165.0,"Cheese, gouda",0.93,SR Legacy,gouda cheese,171241.0,108.0
+groundnut powder,302.0,12.9,0.44,74.7,16.5,43.9,0.062,0.0,134.0,1930.0,166.0,4.56,178.0,295.0,1.71,117.0,862.0,Tomato powder,0.66,SR Legacy,groundnut powder,170461.0,106.0
+tequila,231.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,0.0,0.04,0.0,4.0,0.04,0.0,0.0,Tequila,1.0,Survey (FNDDS),tequila,2710705.0,105.0
+baileys irish cream,500.0,0.0,20.8,75.0,0.0,58.3,12.5,0.0,83.0,,0.0,0.0,,,,0.0,,IRISH CREAM,0.7,Branded,baileys irish cream,2163807.0,104.0
+oat bran,246.0,17.3,7.03,66.2,15.4,1.45,1.33,0.0,4.0,566.0,58.0,5.41,235.0,734.0,3.11,0.0,0.0,"Oat bran, raw",1.15,SR Legacy,oat bran,168872.0,102.0
+cinnamon sugar,390.0,0.28,0.38,98.27,3.7,92.99,0.024,0.0,2.0,32.0,71.0,0.63,4.0,4.0,0.14,0.3,1.0,"Sugar, cinnamon",0.76,Survey (FNDDS),cinnamon sugar,2710261.0,102.0
+papdi puri,,,,,,,,,,,,,,,,,,,0.0,,papdi puri,,100.0
+quail eggs,192.0,19.6,12.0,0.0,0.0,,3.38,76.0,53.0,216.0,13.0,3.97,23.0,275.0,2.42,6.1,73.0,"Quail, meat and skin, raw",0.73,SR Legacy,quail eggs,172418.0,100.0
+pheni,,,,,,,,,,,,,,,,,,,0.0,,pheni,,100.0
+gondhoraj lebu lemon,,,,,,,,,,,,,,,,,,,0.0,,gondhoraj lebu lemon,,100.0
+hazelnut meal,133.0,0.0,6.67,20.0,0.0,20.0,0.0,0.0,67.0,,0.0,0.0,,,,200.0,,SILK Hazelnut Creamer,0.67,SR Legacy,hazelnut meal,173782.0,100.0
+nando's peri peri chicken marinade,76.0,0.5,5.0,6.5,,5.5,0.5,,735.0,,,,,,,,,Nando's Peri-Peri Marinade Lemon & Herb 260g,0.72,Branded,nando's peri peri chicken marinade,2182845.0,100.0
+lemon-juice,22.0,0.35,0.24,6.9,0.3,2.52,0.04,0.0,1.0,103.0,6.0,0.08,6.0,8.0,0.05,38.7,0.0,"Lemon juice, raw",1.1,SR Legacy,lemon-juice,167747.0,100.0
+white hibiscus leaves,74.0,5.85,1.1,14.1,,,0.272,0.0,9.0,176.0,224.0,4.0,8.0,63.0,1.28,45.0,405.0,"Winged bean leaves, raw",0.62,SR Legacy,white hibiscus leaves,170478.0,100.0
+wheat grass,332.0,9.61,1.95,74.5,13.1,1.02,0.43,0.0,3.0,394.0,33.0,3.71,117.0,323.0,2.96,0.0,0.0,"Wheat flour, whole-grain, soft wheat",0.67,SR Legacy,wheat grass,168944.0,100.0
+halloumi cheese,157.0,13.83,10.9,0.0,0.0,0.0,3.402,69.0,941.0,31.0,16.0,1.5,9.0,56.0,0.97,0.0,0.0,Head cheese,0.6,Survey (FNDDS),halloumi cheese,2706180.0,100.0
+dry kashmiri chillies,,,,,,,,,,,,,,,,,,,0.0,,dry kashmiri chillies,,100.0
+chives,30.0,3.27,0.73,4.35,2.5,1.85,0.146,0.0,3.0,296.0,92.0,1.6,42.0,58.0,0.56,58.1,218.0,"Chives, raw",1.15,SR Legacy,chives,2709781.0,97.0
+maharashtrian goda masala,,,,,,,,,,,,,,,,,,,0.0,,maharashtrian goda masala,,96.0
+idli dosa podi,250.0,3.69,0.47,79.6,44.5,,0.244,,10.0,2190.0,342.0,8.42,158.0,47.0,0.92,173.0,,Baobab powder,0.68,SR Legacy,milagai powder,167806.0,96.0
+curry powder,325.0,14.3,14.0,55.8,53.2,2.76,1.65,0.0,52.0,1170.0,525.0,19.1,255.0,367.0,4.7,0.7,1.0,"Spices, curry powder",0.71,SR Legacy,curry powder,170924.0,96.0
+cumin,375.0,17.8,22.3,44.2,10.5,2.25,1.54,0.0,168.0,1790.0,931.0,66.4,366.0,499.0,4.8,7.7,64.0,"Spices, cumin seed",0.69,SR Legacy,cumin,170923.0,95.0
+thandai masala,,,,,,,,,,,,,,,,,,,0.0,,thandai masala,,94.0
+dried thyme leaves,74.0,5.85,1.1,14.1,,,0.272,0.0,9.0,176.0,224.0,4.0,8.0,63.0,1.28,45.0,405.0,"Winged bean leaves, raw",0.65,SR Legacy,dried thyme leaves,170478.0,93.0
+rosemary,131.0,3.31,5.86,20.7,14.1,,2.84,0.0,26.0,668.0,317.0,6.65,91.0,66.0,0.93,21.8,146.0,"Rosemary, fresh",1.1,SR Legacy,rosemary,173473.0,92.0
+vanilla custard,86.0,1.76,0.98,17.6,0.2,12.2,0.325,38.0,26.0,68.0,54.0,0.22,5.0,55.0,0.3,0.4,13.0,"Babyfood, dessert, custard pudding, vanilla, junior",0.69,SR Legacy,vanilla custard,171380.0,91.0
+thai red chilli,,,,,,,,,,,,,,,,,,,0.0,,thai red chilli,,91.0
+fresh thyme leaves,101.0,5.56,1.68,24.4,14.0,,0.467,0.0,9.0,609.0,405.0,17.4,160.0,106.0,1.81,160.0,238.0,"Thyme, fresh",0.65,SR Legacy,fresh thyme leaves,173470.0,89.0
+star anise,0.0,0.0,0.0,0.0,,,,,0.0,,,,,,,,,STAR ANISE,1.0,Branded,star anise,384277.0,86.0
+garlic powder,331.0,16.6,0.73,72.7,9.0,2.43,0.249,0.0,60.0,1190.0,79.0,5.65,77.0,414.0,2.99,1.2,0.0,"Spices, garlic powder",0.76,SR Legacy,garlic powder,171325.0,86.0
+guntur dried chillies,,,,,,,,,,,,,,,,,,,0.0,,guntur dried chillies,,85.0
+chickpea lentils,352.0,24.6,1.06,63.4,10.7,2.03,0.154,0.0,6.0,677.0,35.0,6.51,47.0,281.0,3.27,4.5,2.0,"Lentils, raw",0.7,SR Legacy,chickpea lentils,172420.0,84.0
+fresh red chilli,358.0,23.9,2.17,63.1,10.8,,0.379,0.0,7.0,668.0,48.0,7.39,59.0,294.0,3.6,1.7,3.0,"Lentils, pink or red, raw",0.58,SR Legacy,red chilli,174284.0,84.0
+dhansak masala,,,,,,,,,,,,,,,,,,,0.0,,dhansak masala,,84.0
+rasam powder,250.0,3.69,0.47,79.6,44.5,,0.244,,10.0,2190.0,342.0,8.42,158.0,47.0,0.92,173.0,,Baobab powder,0.71,SR Legacy,rasam powder,167806.0,82.0
+saffron strands,0.0,0.0,0.0,0.0,,,,,0.0,,,,,,,,,SAFFRON THREADS,0.68,Branded,saffron strands,384416.0,82.0
+khuskhus,,,,,,,,,,,,,,,,,,,0.0,,khuskhus,,82.0
+whole black pepper corns,251.0,10.4,3.26,64.0,25.3,0.64,1.39,0.0,20.0,1330.0,443.0,9.71,171.0,158.0,1.19,0.0,27.0,"Spices, pepper, black",0.56,SR Legacy,black pepper corns,170931.0,78.0
+split mustard seeds,27.0,2.86,0.42,4.67,3.2,1.32,0.01,0.0,20.0,384.0,115.0,1.64,32.0,58.0,0.25,70.0,151.0,"Mustard greens, raw",0.65,SR Legacy,split mustard seeds,2709606.0,77.0
+garlic butter,143.0,6.62,0.38,28.2,2.7,1.0,0.089,0.0,17.0,401.0,181.0,1.7,25.0,153.0,1.16,10.0,0.0,"Garlic, raw",0.72,Foundation,garlic butter,2709786.0,77.0
+fennel,26.9,0.922,0.14,5.49,2.05,3.2,,,49.0,332.0,41.3,0.0,15.0,33.4,0.141,14.7,,"Fennel, bulb, raw",1.15,Foundation,fennel,2747655.0,75.0
+parmigiano reggiano cheese,393.0,32.1,28.6,3.57,0.0,0.0,21.4,71.0,643.0,,1250.0,0.0,,,,0.0,,PARMIGIANO REGGIANO CHEESE,1.0,Branded,parmigiano reggiano cheese,2108206.0,74.0
+black cardamom,88.0,2.35,1.18,17.1,0.6,11.8,0.0,0.0,12.0,,176.0,0.64,,,,17.6,,SILK Black Cherry soy yogurt,0.56,SR Legacy,black cardamom,173780.0,73.0
+neem leaves,93.0,5.6,2.12,17.3,11.0,6.3,0.336,0.0,9.0,272.0,363.0,2.63,95.0,91.0,0.67,11.1,1380.0,"Grape leaves, raw",0.75,SR Legacy,neem leaves,168575.0,70.0
+malwani masala,,,,,,,,,,,,,,,,,,,0.0,,malwani masala,,69.0
+thai basil leaves,42.0,4.98,0.74,6.7,3.7,3.01,0.151,0.0,3.0,648.0,107.0,2.25,45.0,60.0,0.41,52.0,241.0,"Taro leaves, raw",0.64,SR Legacy,thai basil leaves,168487.0,68.0
+agar agar,26.0,0.54,0.03,6.75,0.5,0.28,0.006,0.0,9.0,226.0,54.0,1.86,67.0,5.0,0.58,0.0,0.0,"Seaweed, agar, raw",0.71,SR Legacy,agar agar,169280.0,67.0
+dry red chilies,370.0,8.56,3.44,76.2,4.2,,,,0.438,245.0,9.22,1.2,126.0,314.0,2.56,,,"Rice, red, unenriched, dry, raw",0.59,Foundation,dry red chilies,2710838.0,64.0
+biryani masala,145.0,8.5,6.79,12.19,1.0,1.69,2.969,29.0,98.0,229.0,33.0,1.12,17.0,76.0,1.45,5.6,16.0,Biryani with meat,0.57,Survey (FNDDS),biryani masala,2706490.0,62.0
+yellow mustard seeds,61.0,4.25,3.38,5.3,4.3,1.42,0.252,,1100.0,150.0,63.0,1.59,47.7,108.0,0.64,0.4,4.0,"Mustard, prepared, yellow",0.69,Foundation,yellow mustard seeds,326698.0,62.0
+italian seasoning,102.0,0.39,6.68,9.99,0.0,9.16,0.833,0.0,891.0,90.0,15.0,0.25,4.0,12.0,0.06,0.0,1.0,"Italian dressing, light",0.64,Survey (FNDDS),italian seasoning,2710224.0,61.0
+black pepper corns,251.0,10.4,3.26,64.0,25.3,0.64,1.39,0.0,20.0,1330.0,443.0,9.71,171.0,158.0,1.19,0.0,27.0,"Spices, pepper, black",0.56,SR Legacy,black pepper corns,170931.0,60.0
+kashmiri dry red chilli,,,,,,,,,,,,,,,,,,,0.0,,kashmiri dry red chilli,,60.0
+spirulina,26.0,5.92,0.39,2.42,0.4,0.3,0.135,0.0,98.0,127.0,12.0,2.79,19.0,11.0,0.2,0.9,3.0,"Seaweed, spirulina, raw",0.78,SR Legacy,spirulina,170091.0,59.0
+onion powder,341.0,10.4,1.04,79.1,15.2,6.63,0.219,0.0,73.0,985.0,384.0,3.9,113.0,322.0,4.05,23.4,0.0,"Spices, onion powder",0.71,SR Legacy,onion powder,171327.0,58.0
+red chillies,19.6,0.656,0.083,4.06,1.31,2.64,,,51.2,198.0,21.5,0.0,8.94,17.9,0.104,17.8,,"Radishes, red, raw",0.65,Foundation,red chillies,2747665.0,57.0
+cardamom,311.0,10.8,6.7,68.5,28.0,,0.68,0.0,18.0,1120.0,383.0,14.0,229.0,178.0,7.47,21.0,0.0,"Spices, cardamom",0.67,SR Legacy,cardamom,170919.0,57.0
+sea salt,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,38758.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,57.0
+capers,23.0,2.36,0.86,4.89,3.2,0.41,0.233,0.0,2350.0,40.0,40.0,1.67,33.0,10.0,0.32,4.3,7.0,"Capers, canned",1.1,SR Legacy,capers,172238.0,55.0
+achari masala,,,,,,,,,,,,,,,,,,,0.0,,achari masala,,54.0
+veeba sweet chilli sauce,133.0,0.0,0.0,30.0,0.0,23.3,0.0,0.0,2330.0,,0.0,0.0,,,,0.0,,GREEN SWEET CHILLI SAUCE,0.81,Branded,veeba sweet chilli sauce,1922560.0,54.0
+sambal paste,292.0,2.23,10.9,46.13,6.1,13.2,2.031,0.0,3390.0,182.0,41.0,0.5,21.0,26.0,0.61,0.0,0.0,Wasabi paste,0.62,Survey (FNDDS),sambal paste,2710103.0,54.0
+meat masala,57.0,3.3,0.88,10.5,2.6,2.3,0.18,0.0,92.0,,22.0,1.0,,,,0.0,,"SMART SOUP, Indian Bean Masala",0.59,SR Legacy,meat masala,171181.0,53.0
+orange liquor,97.0,1.5,0.2,25.0,10.6,,0.024,0.0,3.0,212.0,161.0,0.8,22.0,21.0,0.25,136.0,21.0,"Orange peel, raw",0.73,SR Legacy,orange liquor,169103.0,52.0
+za'atar,0.0,0.0,0.0,0.0,,,,,0.0,,,,,,,,,ZA'ATAR,1.0,Branded,za'atar,2131968.0,52.0
+buds garlic,143.0,6.62,0.38,28.2,2.7,1.0,0.089,0.0,17.0,401.0,181.0,1.7,25.0,153.0,1.16,10.0,0.0,"Garlic, raw",0.75,Foundation,buds garlic,2709786.0,51.0
+lentil sugar,399.0,0.0,0.0,99.8,,99.2,,,3.0,29.0,12.0,0.37,2.0,1.0,0.03,,,"Sugar, turbinado",0.64,SR Legacy,lentil sugar,170674.0,50.0
+white pepper powder,,,,,,,,,,,,,,,,,,,0.0,,white pepper powder,,50.0
+kewra water,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,49.0
+sesame powder,697.0,19.7,62.4,14.2,8.37,,8.97,,63.6,408.0,116.0,7.0,357.0,719.0,6.04,,,"Sesame butter, creamy",0.7,Foundation,sesame powder,2262073.0,49.0
+dry red chili,370.0,8.56,3.44,76.2,4.2,,,,0.438,245.0,9.22,1.2,126.0,314.0,2.56,,,"Rice, red, unenriched, dry, raw",0.6,Foundation,dry red chili,2710838.0,48.0
+sesame,570.0,17.8,48.0,26.2,9.3,,6.72,0.0,74.0,414.0,420.0,2.51,96.0,752.0,4.64,0.0,3.0,"Seeds, sesame butter, tahini, from raw and stone ground kernels",0.92,SR Legacy,sesame,169410.0,48.0
+mace,475.0,6.71,32.4,50.5,20.2,,9.51,0.0,80.0,463.0,252.0,13.9,163.0,110.0,2.3,21.0,40.0,"Spices, mace, ground",0.8,SR Legacy,mace,170927.0,45.0
+chipotle sauce,75.0,0.98,3.82,10.77,1.0,7.1,1.875,0.0,493.0,127.0,10.0,0.92,17.0,23.0,0.24,0.3,32.0,Mole sauce,0.62,Survey (FNDDS),chipotle sauce,2707151.0,44.0
+red chilli flax,67.0,3.33,0.0,6.67,,,0.0,,167.0,,67.0,1.2,,,,0.0,,RED CHILLI IN BRINE,0.66,Branded,red chilli flax,2029555.0,42.0
+nutmeg,525.0,5.84,36.3,49.3,20.8,2.99,25.9,0.0,16.0,350.0,184.0,3.04,183.0,213.0,2.15,3.0,5.0,"Spices, nutmeg, ground",0.68,SR Legacy,nutmeg,171326.0,41.0
+split methi seeds,,,,,,,,,,,,,,,,,,,0.0,,split methi seeds,,40.0
+nutralite garlic & oregano spread,,,,,,,,,,,,,,,,,,,0.0,,nutralite garlic & oregano spread,,40.0
+cayenne pepper,27.0,1.66,0.45,5.35,3.4,1.95,0.048,0.0,13.0,256.0,14.0,0.46,17.0,32.0,0.25,82.7,17.0,"Pepper, banana, raw",0.7,SR Legacy,cayenne pepper,169394.0,40.0
+chinese 5 spice powder,0.0,0.0,0.0,0.0,,,,,0.0,,,,,,,,,CHINESE FIVE SPICE POWDER,0.95,Branded,chinese 5 spice powder,2271119.0,38.0
+whole black pepper,27.0,1.66,0.45,5.35,3.4,1.95,0.048,0.0,13.0,256.0,14.0,0.46,17.0,32.0,0.25,82.7,17.0,"Pepper, banana, raw",0.57,SR Legacy,whole black pepper,169394.0,38.0
+mustard powder,27.0,2.86,0.42,4.67,3.2,1.32,0.01,0.0,20.0,384.0,115.0,1.64,32.0,58.0,0.25,70.0,151.0,"Mustard greens, raw",0.72,SR Legacy,mustard powder,2709606.0,36.0
+chana masala powder,140.0,3.71,4.57,22.0,2.3,3.71,1.14,3.0,317.0,,29.0,1.54,,,,0.3,,CHANA MASALA,0.72,Branded,chana masala powder,1858466.0,36.0
+mango pickle,51.0,0.11,0.06,13.1,0.3,12.4,0.014,0.0,5.0,24.0,17.0,0.36,3.0,2.0,0.02,15.2,35.0,"Mango nectar, canned",0.64,SR Legacy,mango pickle,167785.0,36.0
+ginger juice,25.0,0.42,0.07,8.42,0.4,1.69,0.008,0.0,2.0,117.0,14.0,0.09,8.0,14.0,0.08,30.0,2.0,"Lime juice, raw",0.76,SR Legacy,ginger juice,168156.0,35.0
+mor milagai,,,,,,,,,,,,,,,,,,,0.0,,mor milagai,,35.0
+filter coffee powder,529.0,2.48,32.92,59.29,0.0,7.77,19.146,0.0,124.0,669.0,2.0,0.26,1.0,288.0,0.07,0.0,0.0,"Coffee creamer, powder",0.6,Survey (FNDDS),filter coffee powder,2705606.0,34.0
+khus khus,,,,,,,,,,,,,,,,,,,0.0,,khus khus,,33.0
+ssp asafoetida,,,,,,,,,,,,,,,,,,,0.0,,ssp asafoetida,,33.0
+chocolate sauce,265.0,5.33,9.33,40.0,9.3,10.7,6.6,7.0,113.0,213.0,133.0,0.48,65.0,143.0,1.06,0.0,26.0,"Ice cream, lowfat, no sugar added, cone, added peanuts and chocolate sauce",0.77,SR Legacy,chocolate sauce,170911.0,33.0
+methi powder,302.0,12.9,0.44,74.7,16.5,43.9,0.062,0.0,134.0,1930.0,166.0,4.56,178.0,295.0,1.71,117.0,862.0,Tomato powder,0.71,SR Legacy,methi powder,170461.0,32.0
+tulsi,23.0,3.15,0.64,2.65,1.6,0.3,0.041,0.0,4.0,295.0,177.0,3.17,64.0,56.0,0.81,18.0,264.0,"Basil, fresh",0.68,SR Legacy,holy basil,172232.0,32.0
+galangal,,,,,,,,,,,,,,,,,,,0.0,,galangal,,31.0
+edible silver foil/leaf,61.0,1.5,0.3,14.2,1.8,3.9,0.04,0.0,20.0,180.0,59.0,2.1,28.0,35.0,0.12,12.0,83.0,"Leeks, (bulb and lower leaf-portion), raw",0.87,SR Legacy,leaf,169246.0,30.0
+sumac,0.0,0.0,0.0,0.0,,,,,2500.0,,,,,,,,,GROUND SUMAC,0.79,Branded,sumac,2630657.0,29.0
+large cardamom,338.0,21.5,0.69,63.4,19.0,8.5,0.161,0.0,18.0,1720.0,81.0,7.51,224.0,385.0,2.83,0.0,0.0,"Lima beans, large, mature seeds, raw",0.57,SR Legacy,large cardamom,174252.0,29.0
+kolhapuri masala,,,,,,,,,,,,,,,,,,,0.0,,kolhapuri masala,,27.0
+cooking soda,59.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,16.0,2.0,4.0,0.02,1.0,1.0,0.08,0.0,0.0,Vodka and soda,0.56,Survey (FNDDS),cooking soda,2710664.0,27.0
+red chilli paste,50.0,0.0,0.0,10.0,5.0,0.0,0.0,0.0,3000.0,,100.0,5.4,,,,0.0,,GREEN CHILLI PASTE,0.77,Branded,red chilli paste,2442208.0,26.0
+chipotle chillies / peppers,195.0,1.82,15.15,13.2,0.0,7.36,4.63,24.0,598.0,118.0,68.0,0.12,6.0,40.0,0.27,3.1,46.0,"Chipotle dip, light",0.59,Survey (FNDDS),chipotle chillies,2705620.0,25.0
+pepper powder,250.0,3.69,0.47,79.6,44.5,,0.244,,10.0,2190.0,342.0,8.42,158.0,47.0,0.92,173.0,,Baobab powder,0.62,SR Legacy,pepper powder,167806.0,24.0
+kosher salt,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,38758.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,21.0
+sprig extract of natural bourbon vanilla,,,,,,,,,,,,,,,,,,,0.0,,sprig extract of natural bourbon vanilla,,20.0
+sichuan peppercorns,,,,,,,,,,,,,,,,,,,0.0,,sichuan peppercorns,,19.0
+all spice powder,,,,,,,,,,,,,,,,,,,0.0,,all spice powder,,18.0
+ino fruit salt,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,38758.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,18.0
+assam tea leaves,23.0,2.46,0.33,4.02,,,0.091,0.0,20.0,611.0,215.0,2.32,55.0,50.0,0.9,43.3,146.0,"Amaranth leaves, raw",0.64,SR Legacy,assam tea leaves,168385.0,18.0
+kasoori methi,0.0,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,,,,,PEACOCK KASOORI METHI,0.88,Branded,kasoori methi,1132357.0,17.0
+dried basil leaves,74.0,5.85,1.1,14.1,,,0.272,0.0,9.0,176.0,224.0,4.0,8.0,63.0,1.28,45.0,405.0,"Winged bean leaves, raw",0.68,SR Legacy,dried basil leaves,170478.0,16.0
+tea leaves,42.0,4.98,0.74,6.7,3.7,3.01,0.151,0.0,3.0,648.0,107.0,2.25,45.0,60.0,0.41,52.0,241.0,"Taro leaves, raw",0.83,SR Legacy,tea leaves,168487.0,16.0
+kalonji seeds,191.0,7.4,5.59,29.2,5.2,,1.51,0.0,25.0,941.0,36.0,3.67,54.0,175.0,0.9,6.6,13.0,"Seeds, breadfruit seeds, raw",0.68,SR Legacy,kalonji seeds,170144.0,16.0
+rose essence,25.0,0.6,0.3,5.7,,,,0.0,0.0,123.0,29.0,0.07,5.0,8.0,0.06,22.3,17.0,"Rose-apples, raw",0.66,SR Legacy,rose essence,168171.0,16.0
+curry leaf,95.0,1.39,8.22,5.03,1.4,3.37,2.477,1.0,383.0,268.0,21.0,0.89,15.0,36.0,0.25,5.8,21.0,Curry sauce,0.58,Survey (FNDDS),curry leaf,2710178.0,14.0
+mint powder,302.0,12.9,0.44,74.7,16.5,43.9,0.062,0.0,134.0,1930.0,166.0,4.56,178.0,295.0,1.71,117.0,862.0,Tomato powder,0.72,SR Legacy,mint powder,170461.0,14.0
+dried red chillies,,,,,,,,,,,,,,,,,,,0.0,,dried red chillies,,14.0
+betel leaves,42.0,4.98,0.74,6.7,3.7,3.01,0.151,0.0,3.0,648.0,107.0,2.25,45.0,60.0,0.41,52.0,241.0,"Taro leaves, raw",0.75,SR Legacy,betel leaves,168487.0,14.0
+tarragon,295.0,22.8,7.24,50.2,7.4,,1.88,0.0,62.0,3020.0,1140.0,32.3,347.0,313.0,3.9,50.0,210.0,"Spices, tarragon, dried",0.6,SR Legacy,tarragon,170937.0,13.0
+ginger powder,80.0,1.82,0.75,17.8,2.0,1.7,0.203,0.0,13.0,415.0,16.0,0.6,43.0,34.0,0.34,5.0,0.0,"Ginger root, raw",0.73,SR Legacy,ginger powder,169231.0,12.0
+or 5 curry leaves,42.0,4.98,0.74,6.7,3.7,3.01,0.151,0.0,3.0,648.0,107.0,2.25,45.0,60.0,0.41,52.0,241.0,"Taro leaves, raw",0.6,SR Legacy,or 5 curry leaves,168487.0,12.0
+अदरक,,,,,,,,,,,,,,,,,,,0.0,,अदरक,,12.0
+amchur powder,250.0,3.69,0.47,79.6,44.5,,0.244,,10.0,2190.0,342.0,8.42,158.0,47.0,0.92,173.0,,Baobab powder,0.66,SR Legacy,amchur powder,167806.0,12.0
+dry mix herbs,363.0,2.4,3.3,91.5,5.1,,1.94,0.0,187.0,430.0,166.0,2.55,81.0,129.0,1.58,0.0,0.0,"Desserts, rennin, chocolate, dry mix",0.62,SR Legacy,dry mix herbs,169616.0,12.0
+sage,499.0,3.13,22.2,71.9,1.0,43.9,5.92,,212.0,144.0,17.0,0.45,17.0,47.0,0.29,,,"Sage Valley, Gluten Free Vanilla Sandwich Cookies",0.87,SR Legacy,sage,168007.0,12.0
+almond essence,645.0,20.8,53.0,21.2,9.72,,4.25,,0.996,745.0,264.0,4.11,268.0,507.0,3.18,,,"Almond butter, creamy",0.65,Foundation,almond essence,2262074.0,11.0
+black salt or rock salt,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,38758.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no calories,1.0,rule,,,11.0
+flour,357.0,11.4,1.52,74.4,2.66,,,,0.0,136.0,18.7,0.986,25.8,106.0,0.791,,,"Flour, 00",1.1,Foundation,flour,2003586.0,10.0
+mace powder,302.0,12.9,0.44,74.7,16.5,43.9,0.062,0.0,134.0,1930.0,166.0,4.56,178.0,295.0,1.71,117.0,862.0,Tomato powder,0.72,SR Legacy,mace powder,170461.0,10.0
+fresh oregano,265.0,9.0,4.28,68.9,42.5,4.09,1.55,0.0,25.0,1260.0,1600.0,36.8,270.0,148.0,2.69,2.3,85.0,"Spices, oregano, dried",0.68,SR Legacy,oregano,171328.0,10.0
+basil powder,250.0,3.69,0.47,79.6,44.5,,0.244,,10.0,2190.0,342.0,8.42,158.0,47.0,0.92,173.0,,Baobab powder,0.71,SR Legacy,basil powder,167806.0,8.0
+pizza seasoning,328.0,8.73,9.98,50.7,1.2,3.74,2.49,6.0,599.0,301.0,125.0,1.8,20.0,137.0,0.73,0.0,67.0,"Pizza rolls, frozen, unprepared",0.62,SR Legacy,pizza seasoning,168957.0,8.0
+hot masala powder,302.0,12.9,0.44,74.7,16.5,43.9,0.062,0.0,134.0,1930.0,166.0,4.56,178.0,295.0,1.71,117.0,862.0,Tomato powder,0.6,SR Legacy,hot masala powder,170461.0,7.0
+goda masala,,,,,,,,,,,,,,,,,,,0.0,,goda masala,,7.0
+mango powder powder,302.0,12.9,0.44,74.7,16.5,43.9,0.062,0.0,134.0,1930.0,166.0,4.56,178.0,295.0,1.71,117.0,862.0,Tomato powder,0.66,SR Legacy,mango powder powder,170461.0,7.0
+brown cardamom,22.0,2.5,0.1,4.3,0.6,1.72,0.014,0.0,6.0,448.0,18.0,0.4,9.0,120.0,1.1,0.0,0.0,"Mushrooms, brown, italian, or crimini, raw",0.57,SR Legacy,brown cardamom,168434.0,7.0
+kashmiri masala powder,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3570.0,0.0,0.0,0.0,,,,,,GARAM MASALA POWDER,0.72,Branded,kashmiri masala powder,2670737.0,6.0
+gram lentils,352.0,24.6,1.06,63.4,10.7,2.03,0.154,0.0,6.0,677.0,35.0,6.51,47.0,281.0,3.27,4.5,2.0,"Lentils, raw",0.77,SR Legacy,gram lentils,172420.0,6.0
+clove powder,250.0,3.69,0.47,79.6,44.5,,0.244,,10.0,2190.0,342.0,8.42,158.0,47.0,0.92,173.0,,Baobab powder,0.67,SR Legacy,clove powder,167806.0,6.0
+कढ़ी पत्ता,,,,,,,,,,,,,,,,,,,0.0,,कढ़ी पत्ता,,5.0
+saffron,310.0,11.4,5.85,65.4,3.9,,1.59,0.0,148.0,1720.0,111.0,11.1,264.0,252.0,1.09,80.8,27.0,"Spices, saffron",0.68,SR Legacy,saffron,170934.0,5.0
+/ 2 teaspoon coriander powder,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,,CORIANDER POWDER,0.69,Branded,/ 2 teaspoon coriander powder,2670741.0,5.0
+yellow fenugreek seeds,345.0,22.0,2.6,60.7,25.1,,0.671,0.0,12.0,1040.0,166.0,7.01,222.0,488.0,2.83,0.0,0.0,"Beans, yellow, mature seeds, raw",0.59,SR Legacy,yellow fenugreek seeds,173751.0,4.0
+big cardamom,311.0,10.8,6.7,68.5,28.0,,0.68,0.0,18.0,1120.0,383.0,14.0,229.0,178.0,7.47,21.0,0.0,"Spices, cardamom",0.67,SR Legacy,cardamom,170919.0,3.0
+spoon curry leaves,42.0,2.49,0.51,8.82,5.3,,0.111,0.0,6.0,508.0,78.0,0.97,70.0,81.0,,11.0,189.0,"Sweet potato leaves, raw",0.61,SR Legacy,spoon curry leaves,169303.0,3.0
+food color,370.0,7.08,18.9,42.8,2.5,3.88,11.8,2.0,979.0,131.0,70.0,2.76,15.0,474.0,0.5,0.0,18.0,"Fast food, biscuit",0.56,SR Legacy,food color,170302.0,2.0
+edible camphor,,,,,,,,,,,,,,,,,,,0.0,,edible camphor,,1.0
+apple juice -,,,,,,,,,,,,,,,,,,"error: USDA returned HTTP 400 for query ""apple juice -"": {""error"":""Bad Request"",""message"":""Invalid request. Please try again.""}",0.0,error,,,
+water -,,,,,,,,,,,,,,,,,,"error: USDA returned HTTP 400 for query ""water -"": {""error"":""Bad Request"",""message"":""Invalid request. Please try again.""}",0.0,error,,,
+curd -,,,,,,,,,,,,,,,,,,"error: USDA returned HTTP 400 for query ""curd -"": {""error"":""Bad Request"",""message"":""Invalid request. Please try again.""}",0.0,error,,,
+all purpose flour -,,,,,,,,,,,,,,,,,,"error: USDA returned HTTP 400 for query ""all purpose flour -"": {""error"":""Bad Request"",""message"":""Invalid request. Please try ag",0.0,error,,,
+sweet corn -,,,,,,,,,,,,,,,,,,"error: USDA returned HTTP 400 for query ""sweet corn -"": {""error"":""Bad Request"",""message"":""Invalid request. Please try again.""}",0.0,error,,,
+whole wheat bread crumbs -,,,,,,,,,,,,,,,,,,"error: USDA returned HTTP 400 for query ""whole wheat bread crumbs -"": {""error"":""Bad Request"",""message"":""Invalid request. Please",0.0,error,,,
+curry leaves -,,,,,,,,,,,,,,,,,,"error: USDA returned HTTP 400 for query ""curry leaves -"": {""error"":""Bad Request"",""message"":""Invalid request. Please try again.""",0.0,error,,,
