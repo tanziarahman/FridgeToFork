@@ -11,7 +11,7 @@
 ## Project state
 
 - No application source code, package manifest, lockfile for an application, build/test/lint configuration, or CI workflow has been added.
-- The repository includes `.gitignore`, `docs/architecture/README.md`, `docs/architecture/13-coding-standards.md`, `skills-lock.json`, and project skills under `.agents/skills/`.
+- The repository includes `.gitignore`, `docs/architecture/README.md`, `docs/architecture/13-coding-standards.md`, `skills-lock.json`, project skills under `.agents/skills/` and `.opencode/skills/`, and custom OpenCode agents/commands under `.opencode/`.
 - `Build Playbook.md` and `Build Playbook.html` are present locally but ignored by Git.
 - Docker Engine and Docker Compose are installed and working on the development machine. `docker run --rm hello-world` succeeded; Docker reported `linux/amd64`.
 - There are currently no verified project commands to build, test, lint, format, or run.
@@ -38,3 +38,61 @@ Rules:
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+
+## Planning, architecture, and review capabilities
+
+These are project-local OpenCode skills and agents. OpenCode skill IDs come
+from their directory names; use the ID without Claude/ECC namespace prefixes
+(for example, `@brainstorming`, not `@superpowers:brainstorming`). Load only
+the capabilities relevant to the task rather than loading every skill.
+
+### Expected workflow for new feature work
+
+1. **Discover and challenge:** Use `@brainstorming` for non-trivial new
+   behavior/design, `@grilling` to surface assumptions, and `@search-first`
+   before adding a dependency or integration. Use `@research` or
+   `@deep-research` when external facts need investigation. Use `@graphify`
+   for codebase questions when its graph exists, following the graphify rules
+   above. For execution-path exploration, use the `code-explorer` or built-in
+   `explore` subagent.
+2. **Design and record:** Use `@senior-architect`, the `architect` or
+   `code-architect` subagent as appropriate; use
+   `@architecture-decision-records` for durable architectural decisions,
+   `@api-design` for API shape, `@contract-first` for shared contracts, and
+   `@hexagonal-architecture` when ports/adapters boundaries are relevant.
+   Store decisions in the relevant feature's existing `docs/architecture/`
+   structure; do not create a separate `docs/adr/` tree unless the owner
+   approves that structure. Do not run skill-provided scripts or install
+   dependencies without approval.
+3. **Plan before implementation:** Use `/ecc/plan` for the project planning
+   command; it invokes the `writing-plans` workflow and saves feature plans
+   under `docs/architecture/<feature-folder>/4-build/`. Use `@blueprint` for
+   large multi-session plans. `@gsd-plan-phase` is installed, but its upstream
+   workflow references GSD helper agents and Claude-specific paths; verify
+   those dependencies before relying on that workflow.
+4. **Review:** Use `@adversarial-reviewer` for a critical diff review,
+   `@security-review` and the `security-reviewer` subagent for security-sensitive
+   changes, the `database-reviewer` subagent for schema/query work, and the
+   `rag-pipeline-reviewer` subagent for RAG retrieval/evaluation work.
+   `@council` is for decisions with multiple credible options, not routine
+   implementation.
+
+### Installed IDs
+
+- **Discovery:** `brainstorming`, `grilling`, `search-first`, `research`,
+  `deep-research`, `graphify`.
+- **Architecture/design:** `senior-architect`,
+  `architecture-decision-records`, `api-design`, `contract-first`,
+  `hexagonal-architecture`.
+- **Planning:** `writing-plans`, `blueprint`, `gsd-plan-phase`; command
+  `/ecc/plan`.
+- **Review:** `adversarial-reviewer`, `council`, `security-review`.
+- **Other previously selected skills:** `codebase-onboarding`,
+  `coding-standards`, `configure-ecc`, `karpathy-guidelines`.
+- **Custom subagents:** `code-explorer`, `architect`, `code-architect`,
+  `database-reviewer`, `security-reviewer`, `rag-pipeline-reviewer`; built-in
+  `Explore` remains available.
+- **Review note:** The `hexagonal-architecture` skill has a medium Snyk
+  warning because one example demonstrates Stripe/payment authorization. Use
+  its architecture guidance only; do not execute payment examples or add
+  payment integrations without explicit approval.

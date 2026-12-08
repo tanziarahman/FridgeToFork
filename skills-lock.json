@@ -7,11 +7,32 @@
       "source": "alirezarezvani/claude-skills",
       "sourceType": "github"
     },
+    "api-design": {
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "computedHash": "81d497a208fd9e18972b4a4a6fadc1a1af1de691382f02fd6d387bb505160a78",
+      "skillPath": "skills/api-design/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "architecture-decision-records": {
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "computedHash": "8efc159025ce583f1947c1f2fe4d46c42644c787a70abc54f7fd18100b47b271",
+      "skillPath": "skills/architecture-decision-records/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
     "blueprint": {
       "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
       "computedHash": "3d27b96697d36643d5744f9ba39e58809ff0379498f0bfe9364b644fd143437e",
       "skillPath": "skills/blueprint/SKILL.md",
       "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "brainstorming": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "a7424777b7f81e3eb9b4556d29fe233553736d8255780d3e1feea190fef61fef",
+      "skillPath": "skills/brainstorming/SKILL.md",
+      "source": "obra/superpowers",
       "sourceType": "github"
     },
     "codebase-onboarding": {
@@ -32,6 +53,13 @@
       "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
       "computedHash": "f5cfc7ea4001f579d21745ed6be6ad597dadebeb999fb3bff3b73b04ca85e470",
       "skillPath": "skills/configure-ecc/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "contract-first": {
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "computedHash": "adc4242ec23a9f0257583d81d2e860a2b2bb118286f6d95a1cb0f51fe43cfc45",
+      "skillPath": "skills/contract-first/SKILL.md",
       "source": "affaan-m/ECC",
       "sourceType": "github"
     },
@@ -70,6 +98,13 @@
       "source": "open-gsd/gsd-core",
       "sourceType": "github"
     },
+    "hexagonal-architecture": {
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "computedHash": "365f9ec13315c077889fbed05cdad5efb277c214a46f7ba3150e6738941d6860",
+      "skillPath": "skills/hexagonal-architecture/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
     "karpathy-guidelines": {
       "commit": "2c606141936f1eeef17fa3043a72095b4765b9c2",
       "computedHash": "e64131803b0a34b8c39afc11338a74f8305cf8f69f750620bdf6cb38f6865c52",
@@ -96,6 +131,13 @@
       "computedHash": "7a02e03ea28c9c2ec8ca5c07e191542b737f674f6d02ce34d4918df2b9b07b35",
       "skillPath": "skills/security-review/SKILL.md",
       "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "senior-architect": {
+      "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+      "computedHash": "b147e81a6c240edb917368608c7d6f99e6b4cd8cfcbf4be4c0abe6cbeb467dd1",
+      "skillPath": "engineering-team/skills/senior-architect/SKILL.md",
+      "source": "alirezarezvani/claude-skills",
       "sourceType": "github"
     },
     "writing-plans": {
