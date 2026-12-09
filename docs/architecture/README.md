@@ -8,6 +8,21 @@
 
 - `recipe-agent-features.md` — planned feature inventory, including the
   owner-confirmed sign-up and sign-in scope and remaining product questions.
+- `02-start-a-recipe-search/1-discovery/01-discovery-notes.md` — Feature 2
+  discovery notes for the two-path recipe-search entry flow.
+- `02-start-a-recipe-search/2-design/` — draft Feature 2 design for a typed
+  request handoff through the existing modular monolith. The account-required
+  policy is inherited from Feature 1; persistence, stack, cuisine threshold,
+  and handoff contract remain open. Owner review is required before
+  implementation.
+- `02-start-a-recipe-search/3-decisions/` — independent design-review findings
+  and Feature 2 owner decision register; answers and reasons remain pending.
+- `02-start-a-recipe-search/4-build/` — draft roadmap and four vertical-slice
+  documents, beginning with the shared Docker walking skeleton; implementation
+  remains blocked on design/stack approval and required owner decisions.
+- `04-search-by-ingredients/` — Feature 4 planning scaffold for ingredient
+  search; discovery answers are not yet written up, and design/build documents
+  remain to be prepared.
 - `01-accounts-and-access/2-design/` and
   `01-accounts-and-access/4-build/00-roadmap.md` — Feature 1 design and draft
   numbered vertical-slice plan for accounts, authentication, and account-owned
