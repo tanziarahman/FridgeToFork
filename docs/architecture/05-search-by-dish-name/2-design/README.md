@@ -38,18 +38,9 @@ No application code, tests, or Docker configuration is included here.
 
 ## Open items at this planning checkpoint
 
-- Feature 8's fuzzy threshold, provider, cache rules, and budgets remain open.
-- Feature 1/8/6 contracts and Feature 3 preference integration remain open.
-- The project stack, owner decisions, independent review, and design approval
+- Feature 8's fuzzy threshold, provider, cache/display permission, extraction
+  quality, and provider-wide budgets remain open.
+- Feature 1/8/6 contracts, Feature 3 preference integration, and Feature 1/
+  Feature 2 conversation persistence remain open.
+- Owner answers, independent-review dispositions, and project stack approval
   remain prerequisites to implementation.
-
-## Open items at this planning checkpoint
-
-- Calibrate the local plausible-match threshold with Feature 8's search
-  evaluation.
-- Select an approved web provider and settle quotas, terms, retention, cost,
-  request caps, and timeout policy.
-- Define extraction quality and source-permission evidence for caching.
-- Confirm request/result ownership and integration with Features 1, 3, 6, and 8.
-- Settle conversation persistence through Feature 1/Feature 2.
-- The project stack and design approval remain prerequisites to implementation.

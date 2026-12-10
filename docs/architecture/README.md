@@ -27,6 +27,10 @@
   web fallback, extraction validation, and permitted caching; draft design,
   decisions, and numbered build slices are ready for owner review. Independent
   review dispositions and provider/match decisions remain open.
+- `06-search-results/` — Feature 6 discovery and initial owner decisions for
+  candidate lists, “See more,” and nutrition display; a provisional numbered
+  build plan and draft design are ready for owner review. Open decisions and
+  design/plan approval remain before implementation.
 - `01-accounts-and-access/2-design/` and
   `01-accounts-and-access/4-build/00-roadmap.md` — Feature 1 design and draft
   numbered vertical-slice plan for accounts, authentication, and account-owned

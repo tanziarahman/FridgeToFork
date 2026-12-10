@@ -48,8 +48,10 @@ final or implementation begins. Resolved entries are retained for traceability.
     ingredient-search filters. If the user declines, keep the current filters
     and let them edit the search. See
     `docs/architecture/04-search-by-ingredients/3-decisions/01-owner-decisions.md`.
-17. What does “see more” include: additional local matches, web results, or
-    both?
+17. **Resolved for Feature 6:** “See more” includes additional local matches
+    and validated web recipes for dish-name searches, clearly source-tagged.
+    Ingredient search remains local-only. See
+    `docs/architecture/06-search-results/3-decisions/01-owner-decisions.md`.
 18. What is the web-recipe cache freshness/expiry policy and which sources are
     allowed?
 19. Should allergy or health-related ingredient exclusions be supported, and
