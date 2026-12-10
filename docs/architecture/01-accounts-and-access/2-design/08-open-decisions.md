@@ -1,8 +1,8 @@
 # Accounts and Access — Open Decisions
 
-These questions remain open after approval of the modular-monolith direction.
-They should be answered before the design is marked final or implementation
-begins.
+Questions not explicitly marked **Resolved** remain open after approval of the
+modular-monolith direction. They should be answered before the design is marked
+final or implementation begins. Resolved entries are retained for traceability.
 
 ## Stack and providers
 
@@ -44,8 +44,10 @@ begins.
 14. Should preferences include time and servings as shown in the overview, in
     addition to the current feature inventory's diet and nutrition filters?
 15. Which cuisine counts qualify a cuisine for the dropdown?
-16. When ingredient search has no match, should the application automatically
-    relax filters or ask the user before retrying?
+16. **Resolved for Feature 4:** Ask before widening cuisine or relaxing
+    ingredient-search filters. If the user declines, keep the current filters
+    and let them edit the search. See
+    `docs/architecture/04-search-by-ingredients/3-decisions/01-owner-decisions.md`.
 17. What does “see more” include: additional local matches, web results, or
     both?
 18. What is the web-recipe cache freshness/expiry policy and which sources are

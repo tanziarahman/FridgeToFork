@@ -1,4 +1,5 @@
 # Feature 4 Discovery
 
 Store discovery notes, owner answers, research, and remaining questions here.
-The initial discussion has not yet been written up as a discovery document.
+See [01-discovery-notes.md](01-discovery-notes.md) for the initial owner-confirmed
+scope and remaining dependencies.

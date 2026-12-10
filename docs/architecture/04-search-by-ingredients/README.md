@@ -1,6 +1,7 @@
 # Feature 4: Search by Ingredients
 
-Planning scaffold for the ingredient-search path in the Recipe Agent.
+Discovery and owner decisions for the ingredient-search path in the single
+Recipe Agent.
 
 ## Folders
 
@@ -10,6 +11,8 @@ Planning scaffold for the ingredient-search path in the Recipe Agent.
 - `4-build/` — approved roadmap and numbered implementation slices.
 - `5-results/` — Docker test and browser verification evidence.
 
-**Status:** Planning. Discovery answers have been gathered in conversation but
-have not yet been written up here. No design, implementation plan, or
-implementation approval is recorded in this folder.
+**Status:** Discovery recorded. Owner-confirmed behavior is in
+[`1-discovery/01-discovery-notes.md`](1-discovery/01-discovery-notes.md), with
+answers in [`3-decisions/01-owner-decisions.md`](3-decisions/01-owner-decisions.md).
+Design and build plans remain to be prepared and approved. No implementation
+approval is recorded in this folder.

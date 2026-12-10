@@ -20,9 +20,13 @@
 - `02-start-a-recipe-search/4-build/` — draft roadmap and four vertical-slice
   documents, beginning with the shared Docker walking skeleton; implementation
   remains blocked on design/stack approval and required owner decisions.
-- `04-search-by-ingredients/` — Feature 4 planning scaffold for ingredient
-  search; discovery answers are not yet written up, and design/build documents
-  remain to be prepared.
+- `04-search-by-ingredients/` — Feature 4 discovery and owner decisions for
+  local ingredient search; design/build documents remain to be prepared and
+  approved.
+- `05-search-by-dish-name/` — Feature 5 discovery notes for local fuzzy search,
+  web fallback, extraction validation, and permitted caching; draft design,
+  decisions, and numbered build slices are ready for owner review. Independent
+  review dispositions and provider/match decisions remain open.
 - `01-accounts-and-access/2-design/` and
   `01-accounts-and-access/4-build/00-roadmap.md` — Feature 1 design and draft
   numbered vertical-slice plan for accounts, authentication, and account-owned
