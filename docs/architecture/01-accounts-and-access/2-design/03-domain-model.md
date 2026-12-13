@@ -93,8 +93,9 @@ erDiagram
   are stored is not yet decided; raw provider payloads should not be stored by
   default.
 - **Conversation preference:** holds preferences associated with a
-  conversation, not account-wide memory. Whether these persist when reopening
-  a conversation needs confirmation.
+  conversation, not account-wide memory. Preferences persist when that
+  conversation is reopened; a new conversation starts without preferences.
+  See Feature 3 decision F3-D04.
 - **Recipe:** curated source record with identity, description, instructions,
   cuisine, type, times, serving data, and provenance.
 - **Ingredient / recipe ingredient:** canonical ingredients and their

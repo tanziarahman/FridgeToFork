@@ -41,8 +41,11 @@ final or implementation begins. Resolved entries are retained for traceability.
     apply?
 13. How should unavailable, estimated, or low-confidence nutrition values be
     calculated and presented?
-14. Should preferences include time and servings as shown in the overview, in
-    addition to the current feature inventory's diet and nutrition filters?
+14. **Resolved for Feature 3:** Do not include time or serving-count
+    preferences in the first version. Feature 3 supports diet, a maximum
+    calories-per-serving limit, and one nutrition goal. See
+    `docs/architecture/03-recipe-preferences/3-decisions/01-owner-decisions.md`
+    (F3-D03).
 15. Which cuisine counts qualify a cuisine for the dropdown?
 16. **Resolved for Feature 4:** Ask before widening cuisine or relaxing
     ingredient-search filters. If the user declines, keep the current filters

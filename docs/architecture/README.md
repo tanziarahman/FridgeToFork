@@ -20,6 +20,9 @@
 - `02-start-a-recipe-search/4-build/` — draft roadmap and four vertical-slice
   documents, beginning with the shared Docker walking skeleton; implementation
   remains blocked on design/stack approval and required owner decisions.
+- `03-recipe-preferences/` — Feature 3 owner-confirmed discovery and draft
+  design. Cross-feature contracts, data-quality rules, stack, and remaining
+  open decisions require review; implementation is not approved.
 - `04-search-by-ingredients/` — Feature 4 discovery and owner decisions for
   local ingredient search; design/build documents remain to be prepared and
   approved.
@@ -31,6 +34,11 @@
   candidate lists, “See more,” and nutrition display; a provisional numbered
   build plan and draft design are ready for owner review. Open decisions and
   design/plan approval remain before implementation.
+- `07-recipe-details/` — Feature 7 planner-written discovery, draft design,
+  planner decisions, design review, and numbered build plan for the recipe
+  detail page, ingredient comparison/substitutions, web details, and related
+  content. Shared runtime and Feature 6/8 contracts remain to be closed;
+  implementation is not approved.
 - `01-accounts-and-access/2-design/` and
   `01-accounts-and-access/4-build/00-roadmap.md` — Feature 1 design and draft
   numbered vertical-slice plan for accounts, authentication, and account-owned

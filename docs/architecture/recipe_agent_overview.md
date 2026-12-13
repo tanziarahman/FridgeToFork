@@ -66,7 +66,7 @@ The agent has two entry paths, **ingredients** (leftovers) and **dish name**, th
 | 2 | **Choose mode:** "I have ingredients" or "I want a specific dish". | Screen 1 |
 | 3 | **Pick cuisine** from the optional dropdown. | Screen 1 |
 | 4 | **Branch on mode.** Ingredients mode: the user types their ingredients. Dish mode: the user types the dish name. | Screen 1 |
-| 5 | **Preferences card.** The user sets nutrition, diet, time and servings, or taps **Skip**. | Screen 2 |
+| 5 | **Preferences card.** The user sets a diet, maximum calories per serving, and an optional nutrition goal, or taps **Skip**. | Screen 2 |
 | 6 | **Search the dataset** using filters and a fuzzy dish-name match. | |
 | 7 | **Check for a match.** If there is a match, continue to step 8. If not, follow the No Match flow (3.2). | |
 | 8 | **Check the essential/optional ingredients.** If they are already saved for the recipe, continue to step 9. If not, an LLM tool works them out from the ingredient list and saves them to the database, then the flow continues. | |
