@@ -53,6 +53,11 @@
   security, reliability, cost, and simplicity findings with dispositions.
 - `08-recipe-data-preparation/4-build/00-roadmap.md` — draft roadmap with
   numbered vertical slices, dependencies, and parallelism boundaries.
+- `09-essential-and-optional-ingredients/` — Feature 9 planner-written
+  discovery, draft design, planner decisions, design review, and numbered
+  build plan for offline essential/optional ingredient classification.
+  Shared runtime and Feature 8/4/7 contracts remain to be closed;
+  implementation is not approved.
 
 ## Next
 
