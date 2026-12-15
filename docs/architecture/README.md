@@ -58,6 +58,11 @@
   build plan for offline essential/optional ingredient classification.
   Shared runtime and Feature 8/4/7 contracts remain to be closed;
   implementation is not approved.
+- `10-agent-and-tools/` — Feature 10 planner-written discovery, draft design,
+  planner decisions, design review, and numbered build plan for the nine-tool
+  registry, deterministic two-chain orchestration, and the LLM boundary.
+  Shared runtime and per-tool contracts remain to be closed; implementation
+  is not approved.
 
 ## Next
 

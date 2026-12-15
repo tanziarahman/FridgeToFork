@@ -88,6 +88,7 @@ the capabilities relevant to the task rather than loading every skill.
   `hexagonal-architecture`.
 - **Planning:** `writing-plans`, `blueprint`, `gsd-plan-phase`; command
   `/ecc/plan`, `/ecc/epic-decompose`; subagent `planner`.
+- **Implementation:** `docker-patterns`, `senior-devops`, `test-driven-development`.
 - **Review:** `adversarial-reviewer`, `council`, `security-review`.
 - **Other previously selected skills:** `codebase-onboarding`,
   `coding-standards`, `configure-ecc`, `karpathy-guidelines`.

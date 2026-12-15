@@ -77,6 +77,13 @@
       "source": "affaan-m/ECC",
       "sourceType": "github"
     },
+    "docker-patterns": {
+      "commit": "2af361e43557e4abb3e0aa7b5eb13bce25a44371",
+      "computedHash": "337f3f83dd67896b17c129619dbfdbc0db3c3c54adcb2e519bd9fce90fb49478",
+      "skillPath": "skills/docker-patterns/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
     "graphify": {
       "computedHash": "ed8449f784a5f5eb2458a91a5063a95664df40d37390578f2d6ec008e999ef5a",
       "skillPath": ".opencode/skills/graphify/SKILL.md",
@@ -138,6 +145,20 @@
       "computedHash": "b147e81a6c240edb917368608c7d6f99e6b4cd8cfcbf4be4c0abe6cbeb467dd1",
       "skillPath": "engineering-team/skills/senior-architect/SKILL.md",
       "source": "alirezarezvani/claude-skills",
+      "sourceType": "github"
+    },
+    "senior-devops": {
+      "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+      "computedHash": "0f5744761857bc0752e8d0f1515cb68c2649b9ed9c0654440de1371e2bdfbb53",
+      "skillPath": "engineering-team/skills/senior-devops/SKILL.md",
+      "source": "alirezarezvani/claude-skills",
+      "sourceType": "github"
+    },
+    "test-driven-development": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "2782702b2cf69ace085ed30d067b6f8bfd2d777ad51770fc5bdae9cb5c1b5c04",
+      "skillPath": "skills/test-driven-development/SKILL.md",
+      "source": "obra/superpowers",
       "sourceType": "github"
     },
     "writing-plans": {
