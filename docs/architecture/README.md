@@ -3,6 +3,10 @@
 ## Done
 
 - `13-coding-standards.md` — initial, stack-neutral coding standards.
+- `01-accounts-and-access/README.md` and
+  `01-accounts-and-access/4-build/00-gate-0-runtime-foundation.md` — Gate 0
+  approved stack and Phase 5 Docker walking skeleton (Python 3.12, FastAPI,
+  PostgreSQL 16, pytest); `make up` and `make test` verified.
 
 ## Planning
 

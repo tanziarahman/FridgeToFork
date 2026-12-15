@@ -1,0 +1,24 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.venv
+**/.venv
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+.coverage
+htmlcov
+coverage
+dist
+build
+node_modules
+recipe-data
+docs
+Build Playbook.md
+Build Playbook.html
+.agents
+.opencode
+skills-lock.json
+graphify-out

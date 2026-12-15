@@ -41,10 +41,21 @@ not invent them before the stack decision.
 
 ## Done checklist
 
-- [ ] Gate 0 is recorded.
-- [ ] App, database, and test containers have health checks/dependencies.
-- [ ] Secrets and local data are excluded from the image.
-- [ ] Containers run as non-root where supported.
-- [ ] `make up` starts a healthy stack from a clean checkout.
-- [ ] `make test` runs the smoke test in Docker.
-- [ ] The actual commands and ports are documented in the feature README.
+- [x] Gate 0 is recorded.
+- [x] App, database, and test containers have health checks/dependencies.
+- [x] Secrets and local data are excluded from the image.
+- [x] Containers run as non-root where supported.
+- [x] `make up` starts a healthy stack from a clean checkout.
+- [x] `make test` runs the smoke test in Docker.
+- [x] The actual commands and ports are documented in the feature README.
+
+## Verification (2026-12-15)
+
+- Host: Windows x86_64, Docker server `linux/x86_64`.
+- `make reset && make up` created a fresh volume, initialized the dev and
+  test databases, and reported `app` and `db` healthy.
+- `GET /health/live` and `GET /health/ready` returned `200 {"status":"ok"}`.
+- `make test` ran in the test container: `5 passed`.
+- Both images run as uid `10001(app)`, and the built image excludes `.env`.
+- GNU Make 4.4.1 was installed via winget to run the Makefile targets on the
+  Windows host; raw `docker compose` equivalents also pass.

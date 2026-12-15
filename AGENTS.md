@@ -3,18 +3,19 @@
 ## Project guidance
 
 - Follow `Build Playbook.md` as the project's workflow guide when it is available in this local checkout. The playbook files are ignored by Git and therefore are not distributed with the repository.
-- This repository is in the planning/setup stage. Do not assume an application language, framework, package manager, or build/test/lint commands until the owner approves them and they exist in the repository.
+- The owner approved the shared Phase 5 runtime foundation on 2026-12-15: Python 3.12, FastAPI + Uvicorn, PostgreSQL 16, pytest, app on `127.0.0.1:8000`, source under `src/fridge_to_fork/`, tests under `tests/`. Gate 0 details are in `docs/architecture/01-accounts-and-access/4-build/00-gate-0-runtime-foundation.md`.
 - The architecture index is `docs/architecture/README.md`. Keep it current as architecture documents move between Done, Planning, and Next.
 - Apply `docs/architecture/13-coding-standards.md` once implementation begins; add stack-specific standards only after the stack is chosen.
 - Use OpenCode's `AGENTS.md` instructions rather than assuming Claude Code-specific setup or memory features.
 
 ## Project state
 
-- No application source code, package manifest, lockfile for an application, build/test/lint configuration, or CI workflow has been added.
+- Phase 5 Docker walking skeleton exists: root `Dockerfile`, `compose.yaml`, `.dockerignore`, `.env.example`, `.gitattributes`, `Makefile`, `requirements.txt`, `requirements-dev.txt`, FastAPI health entry point under `src/fridge_to_fork/`, and pytest tests under `tests/`. No CI workflow or lint/format configuration yet.
 - The repository includes `.gitignore`, `docs/architecture/README.md`, `docs/architecture/13-coding-standards.md`, `skills-lock.json`, project skills under `.agents/skills/` and `.opencode/skills/`, and custom OpenCode agents/commands under `.opencode/`.
 - `Build Playbook.md` and `Build Playbook.html` are present locally but ignored by Git.
-- Docker Engine and Docker Compose are installed and working on the development machine. `docker run --rm hello-world` succeeded; Docker reported `linux/amd64`.
-- There are currently no verified project commands to build, test, lint, format, or run.
+- Docker Desktop on Windows (server `linux/x86_64`) and Docker Compose v2 are installed and working. GNU Make 4.4.1 is installed via winget; a new shell may need to be opened before `make` is on `PATH`.
+- Verified project commands: `make up` (starts healthy app + db, health at `GET /health/live` and `GET /health/ready`), `make test` (runs pytest in the `test` Compose profile; 5 passed), `make reset`, `make shell`, `make logs`, `make ps`.
+- Copy `.env.example` to `.env` before running Compose. `.env` is git-ignored and must never be committed.
 
 ## Standing instructions
 
