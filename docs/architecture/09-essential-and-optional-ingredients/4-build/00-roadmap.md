@@ -15,9 +15,9 @@ snapshot-bound labels. Features 4/7 read saved labels only — classification
 never happens at request time. No new service, worker, cache container, or
 review UI is introduced.
 
-**Tech stack:** Not selected. Reuse Feature 1's stack and Feature 8's
-`data-prep` runtime; do not assume a language, framework, database engine,
-test runner, provider, image, port, or command.
+**Tech stack:** Reuse Feature 1 Gate 0's approved Python 3.12, FastAPI/Uvicorn,
+PostgreSQL 16, pytest, and Docker runtime. Feature 9 runs its offline batch in
+Feature 8's `data-prep` process; the classifier provider remains optional/open.
 
 **Spec:** [Feature 9 design](../2-design/README.md), especially the
 [domain model](../2-design/03-domain-model.md),
@@ -30,10 +30,9 @@ replaced with demo gates below. This roadmap is not implementation approval.
 
 ## Shared file-path contract
 
-Paths under `src/` and `tests/` are logical boundaries only. Gate 0 freezes
-exact filenames, extensions, and test commands after Feature 1's stack is
-selected. Slice 1 verifies/reuses the shared Feature 1/8 foundation rather
-than duplicating root Docker files.
+Paths under `src/` and `tests/` are logical boundaries only. Gate 0 approves
+the runtime and Docker test commands; feature module paths remain to be agreed.
+Reuse Feature 1/8's foundation rather than duplicating root Docker files.
 
 ## Global constraints
 
@@ -56,8 +55,8 @@ than duplicating root Docker files.
 
 | Gate | Needed before | Required outcome |
 |---|---|---|
-| **Gate 0 — Shared runtime** | Slice 1 | Approve/reuse Feature 1 stack, Docker foundation, test runner, exact paths, and commands. |
-| **Gate 1 — Classification contract** | Slice 2 | Freeze input/output shape, validation, thresholds (F9-D04/D05), cache key, and label storage with Feature 8. |
+| **Gate 0 — Shared runtime** | All slices | Closed: reuse Feature 1's approved runtime, Docker foundation, test runner, and commands. |
+| **Gate 1 — Classification contract** | Slice 2 | Freeze input/output shape, validation, owner-approved thresholds (F9-D04), cache key, and label storage with Feature 8. |
 | **Gate 2 — Consumption contract** | Slice 4 | Confirm Features 4/7 read approved labels and keep uncertain recipes separate; `get_essential_optional` never calls a model. |
 | **Gate 3 — Demo provider** | Slice 5 | Live classifier key/model wired in data-prep only, or fake retained. No production provider gate. |
 
@@ -65,7 +64,7 @@ than duplicating root Docker files.
 
 | # | Slice | Visible result | Depends on | Risk |
 |---|---|---|---|---|
-| 1 | [Docker walking skeleton](01-slice-docker-walking-skeleton.md) | Shared app incl. `data-prep` entry starts in Docker; one smoke test passes. | Gate 0 | Medium: shared runtime. |
+| 1 | [Reuse runtime and `data-prep` entry](01-slice-docker-walking-skeleton.md) | Feature 9 classification is wired into Feature 8's existing `data-prep` process; shared Docker checks remain green. | Closed Gate 0 | Low-medium: shared boundary. |
 | 2 | [Offline classification run](02-slice-offline-classification-run.md) | Operator runs a batch over a staging snapshot and sees a coverage report. | Slice 1; Gate 1 | High: batch correctness and cost control. |
 | 3 | [Confidence gate and operator review](03-slice-confidence-gate-and-review.md) | Uncertain labels wait in a report; operator decisions finalize them. | Slice 2; Gate 1 | Medium-high: silent acceptance of bad output. |
 | 4 | [Search and detail consumption](04-slice-search-and-detail-consumption.md) | Ingredient search/detail use saved labels; uncertain recipes stay separate. | Slice 3; Gate 2 | High: request-time classification must not creep back. |
@@ -81,8 +80,7 @@ Slices 2–3 and stays last.
 
 - Each slice: failure tests first, confirm the expected failure, implement the
   smallest behaviour, rerun focused tests, then the full Docker suite.
-- Slice 1 establishes the actual focused/full test commands; until Gate 0 none
-  is assumed.
+- Reuse the focused/full Docker commands recorded in Feature 1 Gate 0.
 - Use a disposable test database and a fake classifier; never live provider
   keys in routine tests.
 - Prove with call-count assertions that search/detail paths make zero
@@ -104,7 +102,7 @@ scope.
 
 ## Open items at this planning checkpoint
 
-- Approve the design and this plan; close Gate 0 (shared stack).
+- Approve the design and this plan; close the Feature 8/4/7 contracts.
 - Freeze Gate 1 with Feature 8; confirm Gate 2 with Features 4/7.
-- After the first live/fake run, retune F9-D04 thresholds if the pending
-  queue is unreasonable.
+- After the first report, inspect pending/rejected counts. F9-D04 thresholds
+  remain as owner-approved unless the owner explicitly approves a change.

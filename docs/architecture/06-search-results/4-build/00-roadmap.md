@@ -14,8 +14,8 @@ existing Feature 1 application. It consumes ranked candidates from Features 4
 and 5, preserves their order, and hands selection to Feature 7. It adds no
 search ranking, database, service, worker, or cache.
 
-**Tech stack:** Not selected. Reuse Feature 1's approved stack and Docker
-runtime; do not assume languages, frameworks, images, ports, or commands.
+**Tech stack:** Reuse Feature 1 Gate 0's approved Python 3.12, FastAPI/Uvicorn,
+PostgreSQL 16, pytest, and Docker runtime. The UI framework remains open.
 
 **Spec:** [Feature 6 discovery](../1-discovery/01-discovery-notes.md),
 [owner decisions](../3-decisions/01-owner-decisions.md), and the upstream
@@ -28,9 +28,9 @@ indicators, and Feature 7 detail handoff remain open.
 
 ## Shared file-path contract
 
-Paths under `src/` and `tests/` are logical file boundaries only. Gate 0 freezes
-exact filenames, extensions, framework conventions, and test commands after
-the stack is selected. Do not invent stack-specific paths to fill these gaps.
+Paths under `src/` and `tests/` are logical file boundaries only. Gate 0
+approves the Python runtime and Docker commands; feature module paths remain to
+be agreed. Do not duplicate root runtime files.
 
 Feature 1 owns the application/UI deployment, Feature 4/5 own candidate
 matching/ranking, and Feature 7 owns recipe details. Feature 6 adds no
@@ -79,17 +79,17 @@ runtime contract; do not invent Feature 6-specific values.
 
 | Gate | Needed before | Required outcome |
 |---|---|---|
-| **Gate 0 — Shared runtime** | Slice 1 | Reuse Feature 1's Docker/app/database foundation; select the test runner and exact paths/commands. |
+| **Gate 0 — Shared runtime** | All slices | Closed: reuse Feature 1's approved Docker/app/database/test foundation and commands. |
 | **Gate 1 — Candidate contract** | Slice 2 | Features 4/5 agree on candidate ID, ranking, source, reliability class, nutrition status, page continuation, and pending-operation status fields. |
 | **Gate 2 — Presentation decisions** | Slices 2–3 | Answer F6-D04–F6-D08: layout, initial cap, See-more behavior, card fields, and preference indicators; apply resolved F6-D10/F6-D12 rules for Other possibilities. |
 | **Gate 3 — Detail handoff** | Slice 4 | Feature 7 agrees on opaque selection handle, source/snapshot resolution, and stale-selection behavior (F6-D09/F6-D11). |
-| **Gate 4 — Project stack** | Any implementation | Select/reuse the project-wide stack, Docker images, ports, environment, and test commands. |
+| **Gate 4 — Project stack** | Any implementation | Closed: reuse the approved shared runtime. UI framework choice remains project-level and does not change Feature 6's presentation contract. |
 
 ## Slice order, dependencies, and risk
 
 | # | Slice | Visible result | Depends on | Risk |
 |---|---|---|---|---|
-| 1 | [Shared Docker walking skeleton](01-slice-docker-walking-skeleton.md) | Shared app starts in Docker and one health/smoke test passes. | Gate 0; shared Feature 1 foundation | Medium: establishes shared runtime |
+| 1 | [Verify shared runtime](01-slice-docker-walking-skeleton.md) | Existing app/test profile is reused; Feature 6 can be integrated without adding services. | Closed Gate 0 | Low: no duplicate foundation |
 | 2 | [Initial grouped results](02-slice-initial-grouped-results.md) | User sees up to three reliable candidates, source-grouped and ranked. | Slice 1, Gate 1–2 | Medium: contract/data-status fidelity |
 | 3 | [See more results](03-slice-see-more-results.md) | One query-level next page appends candidates, then groups them by source without duplicates or reordering. | Slice 2, Gate 2 | Medium: paging and UI state |
 | 4 | [Select and open recipe details](04-slice-select-and-open-details.md) | Selecting a result opens the matching Feature 7 detail record. | Slices 1–3, Gate 3 | Medium-high: stable identity/source handoff |
@@ -109,8 +109,7 @@ produced by both. Slice 1 establishes the shared runtime.
   production data or provider credentials.
 - Keep focused/full test commands Docker-only and establish their exact form in
   Slice 1 after the test runner is selected.
-- Slice 1 establishes the actual Docker test service and commands; until Gate 0,
-  no application command is assumed.
+- Reuse the Docker test service and commands recorded in Feature 1 Gate 0.
 - Keep unavailable/estimated nutrition, web source, partial match, stale
   candidate, and no-results states distinct.
 - Run planned browser journeys after Slice 4 and save evidence under
@@ -143,4 +142,5 @@ This roadmap is not implementation approval.
 - Answer F6-D04–F6-D09, especially initial result count, See-more paging, card
   fields, and Feature 7 handoff.
 - Confirm Feature 4/5 candidate contracts and Feature 7 detail contract.
-- Resolve project stack/runtime and Feature 1 walking-skeleton status.
+- Reuse the approved runtime; resolve remaining Feature 4/5/7 contracts and
+  Feature 6 owner decisions.

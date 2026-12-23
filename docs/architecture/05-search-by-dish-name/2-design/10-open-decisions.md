@@ -12,8 +12,10 @@ are proposals, not decisions.
   source permission, cache key/freshness/expiry, and provider budgets.
 - Agree Feature 1/8/6 request/result contracts, ambiguous timeout handling,
   idempotent cache writes, and the end-to-end deadline.
-- Resolve Feature 3 preference integration and Feature 1/Feature 2 conversation
-  persistence.
-- Approve the project stack and Docker runtime before implementation.
+- Feature 3 preference ownership and fallback policy are resolved by F3-D11,
+  F3-D18, and F5-D09. Freeze the exact shared evidence fields before
+  implementation.
+- Reuse the approved Feature 1 Gate 0 runtime. The UI framework and web
+  provider remain open.
 
 Design approval is still required; no implementation is authorized.

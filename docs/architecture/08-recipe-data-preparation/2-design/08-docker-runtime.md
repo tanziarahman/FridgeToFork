@@ -1,8 +1,9 @@
 # Docker Runtime and Container Plan
 
-This is a logical local-development plan, not a Compose file. The project
-stack, database engine, and external providers are not selected, so the ports
-and environment names below are proposed contracts, not approved values.
+This is a logical local-development plan, not a Compose file. Feature 1 Gate 0
+approved Python 3.12, FastAPI/Uvicorn, PostgreSQL 16, pytest, and the shared
+Docker foundation. The UI framework and external providers remain open, so
+their configuration values below are proposed.
 Follow the Build Playbook: app and tests run in Docker, secrets stay outside
 images, and persistent data uses named volumes.
 
@@ -10,8 +11,8 @@ images, and persistent data uses named volumes.
 
 | Service | Responsibility | Ports | Environment/configuration | Dependencies | Volumes |
 |---|---|---|---|---|---|
-| `app` | Recipe Agent UI/API and modular search/data modules. Handles prompt intent, local search, nutrition quality gating, and web fallback. It does not call USDA synchronously for ordinary searches. | Proposed HTTP `8000` on loopback; final port follows the selected UI/runtime. | `APP_ENV`, `APP_PORT`, `DATABASE_URL`, Feature 1 auth issuer/audience settings, selected web-search credentials. No USDA secret in the UI container. | Healthy `db`; managed identity and web provider are external dependencies as configured. | Dev source bind mount only; no runtime recipe-data files writable in the container. |
-| `db` | Relational application data, active/staging recipe snapshots, ingredient/nutrition provenance, classifications, and enrichment jobs. Database engine is open. | If PostgreSQL is selected: internal `5432`; publish to host only for local developer tooling. | Conceptual `DB_NAME`, `DB_USER`, `DB_PASSWORD`; exact names follow the selected engine. | None; must expose a health check. | Named volume such as `recipe-agent-data`. |
+| `app` | Recipe Agent API and modular search/data modules. Feature 8 supplies eligible catalogue data; Features 4/5 own path-specific ranking. It does not call USDA synchronously for ordinary searches. | Existing app port `127.0.0.1:8000` to container port `8000`. | Shared `APP_ENV`, `APP_PORT`, `DATABASE_URL`; identity and web-provider settings remain provider-specific. No USDA secret in the user-facing app container. | Healthy `db`; managed identity and web provider are external dependencies as configured. | Dev source bind mount only; no runtime recipe-data files writable in the container. |
+| `db` | PostgreSQL 16 application data, active/staging recipe snapshots, ingredient/nutrition provenance, classifications, and enrichment jobs. | Internal `5432`; host access only for local developer tooling. | Shared DB configuration; provider-specific values remain open. | None; must expose a health check. | Shared named volume from Feature 1. |
 | `data-prep` | One-shot import, normalization, calculation, and quality-report job using the same application image. Ordinary import uses approved local/cache inputs; an explicit refresh mode may call USDA. | No inbound port. | `APP_ENV=prepare`, `DATA_PREP_MODE=import|refresh`, `DATABASE_URL`, `SOURCE_DATA_PATH`, `DATASET_VERSION`, `REPORT_DIR`; `FDC_API_KEY` and `USDA_MIN_INTERVAL_SECONDS` only for explicit refresh. Optional classification-provider secret only if selected. | Healthy `db`; outbound USDA/classifier APIs only in the explicitly enabled mode. | Source mounted read-only; reports written to `recipe-data/reports/<snapshot-version>/` via host-visible bind mount; staging records go to DB. |
 | `nutrition-worker` | Claims ingredient-scoped durable enrichment jobs, rate-limits USDA lookups, writes versioned overlays/provenance, and updates future search eligibility. Same codebase/image as app; separate process added by Feature 8. | No inbound port. | `APP_ENV=worker`, `DATABASE_URL`, `FDC_API_KEY`, `USDA_MIN_INTERVAL_SECONDS`, bounded retry/concurrency settings. | Healthy `db`; outbound USDA API; uses shared DB-backed quota coordination with `data-prep`. | No local durable state; jobs/results are in DB. |
 | `test` | One-shot unit/integration/contract tests using fake providers and an isolated disposable test database/schema. | No published port by default. | `APP_ENV=test`, a test-only `DATABASE_URL`/schema, fake USDA/web provider settings. Startup must reject a non-test database target. No production API keys. | Healthy `db`; no live USDA dependency. | No persistent test data; never use the active development database/schema or its recipe volume. |
@@ -50,5 +51,5 @@ images, and persistent data uses named volumes.
   `data-prep` and `nutrition-worker` processes using the same application
   image; it does not add another app, database, queue, or cache service.
 
-Exact image versions, build stages, port values, and environment-variable
-names are finalized only after stack/provider decisions.
+The approved runtime values are inherited from Feature 1. Final provider
+environment-variable names depend on the provider decisions.

@@ -165,10 +165,10 @@ search that does not need the filter.
 
 ## Runtime and operations
 
-### F2-D10 — Application stack
+### F2-D10 — Shared application runtime
 
-**Question:** Which language/runtime, UI framework, application framework,
-database engine, and test runner will be used?
+**Question:** Which language/runtime, application framework, database engine,
+and test runner will this feature reuse?
 
 **Recommended answer:** Make one project-wide choice and have Feature 2 inherit
 Feature 1's stack; do not choose a separate stack for this feature.
@@ -176,9 +176,14 @@ Feature 1's stack; do not choose a separate stack for this feature.
 **Reason:** The application is planned as one modular monolith and the shared
 runtime is a prerequisite.
 
-**Owner answer:** Pending in the project-level stack decision.
+**Owner answer:** Reuse the approved Feature 1 Gate 0 runtime: Python 3.12,
+FastAPI/Uvicorn, PostgreSQL 16, pytest, and the shared Docker services. The
+separate UI framework remains open.
 
-**Owner reason:** Pending.
+**Owner reason:** Gate 0 was approved on 2026-12-15 and is the shared runtime
+for this modular monolith.
+
+**Date:** 2026-12-23.
 
 ### F2-D11 — Service targets
 
@@ -192,9 +197,14 @@ than inventing an SLO in Feature 2.
 **Reason:** The target depends on deployment scale and provider/runtime choices
 that are not selected.
 
-**Owner answer:** Pending.
+**Owner answer:** No production latency, availability, request-rate, or
+concurrent-user SLO is required for this non-production demo. Demo request
+limits and provider-cost controls remain covered by F2-D14/F2-D15.
 
-**Owner reason:** Pending.
+**Owner reason:** Production readiness is out of scope; bounded demo/provider
+usage remains necessary.
+
+**Date:** 2026-12-23.
 
 ### F2-D12 — Docker runtime contract
 
@@ -208,9 +218,13 @@ is selected.
 **Reason:** A feature-specific runtime would duplicate the shared application
 and database foundation.
 
-**Owner answer:** Pending in the project-level runtime decision.
+**Owner answer:** Reuse Feature 1's approved Gate 0 runtime and Docker contract:
+Python 3.12, FastAPI/Uvicorn, PostgreSQL 16, pytest, host port
+`127.0.0.1:8000`, and the shared app/database/test profile.
 
-**Owner reason:** Pending.
+**Owner reason:** Feature 2 adds no separate app, database, or runtime.
+
+**Date:** 2026-12-23.
 
 ### F2-D13 — Draft behavior after reload
 
@@ -282,11 +296,12 @@ reappearing if the user later returns to that path.
 
 ## Open items at this planning checkpoint
 
-- Owner answers and reasons remain pending for **F2-D02–F2-D16**. F2-D01 is
-  resolved by Feature 1's approved sign-in policy.
+- Owner answers remain pending for **F2-D02–F2-D09 and F2-D13–F2-D16**.
+  F2-D01 is resolved by Feature 1's sign-in policy; F2-D10/F2-D12 are resolved
+  by Gate 0; F2-D11's production SLOs are out of scope.
 - The cuisine cutoff awaits an active-catalogue count review; selected values
   must be tied to a snapshot version.
 - The handoff/persistence transaction and timeout outcome semantics remain
   blocked on the owner's persistence decision and the Feature 8 contract.
-- Feature 2 design approval and project stack approval are still required before
-  implementation.
+- Feature 2 design approval and the remaining product/contract decisions are
+  still required before implementation; Gate 0 is closed.

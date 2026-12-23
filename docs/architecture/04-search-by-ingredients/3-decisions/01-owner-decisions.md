@@ -105,11 +105,43 @@ local catalogue; web fallback belongs to the dish-name path.
 dish-name web-fallback path. This is recorded as existing scope, not as a new
 owner choice.
 
+### F4-D10 — Feature ownership and responsibility split
+
+**Question:** Which feature owns catalogue preparation, ingredient comparison,
+and result presentation?
+
+**Owner answer:** Feature 8 prepares and filters authoritative recipe data.
+Feature 4 compares the user's recognized ingredients with saved recipe roles
+and ranks full/partial matches. Feature 6 displays the returned candidates.
+
+**Reason:** Keep data and preference eligibility with the data owner, ingredient
+fit with the ingredient-search feature, and presentation with the results
+feature. These remain modules in the shared application.
+
+**Date:** 2026-12-23.
+
+## Implementation default — Stable ranking tie-break
+
+Use the stable source recipe identity (`source_srno`) in ascending order as the
+final tie-break after full/partial status, missing-essential count, and
+matched-user-ingredient count.
+
+**Rationale:** This is a deterministic implementation detail from the approved
+plan; it does not invent a relevance difference.
+
+## Design and plan approval
+
+The owner approved the Feature 4 design and build roadmap on 2026-12-23.
+Implementation remains gated on the cross-feature contracts listed in the
+design and roadmap.
+
 ## Open items at this planning checkpoint
 
 - Feature 8 must provide the authoritative ingredient normalization,
-  classification/review, cuisine-option, and snapshot-version contracts.
-- The flowchart PNG is stale and has no editable source in the repository;
-  replace or redraw it during design.
-- Feature 4 design and build documents remain to be prepared and approved.
-- No implementation is authorized by these discovery decisions.
+  classification/review, cuisine-option, preference-evidence, and
+  snapshot-version contracts.
+- The existing flowchart PNG is stale; the Mermaid workflow in the draft design
+  is the current text source of behavior.
+- Close the Feature 8/9 and Feature 2/3/6 contracts before their dependent
+  implementation slices.
+- Discovery decisions alone do not authorize bypassing those gates.

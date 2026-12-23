@@ -6,9 +6,10 @@ final or implementation begins. Resolved entries are retained for traceability.
 
 ## Stack and providers
 
-1. What language, UI framework, application framework, and database engine
-   should be used? The overview mentions LangChain/Gemini and Streamlit/Gradio
-   candidates, but they are not approved selections.
+1. Which UI framework should sit on the approved Python 3.12/FastAPI runtime?
+   Gate 0 has already approved FastAPI/Uvicorn, PostgreSQL 16, pytest, and the
+   shared Docker foundation. LangChain/Gemini and Streamlit/Gradio remain
+   unapproved candidates, not decisions.
 2. Which managed identity service supports registration OTP, email/password
    sign-in, reset links, session revocation, deletion, and the required
    provider-retention policy?
@@ -26,9 +27,9 @@ final or implementation begins. Resolved entries are retained for traceability.
    that the model may not have every old message in active context?
 6. What are OTP expiry, resend throttling, and account-creation abuse limits?
 7. How long may an inactive sign-in session remain valid?
-8. What is the disclosed backup expiry schedule after permanent account
-   deletion, and can the selected identity/LLM providers meet the deletion and
-   retention promises?
+8. Which provider-side deletion and retention guarantees apply after account
+   deletion? The demo has no app-managed backup/restore service; do not promise
+   a production backup-expiry schedule.
 9. What export format(s) are needed, and should export be per conversation,
    account-wide, or both?
 10. Should conversation titles be user-entered, generated from the first
@@ -59,20 +60,22 @@ final or implementation begins. Resolved entries are retained for traceability.
     allowed?
 19. Should allergy or health-related ingredient exclusions be supported, and
     what safety language is required?
-20. What non-functional targets (concurrent users, response latency, cost,
-    availability) should guide capacity and reliability design?
+20. Production workload, latency, availability, and capacity targets are out of
+    scope. Demo request and external-provider cost limits remain required and
+    are settled with the feature/provider owners.
 
 ## Recommended defaults for review
 
-- Prefer a relational database for recipe relationships, ownership, and
-  transactional chat deletion; select the engine with the stack.
+- Use the approved PostgreSQL database for recipe relationships, ownership,
+  and transactional chat deletion.
 - Configure the LLM provider not to use prompts for shared-model training, and
   disclose third-party processing to users.
 - Keep context and any summaries strictly conversation-scoped.
 - Use the smallest user profile possible: identity subject and verified email
   at the identity provider; no extra profile fields unless a feature requires
   them.
-- Publish a short, explicit backup-expiry period and ensure backups cannot
-  restore a deleted account to active use.
+- Do not add product-managed backup/restore infrastructure for the demo. Keep
+  account deletion effective in active application data and document any
+  third-party provider retention that remains.
 
 These are recommendations, not additional owner-approved decisions.

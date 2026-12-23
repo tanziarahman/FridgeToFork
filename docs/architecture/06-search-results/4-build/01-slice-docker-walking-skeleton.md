@@ -1,34 +1,23 @@
-# Slice 1 — Shared Docker Walking Skeleton
+# Slice 1 — Reuse Shared Docker Foundation
 
-> **Plan only.** Establish or verify the shared Feature 1 runtime; do not create
-> a second Feature 6 application/database stack.
+> Feature 1's shared runtime is already implemented and verified under Gate 0.
+> Feature 6 reuses it and must not create another application/database stack.
 
 ## Goal
 
-Prove the selected project stack starts the shared application in Docker,
-reports readiness honestly, and passes one smoke test.
+This is a completed shared-runtime prerequisite, not new Feature 6 work. The
+Feature 6 slices extend the existing app and test profile.
 
 ## Behavior
 
-- `make up` starts the shared app and database through Docker Compose.
-- The app exposes a minimal health/readiness result.
-- Readiness is false while a required database dependency is unavailable.
-- `make test` runs one smoke test in an isolated test profile/database.
-- If Feature 1's walking skeleton already exists, verify and reuse it.
+- Reuse `make up`, the existing health/readiness endpoints, and `make test`.
+- Do not add root Docker files, a health endpoint, a database, or a test service.
 
 ## Files it may touch
 
-Shared Feature 1 foundation only:
-
-- Root `Dockerfile`, `compose.yaml`, `.dockerignore`, `.env.example`, and
-  `Makefile`.
-- Smallest stack-specific app entry/health endpoint under the application
-  source root.
-- One smoke test under the test root and a test service/profile in Compose.
-- Minimal shared setup/run instructions.
-
-Exact source/test filenames, image tags, ports, and test command are selected
-at Gate 0. Feature 6 UI/result files are out of scope.
+No new files are expected for this completed prerequisite. Any correction to
+shared runtime files requires a separately approved change and is outside
+Feature 6.
 
 ## Tests — errors first
 
@@ -41,15 +30,12 @@ at Gate 0. Feature 6 UI/result files are out of scope.
 
 ## Done checklist
 
-- [ ] Gate 0 choices and exact paths/commands are recorded.
-- [ ] Shared Docker files are created once or verified/reused from Feature 1.
-- [ ] App/database health checks distinguish readiness from liveness.
-- [ ] Tests use disposable data.
-- [ ] Failure tests fail for the intended reason before implementation.
-- [ ] `make up` and `make test` work from a clean checkout in Docker.
+- [x] Gate 0 choices and shared Docker commands are recorded.
+- [x] Shared app/database health checks and isolated test profile exist.
+- [x] `make up` and `make test` were verified for the shared foundation.
 - [ ] No Feature 6-specific container or persistence is introduced.
 
 ## Open items before execution
 
-- Close Gate 0 and verify whether Feature 1's shared walking skeleton exists.
+- Gate 0 and the shared walking skeleton are complete; reuse them.
 - Feature 6 design/plan approval is required; this slice authorizes no code.

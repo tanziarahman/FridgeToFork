@@ -1,21 +1,20 @@
 # Slice 7 — Permanently Delete an Account
 
-**Risk:** Highest — irreversible, cross-system deletion with backup-retention
+**Risk:** Highest — irreversible, cross-system deletion and provider-retention
 implications.
 
 **Depends on:** Slices 2–6 and Gate 4. Account access, conversation lifecycle,
-export behavior, backup expiry, and provider deletion guarantees must be
-understood first.
+export behavior, and provider deletion guarantees must be understood first.
 
 ## Behavior
 
 After explicit confirmation, account deletion has no recovery window. The
 application immediately blocks access and revokes sessions, removes all
 account-owned active conversations/messages and the local identity mapping,
-then completes managed-identity deletion. Cleanup is safely retryable. Backup
-copies expire on the disclosed schedule and cannot reactivate the account.
-Shared recipes and recipe classifications remain. The product cannot remove
-copies the user previously downloaded.
+then completes managed-identity deletion. Cleanup is safely retryable. The
+demo has no app-managed backup/restore service. Disclose provider-side
+retention/cleanup limitations. Shared recipes and recipe classifications
+remain. The product cannot remove copies the user previously downloaded.
 
 ## Files it may touch
 
@@ -37,12 +36,11 @@ copies the user previously downloaded.
 2. Retrying deletion is idempotent and neither restores access nor duplicates
    cleanup side effects.
 3. Revoked sessions cannot read history while provider cleanup is pending.
-4. A deleted account cannot be restored through an application recovery path;
-   backup restoration does not reactivate it.
+4. A deleted account cannot be restored through an application recovery path.
 5. Successful deletion removes account-owned active data and preserves shared
    recipes/classifications.
-6. User-facing confirmation accurately distinguishes active-data removal from
-   the disclosed backup expiry period.
+6. User-facing confirmation distinguishes active application-data removal from
+   any remaining provider-side retention.
 
 ## Done checklist
 
@@ -50,7 +48,8 @@ copies the user previously downloaded.
 - [ ] There is no recovery window.
 - [ ] Access is revoked before asynchronous provider cleanup completes.
 - [ ] Cleanup failure is observable and retryable without exposing chat data.
-- [ ] Backup expiry and deletion promises are documented to users.
+- [ ] No app-managed backup/restore is introduced; provider retention limits
+  are accurately disclosed.
 - [ ] End-to-end tests cover full deletion and a partial-provider-failure path.
 - [ ] Security and database reviews address authorization, cascades, retries,
   and transaction boundaries.

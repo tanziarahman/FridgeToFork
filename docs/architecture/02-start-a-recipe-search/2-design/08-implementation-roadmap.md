@@ -6,7 +6,7 @@
 
 | Gate | Needed before | Required outcome |
 |---|---|---|
-| Shared runtime | Any implementation | Select the project stack and reuse Feature 1's app/database/Docker foundation. If that foundation does not exist, complete its approved walking skeleton first. |
+| Shared runtime | Any implementation | Closed: reuse Feature 1's approved app/database/Docker foundation. UI framework choice remains open. |
 | Access and history policy | Protected submit/persistence | Sign-in is required by Feature 1; decide whether/how submitted search turns are recorded and the ordering with handoff. |
 | Request abuse controls | Any dispatch | Approve explicit input ceilings and server-side per-account rate/concurrency plus global capacity controls. |
 | Cuisine contract | Ingredient form | Feature 8 owns eligible options/validation; inspect the active catalogue, approve the minimum-count threshold, and bind choices to their snapshot version. |
@@ -64,14 +64,15 @@ precedes Feature 8 integration. No parallel slices are proposed because the UI,
 request contract, and error behavior share state.
 
 Draft numbered slice documents are in
-[`4-build/`](../4-build/00-roadmap.md). After owner approval and Gate 0, freeze
-the exact file boundaries and Docker test commands there. Do not implement from
-this design roadmap alone.
+[`4-build/`](../4-build/00-roadmap.md). Gate 0 is closed; freeze any
+feature-specific file boundaries there. Do not implement from this design
+roadmap alone.
 
 ## Open items at this planning checkpoint
 
 - Owner answers remain pending for conversation persistence, cuisine cutoff,
   request limits, exact handoff semantics, and draft recovery after reload.
-- Project stack/runtime and provider budgets remain project/feature-level gates.
+- Gate 0 runtime is closed; provider budgets and UI/provider choices remain
+  project/feature-level gates.
 - Review dispositions are recorded; deferred findings and owner decisions must
   be resolved before approval. Implementation remains blocked.

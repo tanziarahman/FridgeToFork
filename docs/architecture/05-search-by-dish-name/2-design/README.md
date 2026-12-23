@@ -1,8 +1,8 @@
 # Search by Dish Name — Design
 
 **Status:** Draft for owner review. Option A, reuse of the existing modular
-monolith, is selected. This design does not select the application stack or web
-provider and is not approval to implement.
+monolith, is selected. The shared Gate 0 runtime is approved; the UI framework
+and web provider remain open. This is not approval to implement.
 
 ## Read in order
 
@@ -18,7 +18,7 @@ provider and is not approval to implement.
 10. [Docker runtime and containers](09-docker-runtime.md)
 11. [Open decisions summary](10-open-decisions.md)
 12. [Build roadmap and numbered slices](../4-build/00-roadmap.md) — draft,
-    blocked on design/stack approval.
+     blocked on design approval and remaining provider/contracts decisions.
 13. [Independent design review](../3-decisions/01-design-review.md) — findings
     and dispositions are added after independent review.
 14. [Owner decision register](../3-decisions/02-owner-decisions.md) — open
@@ -42,5 +42,5 @@ No application code, tests, or Docker configuration is included here.
   quality, and provider-wide budgets remain open.
 - Feature 1/8/6 contracts, Feature 3 preference integration, and Feature 1/
   Feature 2 conversation persistence remain open.
-- Owner answers, independent-review dispositions, and project stack approval
-  remain prerequisites to implementation.
+- Owner answers, independent-review dispositions, and provider approval remain
+  prerequisites to implementation. Gate 0 runtime is closed.

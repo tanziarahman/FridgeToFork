@@ -17,12 +17,13 @@
 The numbered vertical slices, per-slice behavior/files/tests/checklists,
 dependencies, and parallelism assessment are in the
 [Feature 5 build roadmap](../4-build/00-roadmap.md). That build roadmap is
-draft-only and remains gated by design/stack approval and the decisions above.
-Do not implement from this design roadmap alone.
+draft-only and remains gated by design approval and the decisions above.
+Feature 1 Gate 0 is closed. Do not implement from this design roadmap alone.
 
 ## Open items at this planning checkpoint
 
 - Resolve local-match threshold, web provider/terms, extraction quality, and
   cache permission/expiry.
 - Agree Feature 1/8/6 request/outcome contracts and provider budgets.
-- Confirm the stack and Feature 5 design before implementation.
+- Reuse the approved runtime and approve the Feature 5 design before
+  implementation.

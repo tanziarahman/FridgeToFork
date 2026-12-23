@@ -43,13 +43,17 @@ thousands of recipes is not viable even for a demo.
 
 ### F9-D04 — Confidence and review thresholds
 
-**Decision:** Confidence ≥ 0.85 → `approved`; 0.60–0.84 → `pending_review`;
-< 0.60 → `rejected`. A recipe supports confirmed matching only when every
-ingredient is `approved`. Manual review can move pending items either way.
+**Owner-approved decision (2026-12-23):** Confidence ≥ 0.85 → `approved`;
+0.60–0.84 → `pending_review`; < 0.60 → `rejected`. A recipe supports
+confirmed matching only when every ingredient is `approved`. Manual review can
+move pending items either way.
 
 **Reason:** Feature 8 requires uncertain roles to be unable to establish a
 primary match; explicit demo defaults keep that guarantee testable and can be
 retuned after seeing the first report.
+
+**Owner confirmation:** Approved for the demo on 2026-12-23. Any later
+threshold change requires owner approval.
 
 ### F9-D05 — Output validation
 
@@ -76,8 +80,9 @@ new snapshots cheap without letting labels drift across changed recipes.
 
 **Decision:** Classification runs as Feature 8's one-shot `data-prep` command:
 dry-run counts first, bounded batches, resumable/idempotent, key only in the
-data-prep environment, and only dish name + ingredient names sent. No worker
-container initially.
+data-prep environment, and only dish name + ingredient names sent. No separate
+classification worker container; Feature 8's nutrition-enrichment worker is a
+distinct process.
 
 **Reason:** Matches Feature 8's runtime plan and keeps provider cost and
 secrets out of the serving app; volume is demo-scale.

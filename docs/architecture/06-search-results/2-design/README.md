@@ -39,5 +39,6 @@ rank, calculate nutrition, persist results, or create a separate service.
   reference only when source terms permit; no durable cache is added.
 - The Feature 4/5 candidate contract and Feature 7 detail contract must be
   approved.
-- The project stack is not selected.
+- Feature 1 Gate 0 runtime is approved. The UI framework remains a separate
+  project-level decision.
 - The design and build plan require owner review before implementation.

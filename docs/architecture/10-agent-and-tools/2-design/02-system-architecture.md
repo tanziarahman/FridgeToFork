@@ -16,7 +16,9 @@ the modular monolith. It creates no service or deployment unit.
   a structured intent proposal or explanatory text — both treated as
   untrusted until validated/rendered.
 
-The stack and provider are not selected; diagrams are logical.
+Feature 1 Gate 0 has approved Python 3.12, FastAPI/Uvicorn, PostgreSQL 16,
+pytest, and the shared Docker runtime. The agent framework and LLM provider
+remain open; diagrams are logical.
 
 ## Tool registry
 

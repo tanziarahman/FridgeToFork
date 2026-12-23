@@ -15,9 +15,8 @@ Feature 7 owns detail assembly, You have / You need comparison, substitution
 lookup, and related content. No new service, database, cache, worker, or
 provider is introduced.
 
-**Tech stack:** Not selected. Reuse Feature 1's approved stack and Docker
-runtime; do not assume a language, framework, database engine, test runner,
-image, port, or command.
+**Tech stack:** Reuse Feature 1 Gate 0's approved Python 3.12, FastAPI/Uvicorn,
+PostgreSQL 16, pytest, and Docker runtime. The UI framework remains open.
 
 **Spec:** [Feature 7 design](../2-design/README.md), especially the
 [domain model](../2-design/03-domain-model.md),
@@ -31,10 +30,9 @@ approval.
 
 ## Shared file-path contract
 
-Paths under `src/` and `tests/` are logical boundaries only. Gate 0 freezes
-exact filenames, extensions, and test commands after Feature 1's stack is
-selected. Slice 1 verifies/reuses the shared Feature 1 foundation rather than
-duplicating root Docker files.
+Paths under `src/` and `tests/` are logical boundaries only. Gate 0 approves
+the runtime and Docker test commands; feature module paths remain to be agreed.
+Reuse Feature 1's foundation rather than duplicating root Docker files.
 
 ## Global constraints
 
@@ -56,7 +54,7 @@ duplicating root Docker files.
 
 | Gate | Needed before | Required outcome |
 |---|---|---|
-| **Gate 0 — Shared runtime** | Slice 1 | Approve/reuse Feature 1 stack, Docker foundation, test runner, exact paths, and commands. |
+| **Gate 0 — Shared runtime** | All slices | Closed: reuse Feature 1's approved stack, Docker foundation, test runner, and commands. |
 | **Gate 1 — Detail contracts** | Slice 2 | Freeze Feature 6→7 selection-handle resolution (F6-D09/F7-D07) and Feature 8's read model. |
 | **Gate 2 — Display statuses** | Slice 2 | Agree the nutrition-status vocabulary and missing-field display (F7-D03). |
 | **Gate 3 — Demo tooling** | Slices 3/5 | Confirm the curated substitution table exists and related-content tools are faked or optionally wired (F7-D04/F7-D05/F7-D08). No production provider gate. |
@@ -65,7 +63,7 @@ duplicating root Docker files.
 
 | # | Slice | Visible result | Depends on | Risk |
 |---|---|---|---|---|
-| 1 | [Docker walking skeleton](01-slice-docker-walking-skeleton.md) | Shared app starts in Docker; one smoke test passes. | Gate 0 | Medium: shared runtime. |
+| 1 | [Verify shared runtime](01-slice-docker-walking-skeleton.md) | Feature 7 reuses the shared app and test profile without adding runtime services. | Closed Gate 0 | Low: no duplicate foundation. |
 | 2 | [Local recipe detail](02-slice-local-recipe-detail.md) | Selecting a local result opens summary, ingredients, steps, and nutrition. | Slice 1; Gates 1–2 | Medium: wrong-record and missing-data display. |
 | 3 | [Ingredient comparison and substitutions](03-slice-ingredient-compare-and-substitutions.md) | Ingredient-path detail shows You have / You need and tool substitutes. | Slice 2; Gate 3 | Medium: comparison correctness. |
 | 4 | [Web recipe detail](04-slice-web-recipe-detail.md) | Web selection opens a **From the web** detail or safely returns to results. | Slice 2; Gate 1 | Medium-high: source/expiry mix-ups. |
@@ -82,8 +80,7 @@ Slice 5 stays last because it decorates the finished page.
 
 - Each slice: failure tests first, confirm the expected failure, implement the
   smallest behaviour, rerun focused tests, then the full Docker suite.
-- Slice 1 establishes the actual focused/full test commands; until Gate 0 none
-  is assumed.
+- Reuse the focused/full Docker commands recorded in Feature 1 Gate 0.
 - Use a disposable test database and fake identity/catalogue/web boundaries.
 - Run browser journeys after Slice 5 and save evidence under `5-results/`.
 
@@ -101,6 +98,6 @@ approval and the gates above — not production readiness, which is out of scope
 
 ## Open items at this planning checkpoint
 
-- Approve the design and this plan; close Gate 0 (shared stack).
+- Approve the design and this plan; close the Feature 6/7/8 detail contracts.
 - Freeze Gate 1 contracts with Features 6 and 8; close Gate 2 with Feature 8.
 - Provide the small curated substitution table for Slice 3 (Gate 3).

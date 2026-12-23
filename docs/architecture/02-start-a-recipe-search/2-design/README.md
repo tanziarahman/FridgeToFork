@@ -1,8 +1,8 @@
 # Start a Recipe Search — Design
 
 **Status:** Draft for owner review. The owner selected the structured-request
-approach (Option A). This design does not select the application stack and is
-not approval to implement.
+approach (Option A). Feature 1 Gate 0 runtime is approved; the UI framework and
+external providers remain open. This is not approval to implement.
 
 ## Read in order
 
@@ -18,7 +18,7 @@ not approval to implement.
 10. [Docker runtime and containers](09-docker-runtime.md)
 11. [Open decisions summary](10-open-decisions.md)
 12. [Build roadmap and numbered slices](../4-build/00-roadmap.md) — draft,
-    blocked on design/stack approval.
+     blocked on design and remaining owner decisions.
 13. [Independent design review](../3-decisions/01-design-review.md) — numbered
     security, reliability, cost, and simplicity findings with dispositions.
 14. [Owner decision register](../3-decisions/02-owner-decisions.md) — every
@@ -45,4 +45,5 @@ No application code, tests, or Docker configuration is included here.
 - Feature 1's account-required search policy is inherited and resolved.
 - Review dispositions are recorded; deferred items remain gates for owner
   approval.
-- Design and stack approval are required before implementation.
+- Design approval and the required owner decisions are required before
+  implementation; reuse the approved Gate 0 runtime.

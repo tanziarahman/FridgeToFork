@@ -1,33 +1,26 @@
-# Slice 1 — Docker Walking Skeleton
+# Slice 1 — Reuse Shared Docker Foundation
 
 **Risk:** Medium — verifies the shared development/runtime path before
 preference state or search behavior is added.
 
-**Depends on:** Gate 0 in the [roadmap](00-roadmap.md). Reuse Feature 1's Docker
-foundation if it exists; do not duplicate its Dockerfile, Compose stack,
-database service, or test profile.
+**Depends on:** Closed Gate 0 in the [roadmap](00-roadmap.md). Reuse Feature
+1's existing Docker foundation; do not duplicate its Dockerfile, Compose
+stack, database service, or test profile.
 
 ## Behavior
 
-A clean checkout starts the minimal shared application and database in Docker,
-returns a health result, and passes one application smoke test in the shared
-test profile. If Feature 1's skeleton already exists, this slice only verifies
-it and adds the smallest Feature 3 module-registration smoke test needed to
-prove the preference module can be wired in.
+Feature 1's shared walking skeleton is already implemented and verified.
+Feature 3 adds no second health endpoint or runtime; the first behavior slice
+uses the approved shared app and test profile.
 
 ## Files it may touch
 
-- If the shared skeleton does not exist: shared root `Dockerfile`,
-  `compose.yaml`, `.dockerignore`, `.env.example`, and `Makefile`, coordinated
-  with Feature 1; otherwise verify/reuse them without duplication.
-- Minimal application entry point and health/readiness module under the
-  source layout selected in Gate 0.
-- Feature 3 module registration/wiring only; no preference schema or search
-  behavior.
-- One smoke-test module under the test layout selected in Gate 0.
+No shared runtime files are expected to change in this completed prerequisite.
+Feature 3 behavior files belong to the following slices. Any defect in the
+shared foundation requires a separately approved change.
 
-Exact application/test filenames and extensions are frozen in Gate 0; do not
-invent them before stack selection.
+Gate 0 approves the runtime and Docker test commands. Feature-specific paths
+are planned in the following behavior slices.
 
 ## Tests — errors first
 
@@ -41,13 +34,8 @@ invent them before stack selection.
 
 ## Done checklist
 
-- [ ] Gate 0 is recorded, including selected stack and actual Docker/test
-  commands.
-- [ ] Shared app/database services have health checks and correct startup
-  dependencies.
-- [ ] Test data is isolated from development and recipe data.
-- [ ] Secrets and local data are excluded from images.
+- [x] Gate 0 runtime and actual Docker/test commands are recorded.
+- [x] Shared app/database services have health checks and isolated test data.
 - [ ] The Feature 3 module is registered without duplicating the shared app.
-- [ ] If Feature 1 already supplied the skeleton, no duplicate root runtime
-  files were created.
+- [x] No duplicate root runtime files are required.
 - [ ] Focused and full test commands run inside Docker.

@@ -49,9 +49,9 @@ remain deferred; no implementation is claimed.
    result-status integration”; `2-design/10-open-decisions.md`. Feature 3
    excludes preference-only fallback, while the Feature 8 draft allows fallback
    when no candidate satisfies hard constraints.  
-   **Disposition — Deferred to cross-feature alignment F3-D19.** Feature 3
-   records the owner's rule and adds a contract-test requirement. The Feature 8
-   draft was not edited because the review was scoped to the Feature 3 folder.
+   **Disposition — Resolved by owner decision F3-D19 (2026-12-23).** A strict
+   preference miss alone does not trigger web fallback; Feature 8's design and
+   workflow now use the same rule. Contract tests remain required.
 
 4. **MEDIUM — Stale preference writes and relaxation confirmations could race.**  
    **Evidence:** `2-design/03-domain-model.md`, “Updates”;
@@ -70,10 +70,11 @@ remain deferred; no implementation is claimed.
    **Evidence:** `2-design/05-guardrails-and-security.md`, “Ownership and
    privacy”; `2-design/10-open-decisions.md`. Diet preferences can be
    potentially sensitive conversation data.  
-   **Disposition — Deferred to F3-D21 / Feature 1.** The design explicitly
-   treats preferences as conversation data and disallows unrelated logging or
-   context leakage. Export scope, backup expiry, and retention follow Feature
-   1's owner decisions and remain open.
+   **Disposition — Partially resolved by Feature 1's non-production scope.**
+   Preferences remain conversation data and are removed with active
+   conversation/account data. The demo has no app-managed backup/restore
+   service; export scope and third-party provider retention remain open under
+   F3-D21.
 
 6. **MEDIUM — Repeated edits/searches had no explicit workload boundary.**  
    **Evidence:** `2-design/04-workflows.md`, “Change a preference”;
@@ -118,17 +119,16 @@ remain deferred; no implementation is claimed.
    distinguished.**  
    **Evidence:** `2-design/02-system-architecture.md`;
    `2-design/03-domain-model.md`; `2-design/10-open-decisions.md`.  
-   **Disposition — Deferred to F3-D23.** The design now requires Feature 8's
-   shared contract to separate calculation provenance from quality eligibility.
-   Contract tests must cover supported status combinations before the strict
-   calorie predicate is enabled.
+   **Disposition — Resolved by owner decision F3-D23 (2026-12-23).** No
+   calculated-but-estimated value satisfies a strict calorie limit. Feature 8
+   must preserve estimated provenance; contract tests must prove the rule.
 
 6. **MEDIUM — The fallback-policy conflict could yield inconsistent behavior.**  
    **Evidence:** `2-design/02-system-architecture.md`, “Web fallback and
    result-status integration”; `2-design/10-open-decisions.md`.  
-   **Disposition — Deferred to F3-D19.** The Feature 3 rule remains explicit:
-   a preference-only no-match does not invoke web fallback. The Feature 1/5/8
-   contract and Feature 8 draft must align before implementation.
+   **Disposition — Resolved by owner decision F3-D19 (2026-12-23).** A
+   preference-only no-match does not invoke web fallback; Feature 8's draft is
+   updated. The shared integration contract still needs review.
 
 ## Cost reviewer
 
@@ -143,9 +143,9 @@ remain deferred; no implementation is claimed.
 2. **MEDIUM — The fallback conflict could cause avoidable provider spend.**  
    **Evidence:** `2-design/02-system-architecture.md`, “Web fallback and
    result-status integration”; `2-design/10-open-decisions.md`.  
-   **Disposition — Deferred to F3-D19.** Keep the preference-only no-fallback
-   rule and block integration until Features 1/5/8 agree. No dollar estimate is
-   claimed because providers and prices are unselected.
+   **Disposition — Resolved by owner decision F3-D19 (2026-12-23).** Keeping
+   preference-only misses local avoids unnecessary provider calls. No dollar
+   estimate is claimed because provider choices and prices remain open.
 
 3. **LOW — Exact preference values could create high-cardinality telemetry.**  
    **Evidence:** `2-design/06-reliability-and-scalability.md`, “Operational

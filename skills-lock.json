@@ -84,6 +84,14 @@
       "source": "affaan-m/ECC",
       "sourceType": "github"
     },
+    "executing-plans": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "a8d6b5dbf885539b1892eebb2a7d80cc69b923cbc8c8f7c3c4ccaab59a179df9",
+      "installMode": "copy",
+      "skillPath": "skills/executing-plans/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
     "graphify": {
       "computedHash": "ed8449f784a5f5eb2458a91a5063a95664df40d37390578f2d6ec008e999ef5a",
       "skillPath": ".opencode/skills/graphify/SKILL.md",
@@ -119,6 +127,22 @@
       "source": "multica-ai/andrej-karpathy-skills",
       "sourceType": "github"
     },
+    "python-testing": {
+      "commit": "40de59afeb0e345d880c9847ee7e4abaf77a918e",
+      "computedHash": "8a8be888ec64744560903855e07cc667e323e52a4d1fd415809218e6fff5a241",
+      "installMode": "copy",
+      "skillPath": "skills/python-testing/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "react-testing": {
+      "commit": "40de59afeb0e345d880c9847ee7e4abaf77a918e",
+      "computedHash": "714afd851c8c43fe67ee327e28adb5e3b75caf38540abeef05e3ecb6a812c180",
+      "installMode": "copy",
+      "skillPath": "skills/react-testing/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
     "research": {
       "commit": "f72828b1963140a33111a18bb3c4c64ebac305bc",
       "computedHash": "7662666af51f8b1672ed7d88360d4b82656da21bb7b11c49e956eeb3036b85d5",
@@ -152,6 +176,38 @@
       "computedHash": "0f5744761857bc0752e8d0f1515cb68c2649b9ed9c0654440de1371e2bdfbb53",
       "skillPath": "engineering-team/skills/senior-devops/SKILL.md",
       "source": "alirezarezvani/claude-skills",
+      "sourceType": "github"
+    },
+    "subagent-driven-development": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "a0ffb1420e28c615ca447f4c8c74f27da5b8668d725d3e27a83dcadcb8d7aa72",
+      "installMode": "copy",
+      "skillPath": "skills/subagent-driven-development/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "tdd": {
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "bffd3030bb0bf970d839dbff3e643492a45932d2a33e61edc8f193f4f69159a1",
+      "installMode": "copy",
+      "skillPath": "skills/engineering/tdd/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "tdd-guide": {
+      "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+      "computedHash": "44c1e2edfe8dd4eda31fa336f2a7eac6c67a89e3cd5a2f84fcbdaf90c0f8ad6d",
+      "installMode": "copy",
+      "skillPath": "engineering-team/skills/tdd-guide/SKILL.md",
+      "source": "alirezarezvani/claude-skills",
+      "sourceType": "github"
+    },
+    "tdd-workflow": {
+      "commit": "40de59afeb0e345d880c9847ee7e4abaf77a918e",
+      "computedHash": "b5cde94f6a19940d9c49da2f2118c625706a9f39fe822c992455a40e2453d1ea",
+      "installMode": "copy",
+      "skillPath": "skills/tdd-workflow/SKILL.md",
+      "source": "affaan-m/ECC",
       "sourceType": "github"
     },
     "test-driven-development": {

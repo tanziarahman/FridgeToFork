@@ -66,9 +66,8 @@ Feature 2 adds no independently deployed component:
    sign-in flow; provider selection remains open and no local Compose service
    is added by this feature.
 
-Exact images, ports, environment variables, health checks, and volumes are
-deferred until the project stack and Feature 1 runtime are approved. See
-[Docker runtime](09-docker-runtime.md).
+Reuse the images, ports, environment variables, health checks, and volumes
+recorded in Feature 1 Gate 0. See [Docker runtime](09-docker-runtime.md).
 
 ## Trust boundaries
 

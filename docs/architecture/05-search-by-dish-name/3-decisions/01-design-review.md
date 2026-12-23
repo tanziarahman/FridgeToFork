@@ -126,5 +126,5 @@ before the design is presented for owner approval.
 - Add and disposition security-review findings when returned.
 - Resolve F5-D04/F5-D06/F5-D11–F5-D13: source permissions/cache policy,
   provider-wide budgets, ambiguous provider/cache outcomes, and total deadline.
-- Owner answers, Feature 1/8/6 contracts, and project stack approval remain
-  prerequisites to implementation.
+- Owner answers, Feature 1/8/6 contracts, and design approval remain
+  prerequisites to implementation. Feature 1 Gate 0 runtime is closed.

@@ -12,9 +12,10 @@
 - Treat diet and nutrition preferences as potentially sensitive conversation
   data. Do not expose them in telemetry labels, unrelated prompts, or another
   conversation's context.
-- Apply Feature 1's export, deletion, retention, and backup policies to
-  conversation preferences. Deleting a conversation removes its preference
-  state according to the Feature 1 lifecycle.
+- Apply Feature 1's export, active-data deletion, and provider-retention
+  policies to conversation preferences. The demo has no app-managed
+  backup/restore service. Deleting a conversation removes its preference state
+  according to the Feature 1 lifecycle.
 
 ## Input and state validation
 

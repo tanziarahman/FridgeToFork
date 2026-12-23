@@ -57,11 +57,9 @@ Do not modify Feature 4/5 matching or ranking logic.
    **From the web** for web candidates.
 8. Uncertain/near-miss/similar candidates appear only under **Other
    possibilities** and do not increase the reliable count.
-9. An absent/unknown reliability classification is not silently treated as
-   reliable.
 10. A pending source is visibly pending and can be reconciled without a new
-    search dispatch.
-9. An absent/unknown reliability classification is not silently treated as
+     search dispatch.
+11. An absent/unknown reliability classification is not silently treated as
    reliable.
 
 ## Done checklist
@@ -76,8 +74,6 @@ Do not modify Feature 4/5 matching or ranking logic.
   local recalculation.
 - [ ] F6-D13/F6-D14 source outcome and pending-operation contracts are agreed
   with Features 1/4/5.
-- [ ] F6-D12 status mapping is provided by Features 4/5 and rendered without
-  local recalculation.
 - [ ] Feature 6 does not calculate ranking, nutrition, or ingredient matches.
 - [ ] Focused contract/component tests pass in Docker.
 

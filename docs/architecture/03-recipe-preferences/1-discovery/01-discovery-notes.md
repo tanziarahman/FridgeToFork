@@ -101,15 +101,13 @@ Feature 3 is part of the existing Recipe Agent, not a separate agent or service.
 2. Freeze the Feature 1/3 preference persistence and update contract, and the
    Feature 3/8 candidate-evidence contract, including propagation through
    Features 4/5 to Feature 6.
-3. Reconcile Feature 3's no-preference-only-fallback decision with Feature 8's
-   current draft, which allows web fallback when no candidate satisfies hard
-   constraints.
+3. Ensure Feature 8 reflects the resolved rule: a strict-preference miss alone
+   does not trigger web fallback; only a genuine plausible-local-dish miss may.
 4. Define how Feature 6 displays reliable, estimated, unknown, and unverified
    preference evidence without inferring a match.
-5. Confirm how conversation preferences follow Feature 1's export, deletion,
-   backup, and retention policies.
-6. Resolve the project stack and shared Docker runtime through Feature 1 before
-   implementation planning is finalized.
+5. Confirm how conversation preferences follow Feature 1's export, active-data
+   deletion, and provider-retention policies.
+6. Reuse Feature 1's approved Gate 0 runtime; UI/provider choices remain open.
 
 The Feature 1 open question about time and serving-count preferences is resolved
 for this version: both are deferred. See the [Feature 3 owner decision

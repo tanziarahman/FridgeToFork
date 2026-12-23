@@ -9,33 +9,35 @@ implementation begins.
 
 - Resolve **F3-D17**: Feature 8's authoritative evidence and review criteria
   for verified diet labels.
-- Resolve **F3-D18**: freeze the Feature 1/3 preference-state contract and
-  Feature 3/8 evidence contract, with unchanged propagation through Features
-  4/5 to Feature 6.
-- Align Feature 8's web-fallback draft with the already-confirmed behavior in
-  **F3-D11/F3-D19** before implementation.
+- **F3-D18 responsibility is resolved:** Feature 8 applies preferences;
+  Features 4/5 pass evidence through; Feature 6 displays it. The exact typed
+  fields and error/status shape still need to be frozen across the features.
+- **F3-D19 fallback behavior is resolved:** a strict-preference miss alone does
+  not trigger web fallback. Feature 8's documents must reflect F3-D11.
 - Resolve **F3-D20**: Feature 6's presentation of reliable, estimated,
   unknown, and unverified preference evidence.
-- Resolve **F3-D23**: whether a quality-gated calculated estimate may satisfy a
-  strict calorie limit, with calculated provenance disclosed.
+- **F3-D23 is resolved:** calculated-but-estimated calories do not satisfy a
+  strict calorie limit.
 - Resolve **F3-D24**: request limits/coalescing for repeated edits and searches,
   coordinated with Features 1, 5, and 8.
 
 ## Project/runtime decisions
 
-- Select the project language/runtime, application/UI framework, database
-  engine, test runner, Docker images, ports, and commands through Feature 1's
-  shared runtime gate; see **F3-D22**.
+- Reuse approved Gate 0 runtime through **F3-D22**. UI framework and external
+  provider choices remain project-level decisions.
 - Resolve **F3-D21**: how conversation preferences follow Feature 1's export,
   deletion, backup, and retention policies.
-- Confirm required service-level targets and application request limits with
-  the shared project plan.
+- Production SLOs are out of scope. Demo request and provider-cost limits remain
+  under F3-D24 and the Feature 1/5/8 budget decisions.
 
 ## Short open-items list
 
-- Close F3-D17–F3-D20 and F3-D23–F3-D24 in the owner decision register.
-- Align Feature 8's fallback policy with F3-D11/F3-D19 before implementation.
-- Resolve Feature 1 lifecycle and shared runtime gates (F3-D21/F3-D22).
+- Close F3-D17, F3-D20, F3-D21, and F3-D24 in the owner decision register.
+- Freeze the exact F3-D18 typed preference/evidence contract across Features
+  1/3/4/5/6/8.
+- Align Feature 8's fallback and strict-calorie behavior with the resolved
+  F3-D19/F3-D23 decisions.
+- Resolve Feature 1 lifecycle (F3-D21); Gate 0 runtime is already approved.
 - Approve the Feature 3 design and complete its build plan before implementation.
 
 No application code, tests, Docker configuration, dependencies, commits, or

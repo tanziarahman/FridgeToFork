@@ -40,27 +40,32 @@ their mapping status becomes `approved`.
 ```mermaid
 sequenceDiagram
     actor User
-    participant UI as Recipe Agent UI
-    participant App as Modular application
-    participant Data as Search/quality modules
+    participant UI as Feature 2 entry
+    participant App as Feature 1 application
+    participant Search as Feature 4 or 5
+    participant Data as Feature 8 catalogue/quality modules
     participant DB as Active data snapshot
 
-    User->>UI: Submit free-form prompt
-    UI->>App: Prompt + active conversation + authenticated session
-    App->>App: Parse intent and clarify if ambiguous
-    App->>Data: Search dish, main ingredients, and explicit constraints
-    Data->>DB: Fetch recipe candidates and saved quality metadata
-    DB-->>Data: Candidate recipes and ingredient/nutrition data
-    Data->>Data: Enforce hard constraints and rank candidates
-    Data-->>App: Ranked candidates, provenance, quality and unmet constraints
+    User->>UI: Submit typed dish or ingredient request
+    UI->>App: Request + active conversation + authenticated session
+    App->>Search: Dispatch the selected search path and preference revision
+    Search->>Data: Query snapshot with cuisine/preferences and search terms
+    Data->>DB: Read candidate records and saved quality/role data
+    DB-->>Data: Snapshot-bound records and evidence
+    Data-->>Search: Eligible records, resolved terms and preference evidence
+    Search->>Search: Apply path-specific matching and ranking
+    Search-->>App: Ranked candidates and typed outcome
     App-->>UI: Results and optional nutrition facts
 ```
 
 Nutrition values are not used in filtering or ranking unless requested.
-If requested, hard limits are applied only to candidates that pass the approved
-quality gate. Apply hard limits first, then full main-ingredient matches, then
-requested soft nutrition goals. Partial ingredient matches are separately
-labeled.
+Feature 8 applies requested hard limits only to candidates that pass the
+approved quality gate and supplies the evidence. Calculated-but-estimated
+calories never satisfy a strict calorie limit, even if other quality checks
+pass (F3-D23). Feature 4 ranks by ingredient
+fit; Feature 5 ranks by dish relevance. Those search modules may use eligible
+soft-goal evidence only after their primary relevance criteria. Partial
+ingredient matches are separately labeled by Feature 4.
 
 ## 3. Missing nutrition: background enrichment
 
@@ -108,12 +113,12 @@ recomputed from the pinned snapshot's ingredient lines and approved mappings.
 
 ## 4. Web fallback and caching
 
-1. Keep plausible local recipe candidates distinct from nutrition eligibility.
-   If a hard nutrition request has no eligible local result, retain local
-   candidates as disclosed near-misses while continuing fallback.
-2. If there is no plausible local recipe candidate, or no qualifying candidate
-   for the user's active hard constraints, call the selected web search
-   provider.
+1. Keep plausible local dish candidates distinct from nutrition eligibility.
+   If a local dish candidate fails a hard preference, retain it as an
+   appropriately disclosed near-miss/unverified result; do not invoke web
+   fallback solely for that preference miss.
+2. Invoke the selected web search provider only for dish-name search when no
+   plausible local dish candidate exists. Ingredient search is local-only.
 3. Accept only recipe-shaped results with a source URL, ingredients,
    quantities, and instructions.
 4. Keep web recipes separate from the curated local snapshot and tag them
@@ -133,6 +138,8 @@ recomputed from the pinned snapshot's ingredient lines and approved mappings.
   success-shaped empty data.
 - USDA timeout, rate limit, or no match: persist a bounded job outcome,
   preserve the currently active snapshot, and do not claim exact nutrition.
+- Preference-only no-match: preserve the local outcome and route any
+  user-approved relaxation through Feature 3; do not call web search.
 - Web provider failure or malformed page: use local candidates if any;
   otherwise explain that no reliable result was found.
 - Classification uncertainty: mark for review; do not silently treat an

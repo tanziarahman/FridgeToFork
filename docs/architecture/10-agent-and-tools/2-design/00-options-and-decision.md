@@ -39,4 +39,5 @@ owning features implement each tool behind its contract.
 
 **Option A is selected** (planner decisions F10-D01–F10-D03). The overview's
 LangChain/Gemini/Streamlit names remain unapproved candidates; implementation
-chooses adapters behind these contracts after the stack gate.
+chooses adapters behind these contracts. The shared runtime gate is closed;
+agent-framework and provider choices remain open.

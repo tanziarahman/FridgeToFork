@@ -11,9 +11,10 @@ Points already settled by Features 1–9 are cited, not re-decided.
 
 **Decision:** Feature 10 is a contract layer (tool registry, call/result
 shapes, error taxonomy, model boundary) executed by Feature 1's orchestrator
-inside the modular monolith. No agent service is created, and no framework is
-committed: the overview's LangChain/Gemini/Streamlit names remain unapproved
-candidates until Feature 1's stack gate.
+inside the modular monolith. No agent service is created, and no agent
+framework is committed: LangChain and Gemini remain unapproved
+implementation/provider candidates. Feature 1 Gate 0 approved the Python
+runtime but did not select an agent framework or LLM provider.
 
 **Reason:** Feature 1 already owns orchestration, identity, and conversation
 context; a parallel agent service would duplicate that ownership for a demo.

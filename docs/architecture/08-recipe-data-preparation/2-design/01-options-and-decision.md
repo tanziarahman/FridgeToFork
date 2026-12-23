@@ -10,8 +10,9 @@ mismatches, unreliable ingredient matches, and implausible quantities that
 must pass a quality gate before app use.
 
 The app must search local data first, only consider nutrition when requested,
-and use web fallback when no reliable local result exists. The owner has
-already agreed that missing nutrition may trigger background USDA enrichment
+and use web fallback for dish-name searches only when no plausible local dish
+candidate exists. A preference-only miss does not trigger web fallback. The
+owner has already agreed that missing nutrition may trigger background USDA enrichment
 when the ingredient data is sufficient.
 
 ## Option A — Reviewed snapshot only
@@ -81,9 +82,11 @@ code only when sufficient ingredient data exists, does not block the search,
 and caches results for future requests. Option B records that behavior while
 retaining Option A's reviewed snapshot as the trusted baseline.
 
-This design keeps the overall application a modular monolith. The worker and
-one-shot data-preparation job are separate runtime processes using the same
-application code/image, not independently designed microservices.
+This design keeps the overall application a modular monolith. The nutrition
+worker and one-shot data-preparation job are separate runtime processes using
+the same application code/image, not independently designed microservices.
+Feature 9's offline classification batch runs in the one-shot data-preparation
+process and does not add another worker.
 
 **Decision:** The owner selected Option B (“Reviewed snapshot plus background
 enrichment”). The worker and one-shot data-preparation job are separate runtime
@@ -97,7 +100,7 @@ matches, or review/outlier flags make it an estimate/near-miss, not a match.
 The exact calibrated alias/mapping rules remain to be established from the
 dataset.
 
-**Approval status:** The option is selected, but the complete design remains
-draft. Do not write application code or tests until the owner reviews and
-explicitly approves the full design and the required open decisions are
-settled.
+**Approval status:** The owner approved the Feature 8 design and build plan on
+2026-12-23. Do not start a slice until its data/provider decisions and gates
+are closed; Gate 1's source bundle and Gate 2's mapping/role policy remain
+prerequisites for their dependent slices.

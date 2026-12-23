@@ -18,9 +18,10 @@ Recommendations are not decisions.
 - Review Feature 2's short owner-answer list in
   `../3-decisions/02-owner-decisions.md`; F2-D01 is already resolved by
   Feature 1's account-required policy.
-- Resolve global stack, service targets, and shared Docker runtime through
-  Feature 1/project decisions.
+- Reuse the approved Feature 1 Gate 0 runtime. Production service targets are
+  out of scope; demo request/provider-cost controls remain open.
 - Resolve the explicitly deferred review findings in
   `../3-decisions/01-design-review.md`.
 
-The design and project stack must be approved before implementation.
+The design and remaining owner decisions must be approved before
+implementation; Gate 0 runtime is already closed.

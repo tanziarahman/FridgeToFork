@@ -1,24 +1,21 @@
-# Slice 1 — Docker Walking Skeleton
+# Slice 1 — Reuse Shared Runtime
 
 **Risk:** Medium — verifies the shared runtime before agent contracts.
 
-**Depends on:** Gate 0 in the [roadmap](00-roadmap.md). Reuse Feature 1's
-foundation if it exists; do not duplicate root Docker files or services.
+**Depends on:** Closed Gate 0 in the [roadmap](00-roadmap.md). Reuse Feature
+1's existing foundation; do not duplicate root Docker files or services.
 
 ## Behavior
 
-A clean checkout starts the minimal shared app and database in Docker,
-returns a health result, and passes one smoke test in the shared test
-profile. If Feature 1's skeleton exists, verify it and register the empty
-Feature 10 tool registry with a smoke test (no tools callable yet).
+Feature 1's shared runtime is complete. Feature 10's first behavior slice
+registers its contracts in the existing app; it does not add a runtime
+walking skeleton or health endpoint.
 
 ## Files it may touch
 
-- If no shared skeleton exists: shared root `Dockerfile`, `compose.yaml`,
-  `.dockerignore`, `.env.example`, `Makefile`, coordinated with Feature 1.
-- Minimal app entry point and health/readiness module (Gate 0 layout).
-- Feature 10 registry stub registration only; no dispatch, model, or tools.
-- One smoke test under the Gate 0 test layout.
+- No shared runtime files are expected to change.
+- Feature 10 registry/contract files and focused tests belong to the next
+  behavior slice, not this completed runtime prerequisite.
 
 ## Tests — errors first
 
@@ -32,8 +29,6 @@ Feature 10 tool registry with a smoke test (no tools callable yet).
 
 ## Done checklist
 
-- [ ] Gate 0 recorded, including actual Docker/test commands.
-- [ ] Shared services have health checks and correct startup dependencies.
-- [ ] Test data isolated; no provider keys required by the skeleton.
-- [ ] Feature 10 stub registered without duplicating the shared app.
-- [ ] Focused and full test commands pass inside Docker.
+- [x] Gate 0 and Docker commands are recorded.
+- [x] Shared services and isolated test profile are implemented.
+- [x] Feature 10 reuses the shared app without another runtime.

@@ -117,10 +117,11 @@ No other user's data or shared recipe catalog records are affected.
 4. The managed identity is deleted. A retryable deletion record may be needed
    to complete this cross-system operation without making the account
    recoverable.
-5. Backup copies expire on a published schedule; they must not be restored to
-   make the deleted account recoverable.
+5. The non-production demo has no app-managed backup/restore service. Disclose
+   any retention by the managed identity/LLM providers; do not claim those
+   providers have deleted data until their documented process confirms it.
 
-The exact ordering, provider deletion guarantees, backup expiry period, and
-handling of provider-side request logs are open decisions. User-facing success
-must not be claimed until active application data is removed and remaining
-cleanup is accurately described.
+The exact ordering, provider deletion guarantees, and handling of
+provider-side request logs remain open. User-facing success must not be claimed
+until active application data is removed and remaining cleanup is accurately
+described.

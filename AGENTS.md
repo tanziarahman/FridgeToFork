@@ -89,10 +89,20 @@ the capabilities relevant to the task rather than loading every skill.
   `hexagonal-architecture`.
 - **Planning:** `writing-plans`, `blueprint`, `gsd-plan-phase`; command
   `/ecc/plan`, `/ecc/epic-decompose`; subagent `planner`.
-- **Implementation:** `docker-patterns`, `senior-devops`, `test-driven-development`.
+- **Implementation:** `docker-patterns`, `senior-devops`,
+  `test-driven-development`, `tdd-workflow`, `tdd`, `tdd-guide`,
+  `python-testing`, `react-testing`, `executing-plans`,
+  `subagent-driven-development`.
 - **Review:** `adversarial-reviewer`, `council`, `security-review`.
 - **Other previously selected skills:** `codebase-onboarding`,
   `coding-standards`, `configure-ecc`, `karpathy-guidelines`.
+- **Skill provenance/safety:** `tdd-guide` is installed from
+  `alirezarezvani/claude-skills` because the current ECC repository did not
+  publish that ID. The Skills CLI flagged `subagent-driven-development` with a
+  critical Snyk risk and `tdd-workflow` with a medium risk; review them before
+  use. Installing `subagent-driven-development` does not override the standing
+  rule to delegate only when explicitly requested. TDD skills overlap;
+  `react-testing` applies only if a React UI is selected.
 - **Custom subagents:** `code-explorer`, `architect`, `code-architect`,
   `database-reviewer`, `security-reviewer`, `rag-pipeline-reviewer`; built-in
   `Explore` remains available.

@@ -192,9 +192,17 @@ quality; Features 4/5 pass it through unchanged; Feature 6 displays it without
 recalculation. Freeze the exact fields and types in one shared contract before
 implementation.
 
-**Owner answer:** Pending.
+**Owner answer:** Feature 3 owns the normalized preference schema and revision
+semantics; Feature 1 owns conversation persistence and orchestration; Feature 8
+applies preferences to authoritative recipe data and returns per-candidate
+evidence; Features 4/5 pass that evidence through unchanged; Feature 6 displays
+it without recalculation.
 
-**Owner reason:** Pending.
+**Owner reason:** The data owner applies authoritative filters, while the
+search and presentation features retain their own boundaries. Freeze exact
+fields and types in one shared contract before implementation.
+
+**Date:** 2026-12-23.
 
 ### F3-D19 — Reconcile dish-name web fallback
 
@@ -207,9 +215,10 @@ candidate fails an active preference. Web candidates carry the same explicit
 preference evidence and cannot be marked as satisfying a strict filter when
 that evidence is unknown.
 
-**Owner answer:** The product behavior is resolved by F3-D11. The Feature 8
-draft must be reconciled before implementation; no additional behavior change
-is requested.
+**Owner answer:** No web fallback solely because a plausible local dish
+candidate fails an active strict preference. Web fallback is allowed only when
+there is no plausible local dish candidate. This follows F3-D11; Feature 8's
+draft must match it.
 
 **Owner reason:** Web diet/nutrition data may be unverified and must not be
 treated as satisfying strict preferences.
@@ -231,13 +240,14 @@ the goal only changes ordering among comparable candidates with reliable data.
 ### F3-D21 — Preference export, deletion, and retention
 
 **Question:** How should conversation preferences follow Feature 1's
-conversation export/deletion and backup-retention policies?
+conversation export/deletion and provider-retention policies?
 
 **Recommended answer:** Treat preference values as conversation-owned data:
-include them only in the export scope the owner approves, delete them with the
-conversation/account according to Feature 1's lifecycle, and apply the same
-backup expiry and retention guarantees. Do not create a separate retention
-policy for Feature 3.
+include them only in the export scope the owner approves and delete them with
+the conversation/account according to Feature 1's lifecycle. The demo has no
+app-managed backup/restore service; provider-side retention follows Feature 1's
+disclosure and deletion policy. Do not create a separate retention policy for
+Feature 3.
 
 **Owner answer:** Pending with Feature 1's data-lifecycle decisions.
 
@@ -247,13 +257,19 @@ policy for Feature 3.
 
 **Question:** What runtime and containers should Feature 3 add?
 
-**Recommended answer:** Reuse Feature 1's selected stack, Docker app,
+**Recommended answer:** Reuse Feature 1's approved Gate 0 runtime, Docker app,
 database, and test profile. Feature 3 adds no cache, worker, provider, or
-separate service. Final port and environment names follow Feature 1's Gate 0.
+separate service. Provider-specific environment names remain open.
 
-**Owner answer:** Pending with the project-level stack decision.
+**Owner answer:** Reuse the approved Feature 1 Gate 0 runtime: Python 3.12,
+FastAPI/Uvicorn, PostgreSQL 16, pytest, and the shared Docker app/database/test
+profile. Feature 3 adds no service, cache, worker, or provider. The UI
+framework and external providers remain open.
 
-**Owner reason:** Pending.
+**Owner reason:** Gate 0 was approved on 2026-12-15; features should reuse its
+foundation rather than wait for a new stack decision.
+
+**Date:** 2026-12-23.
 
 ### F3-D23 — Calculated estimates and strict calorie matches
 
@@ -261,19 +277,18 @@ separate service. Final port and environment names follow Feature 1's Gate 0.
 estimates, while Feature 3 currently says estimated calories cannot satisfy a
 strict maximum. Does a quality-gated calculated estimate qualify?
 
-**Recommended answer:** Keep calculation provenance separate from
-quality-gate eligibility. A quality-gated calculated value may satisfy the
-numeric filter only if every result surface labels it as a calculated estimate;
-missing, uncertain, or quality-gate-failing values never qualify. Do not call
-any calculated recipe value measured or exact.
+**Recommended answer:** No calculated-but-estimated calorie value satisfies a
+strict maximum-calorie filter, regardless of other quality checks. Keep
+calculation provenance separate from eligibility; estimates may be shown with
+their provenance but must not be presented as meeting a strict limit.
 
-This recommendation clarifies/reopens F3-D07. Until the owner answers and
-Feature 8's contract is aligned, retain the conservative current rule: a value
-classified as estimated is not a strict match.
+**Owner answer:** No calculated-but-estimated calorie value qualifies for a
+strict maximum-calorie filter, even when it passes other quality checks.
 
-**Owner answer:** Pending.
+**Owner reason:** Estimated values may be shown with their provenance, but a
+strict limit must not be presented as met by an estimate.
 
-**Owner reason:** Pending.
+**Date:** 2026-12-23.
 
 ### F3-D24 — Repeated edits and search workload limits
 

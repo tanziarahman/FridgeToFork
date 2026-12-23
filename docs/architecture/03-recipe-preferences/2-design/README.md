@@ -4,8 +4,9 @@
 and architecture direction are recorded in the owner decision register;
 review findings and dispositions are in the
 [independent design review](../3-decisions/02-design-review.md). Shared
-contracts, nutrition eligibility, cross-feature alignment, and project stack
-remain open. This is not approval to implement.
+contracts, nutrition eligibility, and cross-feature alignment remain open.
+Gate 0 runtime is approved; the UI framework and external providers remain open.
+This is not approval to implement.
 
 ## Read in order
 
@@ -33,8 +34,9 @@ Feature 8 remains the authority for applying preferences to recipe data and
 returning data-quality and match-status evidence. Features 4 and 5 retain their
 ingredient/dish search responsibilities; Feature 6 presents results.
 
-The application stack is not selected. No new service, database, cache, worker,
-or provider is proposed for Feature 3.
+The shared runtime foundation is approved under Feature 1 Gate 0. The UI
+framework and external providers remain open. No new service, database, cache,
+worker, or provider is proposed for Feature 3.
 
 ## Approval gate
 

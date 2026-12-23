@@ -17,6 +17,7 @@ only when live classification is wired — the classifier provider key and model
 settings. Reports are written to the host-visible reports volume
 (`recipe-data/reports/<snapshot-version>/`) shared with Feature 8.
 
-No worker, cache, queue, or review-UI container is added. If a full batch run
-proves too slow locally, revisit a separate worker process later; it is not in
-this plan.
+Feature 9 adds no classification worker, cache, queue, or review-UI container:
+the offline classification batch runs as part of Feature 8's one-shot
+`data-prep` process. This does not remove Feature 8's separately planned
+nutrition-enrichment worker.

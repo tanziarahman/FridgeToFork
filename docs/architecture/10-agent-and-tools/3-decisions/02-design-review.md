@@ -74,7 +74,8 @@ correction; deferred items name the owning feature/decision.
 
 ## Short open-items list
 
-- Approve this design and build plan; close Gate 0 (shared stack).
+- Approve this design and build plan; reuse the approved Gate 0 runtime and
+  close the remaining tool/context contracts.
 - Freeze Gate 1 tool contracts with Features 3–9; confirm Gate 2 context
   rules with Feature 1.
 - Implement slices in order; no production-readiness gate exists.

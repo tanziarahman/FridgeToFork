@@ -67,15 +67,15 @@ Planned browser journeys:
 9. Exercise provider/database failure states and ensure no data is exposed or
    success falsely reported.
 
-Run all future tests inside Docker per the project Build Playbook. Exact
-commands are deferred until the stack is approved and exists.
+Run all future tests inside the approved Docker foundation per the project
+Build Playbook. Gate 0 records the shared focused and full test commands.
 
 ## Development roadmap (proposal)
 
-1. **Resolve remaining design decisions:** choose stack and providers; settle
-   privacy, context, data-quality, API, and deletion policies.
-2. **Docker walking skeleton:** minimal app and database, health checks, test
-   service, and a passing smoke test.
+1. **Resolve remaining design decisions:** choose the UI framework and external
+   providers; settle privacy, context, data-quality, API, and deletion policies.
+2. **Docker walking skeleton:** complete. Reuse the shared app/database/test
+   foundation; do not recreate it.
 3. **Accounts and conversation lifecycle:** managed identity, OTP registration,
    sign-in, reset, session behavior, private history, export, and deletion.
 4. **Recipe-data preparation:** source/license validation, cleaning, schema,
@@ -86,8 +86,9 @@ commands are deferred until the stack is approved and exists.
    essential/optional classification, and missing-ingredient results.
 7. **Recipe details:** full details, nutrition presentation, and substitutions.
 8. **Web extension:** dish fallback, web recipe cache, articles, and videos.
-9. **Hardening:** reliability, provider quotas, backup/deletion verification,
-   accessibility, observability, and browser error-path coverage.
+9. **Demo verification:** provider/request cost limits, active-data deletion,
+   accessibility, useful error states, and browser error-path coverage.
+   Production SLOs and backup/restore infrastructure are out of scope.
 
 This order follows the current feature inventory while placing account and
 privacy foundations before persistent chat history. It is a planning sequence,

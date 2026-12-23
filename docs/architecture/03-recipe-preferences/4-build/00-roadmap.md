@@ -16,9 +16,9 @@ preferences to authoritative recipe and quality data; Features 4/5 preserve
 that evidence and Feature 6 displays it. No new service, database, cache,
 worker, or provider is introduced.
 
-**Tech stack:** Not selected. Reuse Feature 1's approved stack and Docker
-runtime. Do not assume a language, framework, database engine, test runner,
-image, port, or command.
+**Tech stack:** Reuse the approved Feature 1 Gate 0 runtime: Python 3.12,
+FastAPI/Uvicorn, PostgreSQL 16, pytest, and the shared Docker services. The UI
+framework and external providers remain open.
 
 **Spec:** [Feature 3 design](../2-design/README.md), especially the
 [system architecture](../2-design/02-system-architecture.md),
@@ -30,16 +30,17 @@ image, port, or command.
 [owner decisions](../3-decisions/01-owner-decisions.md).
 
 **Plan status:** Draft for owner review. The feature behavior is recorded, but
-the design is not marked approved. Nutrition eligibility, diet verification,
-shared contracts, the Feature 8 fallback policy, stack, and request limits
-remain open. This roadmap is not implementation approval.
+the design is not marked approved. Diet verification, exact shared-contract
+fields, request limits, and Feature 1 lifecycle choices remain open. The
+Feature 8 fallback and estimated-calorie rules are resolved and must be
+reflected in its documents. This roadmap is not implementation approval.
 
 ## Shared file-path contract
 
 Paths under `src/` and `tests/` below are logical boundaries only. Gate 0
-freezes exact filenames, extensions, framework conventions, migrations, and
-Docker test commands after Feature 1's stack is selected. Do not invent
-stack-specific paths to fill these gaps.
+approves the runtime and shared Docker commands; feature-specific filenames
+and framework conventions remain to be agreed. Do not duplicate root Docker
+files or the shared test profile.
 
 Feature 3 reuses Feature 1's shared runtime. Slice 1 must verify and extend that
 foundation rather than duplicate root Docker files, app/database services, or
@@ -75,18 +76,18 @@ test profiles.
 
 | Gate | Needed before | Required outcome |
 |---|---|---|
-| **Gate 0 — Shared runtime** | Slice 1 | Approve/reuse Feature 1 stack, Docker foundation, test runner, exact paths, and focused/full commands (F3-D22). |
+| **Gate 0 — Shared runtime** | All slices | Closed: reuse Feature 1's approved runtime and Docker foundation (F3-D22). |
 | **Gate 1 — Preference state** | Slice 2 | Freeze the Feature 1/3 conversation persistence, atomic revision, update/clear, export/deletion, and retry contract (F3-D18/F3-D21). |
-| **Gate 2 — Recipe evidence** | Slices 3–4 | Feature 8 defines verified diet evidence and separates calculation provenance from quality eligibility; owner resolves F3-D17/F3-D23. |
+| **Gate 2 — Recipe evidence** | Slices 3–4 | Feature 8 defines verified diet evidence and separates calculation provenance from quality eligibility; F3-D23 is closed (estimates never satisfy strict calorie limits); F3-D17 remains open. |
 | **Gate 3 — Search/result integration** | Slices 3–4 | Freeze the typed preference/evidence contract through Features 1/3/4/5/6/8 and Feature 6's display of unknown/estimated evidence (F3-D18/F3-D20). |
-| **Gate 4 — Dish fallback** | Slice 4 | Align Feature 8's fallback draft with F3-D11/F3-D19: preference-only no-match does not invoke web search. |
+| **Gate 4 — Dish fallback** | Slice 4 | Closed at the policy level: preference-only no-match does not invoke web search (F3-D11/F3-D19); Feature 8's documents must reflect this. |
 | **Gate 5 — Request limits** | Search/rerun release | Inherit approved Feature 1/5/8 request and provider budgets; approve coalescing/idempotency and operational limits (F3-D24). |
 
 ## Slice order, dependencies, and risk
 
 | # | Slice | Visible result | Depends on | Risk |
 |---|---|---|---|---|
-| 1 | [Docker walking skeleton](01-slice-docker-walking-skeleton.md) | Shared app starts in Docker and one health/smoke test passes. | Gate 0; reuse Feature 1 foundation. | Medium: establishes the shared runtime. |
+| 1 | [Verify shared runtime](01-slice-docker-walking-skeleton.md) | Feature 3 reuses the shared app and test profile without adding runtime services. | Closed Gate 0 | Low: no duplicate foundation. |
 | 2 | [Preference capture and conversation state](02-slice-preference-capture-and-conversation-state.md) | User saves, reopens, changes, or clears preferences in one conversation. | Slice 1; Gate 1. | High: conversation privacy, revision races, and persistence. |
 | 3 | [Preferences in ingredient search](03-slice-preferences-on-ingredient-search.md) | Ingredient results obey strict preferences and apply the soft goal without changing ingredient-fit priority. | Slice 2; Gates 2–3. | High: quality eligibility and cross-feature evidence. |
 | 4 | [Preferences in dish search and fallback](04-slice-preferences-on-dish-search-and-fallback.md) | Dish results apply the same preferences; only a genuine local dish miss may use the approved fallback. | Slice 2; Gates 2–4. | High: fallback consistency and web candidate status. |
@@ -105,8 +106,8 @@ then, run them serially. Slice 5 depends on both search paths and is serial.
 - For every slice, write failure tests first, run them to confirm the expected
   failure, implement the smallest behavior, rerun focused tests, then run the
   full Docker suite.
-- Slice 1 establishes the actual focused/full test commands. Until Gate 0, no
-  application command is assumed.
+- Reuse the verified shared commands from Feature 1: `make test` and the
+  focused Docker Compose pytest invocation recorded in Gate 0.
 - Use an isolated disposable test database and fakes for identity, catalogue,
   search, and web boundaries. Never use live providers or production data in
   routine tests.
@@ -124,9 +125,8 @@ then, run them serially. Slice 5 depends on both search paths and is serial.
 
 1. A foreign conversation, stale preference revision, or stale relaxation
    proposal cannot read or overwrite another/current state.
-2. No estimated or unknown value is claimed to satisfy a strict filter unless
-   the owner-approved Feature 8 contract explicitly permits that status and the
-   UI discloses its provenance.
+2. No calculated/estimated or unknown value satisfies a strict calorie filter;
+   estimated values may only be displayed with provenance.
 3. Preference-only no-match does not trigger web fallback; genuine dish-name
    miss, provider failure, and no reliable web recipe remain distinct outcomes.
 4. A search failure after a preference save cannot leave old results appearing
@@ -142,11 +142,11 @@ slice begins. This plan does not authorize implementation.
 
 ## Open items at this planning checkpoint
 
-- Resolve F3-D17/F3-D23: verified diet evidence and the strict-calorie meaning
-  of quality-gated calculated estimates.
-- Resolve F3-D18/F3-D20: shared preference/evidence contract and Feature 6
+- Resolve F3-D17: verified diet evidence.
+- Freeze the exact F3-D18 contract fields and resolve F3-D20 Feature 6
   presentation.
-- Align the Feature 8 fallback draft with F3-D11/F3-D19 before Slice 4.
-- Resolve F3-D21/F3-D22/F3-D24: data lifecycle, shared stack, and request
-  limits.
+- Align Feature 8's fallback and strict-calorie documents with resolved
+  F3-D19/F3-D23 before implementation.
+- Resolve F3-D21/F3-D24: data lifecycle and demo request/provider-cost limits.
+  F3-D22/Gate 0 runtime is closed.
 - Obtain owner approval of the design and this plan before implementation.

@@ -14,8 +14,9 @@ existing modular monolith. Feature 1 remains the owner of authentication,
 orchestration, and conversations; Feature 8 remains the authority for cuisine
 options and recipe search. No new service, database, worker, or cache is added.
 
-**Tech stack:** Not selected. Do not assume a language, UI framework,
-application framework, database engine, test runner, image, port, or command.
+**Tech stack:** Reuse the approved Feature 1 Gate 0 runtime: Python 3.12,
+FastAPI/Uvicorn, PostgreSQL 16, pytest, and the shared Docker services. The UI
+framework and external providers remain open.
 
 **Spec:** [Feature 2 design](../2-design/README.md), especially the
 [domain model](../2-design/03-domain-model.md),
@@ -25,20 +26,20 @@ application framework, database engine, test runner, image, port, or command.
 [testing strategy](../2-design/07-testing-strategy.md), and
 [owner decisions](../3-decisions/02-owner-decisions.md).
 
-**Plan status:** Draft for owner review. Feature 1's sign-in requirement is
-inherited. The design and stack are not yet approved for implementation, and
-owner answers remain pending.
+**Plan status:** Draft for owner review. Feature 1's sign-in requirement and
+Gate 0 runtime are approved. The design and remaining owner answers are not
+approved for implementation.
 
 ## Shared file-path contract
 
 Paths under `src/` and `tests/` below are logical boundaries only. Gate 0
-freezes exact filenames, extensions, framework conventions, migration paths,
-and test commands after the stack is approved. Do not invent stack-specific
-paths to fill these gaps.
+approves the Python runtime and Docker commands; feature-specific module paths
+and UI framework conventions remain to be agreed. Do not duplicate root
+runtime files.
 
-The root Docker files listed in Slice 1 belong to the shared Feature 1
-application foundation. Create them once. If Feature 1's walking skeleton
-exists by then, verify and reuse it rather than duplicating or replacing it.
+The root Docker files belong to Feature 1 and are already present. Reuse the
+shared app/database/test profile; do not recreate or modify it as part of
+Feature 2.
 
 ## Global constraints
 
@@ -68,18 +69,18 @@ exists by then, verify and reuse it rather than duplicating or replacing it.
 
 | Gate | Needed before | Required outcome |
 |---|---|---|
-| **Gate 0 — Shared runtime** | Slice 1 | Resolve project stack/runtime (F2-D10/F2-D12), select the test runner, and establish/reuse Feature 1's Docker app/database foundation and exact paths/commands. |
+| **Gate 0 — Shared runtime** | All slices | Closed: reuse Feature 1's approved runtime and Docker app/database/test foundation (F2-D10/F2-D12). |
 | **Gate 1 — UI behavior** | Slice 2 | Approve copy/accessibility, reload draft behavior (F2-D13), and full path-reset behavior (F2-D16). |
 | **Gate 2 — Cuisine contract** | Slice 3 | Feature 8 exposes supported options with snapshot version; review real cuisine counts and answer F2-D06/F2-D09. |
 | **Gate 3 — Submission contract** | Slice 4 | Answer F2-D02/F2-D03/F2-D05/F2-D08; agree persistence order, new-search behavior, terminal outcome, idempotency storage, and timeout semantics. |
 | **Gate 4 — Abuse and provider controls** | Before any dispatch/provider-backed work | Approve numeric input ceilings, account/global limits, provider caps, metrics, and alerts (F2-D07/F2-D14/F2-D15). |
-| **Gate 5 — Service targets** | Before production readiness | Agree workload, latency, availability, and concurrency targets (F2-D11). |
+| **Gate 5 — Service targets** | Not required | Production SLOs/workload targets are out of scope for the demo (F2-D11); demo request and provider-cost controls remain in Gate 4. |
 
 ## Slice order, dependencies, and risk
 
 | # | Slice | Visible result | Depends on | Risk |
 |---|---|---|---|---|
-| 1 | [Docker walking skeleton](01-slice-docker-walking-skeleton.md) | Shared app starts in Docker and one health/smoke test passes. | Gate 0; shared Feature 1 foundation | Medium: establishes runtime used by all features |
+| 1 | [Reuse shared Docker foundation](01-slice-docker-walking-skeleton.md) | Shared app/database/test profile is reused; no Feature 2 runtime is added. | Closed Gate 0 | Complete: shared foundation already implemented and verified |
 | 2 | [Path choice and entry forms](02-slice-path-choice-and-entry-forms.md) | User confirms a path and sees/uses the matching form with validation. | Slice 1, Gate 1 | Low-medium: shared UI state and reset behavior |
 | 3 | [Catalogue-backed cuisine options](03-slice-cuisine-options.md) | Ingredient form offers valid cuisines or **Any**, tied to a snapshot. | Slice 2, Gate 2 | Medium: snapshot/version consistency |
 | 4 | [Submit and hand off search](04-slice-submit-and-handoff.md) | Valid input is authenticated, deduplicated, and handed to the correct search module with clear progress/error behavior. | Slices 1–3, Gates 3–4 | High: privacy, persistence, retries, and cross-feature boundary |
@@ -98,8 +99,8 @@ the Feature 8 catalogue and handoff contracts, respectively.
 - For each slice, use the loop: write the listed failure test, run it and
   confirm the expected failure, implement the minimum behavior, rerun focused
   tests, then run the full Docker suite.
-- Slice 1 establishes the actual Docker test service and focused/full test
-  commands. Until Gate 0, no application command is assumed.
+- Reuse the verified Docker test service and focused/full commands recorded in
+  Feature 1 Gate 0.
 - Use an isolated disposable test database and fakes for identity/search
   boundaries. Never use production credentials or live provider calls in
   routine tests.
@@ -130,9 +131,8 @@ be closed, before implementation. This roadmap is not implementation approval.
 
 ## Open items at this planning checkpoint
 
-- Confirm Feature 2 design and project stack; establish/reuse the shared Docker
-  walking skeleton.
-- Resolve owner decisions F2-D02–F2-D16 as required by the slice gates; F2-D01
-  is inherited from Feature 1 and already resolved.
+- Approve Feature 2 design and reuse the existing shared Docker foundation.
+- Resolve owner decisions F2-D02–F2-D09 and F2-D13–F2-D16 as required by the
+  slice gates; F2-D01 and Gate 0 decisions are resolved.
 - Approve the Feature 8 cuisine and search-handoff contracts.
 - Implementation remains blocked until the owner approves the design and plan.

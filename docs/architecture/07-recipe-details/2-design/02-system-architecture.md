@@ -18,7 +18,9 @@ create a service, database, cache, or worker.
   ingredients) when the selection came from that path.
 - **Feature 6** owns result cards and selection; it never supplies detail data.
 
-The application stack is not selected; diagrams are logical.
+Feature 1 Gate 0 has approved Python 3.12, FastAPI/Uvicorn, PostgreSQL 16,
+pytest, and the shared Docker runtime. Diagrams remain logical; the UI
+framework and external providers remain open.
 
 ## Logical components
 

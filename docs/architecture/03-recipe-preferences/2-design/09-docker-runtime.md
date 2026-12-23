@@ -38,5 +38,5 @@ introduced.
   existing named volume.
 - Do not expose credentials to the browser or bake them into images.
 - Use an isolated disposable test database/schema and fake providers.
-- Final ports, images, environment names, and volumes are frozen only after the
-  project stack is approved.
+- Reuse Gate 0's approved port, images, shared environment, and volumes.
+  Provider-specific environment names remain open until providers are selected.

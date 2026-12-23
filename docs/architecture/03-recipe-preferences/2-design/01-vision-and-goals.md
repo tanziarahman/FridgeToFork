@@ -55,4 +55,5 @@ when no qualifying recipes are found.
   preference-match evidence.
 - Features 4 and 5 own ingredient and dish search behavior; Feature 6 owns
   candidate presentation.
-- The project stack and physical persistence schema are not selected.
+- The shared runtime is approved; the UI framework and physical persistence
+  schema remain to be finalized with Feature 1 and the implementation design.

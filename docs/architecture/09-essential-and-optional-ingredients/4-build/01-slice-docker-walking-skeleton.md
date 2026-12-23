@@ -1,27 +1,22 @@
-# Slice 1 — Docker Walking Skeleton
+# Slice 1 — Register `data-prep` in Shared Runtime
 
-**Risk:** Medium — verifies the shared runtime and `data-prep` entry point
-before any classification behaviour.
+**Risk:** Low-medium — wires the Feature 9 batch entry point into the shared
+runtime without duplicating infrastructure.
 
-**Depends on:** Gate 0 in the [roadmap](00-roadmap.md). Reuse Feature 1/8's
-foundation if it exists; do not duplicate root Docker files or services.
+**Depends on:** Closed Gate 0 in the [roadmap](00-roadmap.md). Feature 1's
+shared runtime exists; reuse it and Feature 8's `data-prep` process.
 
 ## Behavior
 
-A clean checkout starts the minimal shared app and database in Docker,
-returns a health result, passes one smoke test in the shared test profile,
-and exposes the one-shot `data-prep` command (no-op classification entry) in
-the same image. If Feature 1/8's skeleton exists, verify it and register the
-Feature 9 module with a smoke test.
+Register the one-shot Feature 9 classification entry in Feature 8's shared
+`data-prep` process. Do not add a new app/database, health endpoint, container,
+or root Docker file.
 
 ## Files it may touch
 
-- If no shared skeleton exists: shared root `Dockerfile`, `compose.yaml`,
-  `.dockerignore`, `.env.example`, `Makefile`, coordinated with Features 1/8.
-- Minimal app entry point, health/readiness, and `data-prep` command stub
-  (Gate 0 layout).
+- Feature 8 `data-prep` entry point and Feature 9 registration only.
 - Feature 9 module registration only; no label schema or provider calls.
-- One smoke test under the Gate 0 test layout.
+- Focused test in the existing test layout.
 
 ## Tests — errors first
 
@@ -35,8 +30,7 @@ Feature 9 module with a smoke test.
 
 ## Done checklist
 
-- [ ] Gate 0 recorded, including actual Docker/test commands.
-- [ ] Shared services have health checks and correct startup dependencies.
-- [ ] Test data isolated from development/snapshot data.
+- [x] Gate 0 runtime and Docker test commands are recorded.
+- [x] Shared services have health checks and an isolated test profile.
 - [ ] No classifier key exists in the app environment or image defaults.
-- [ ] Focused and full test commands pass inside Docker.
+- [ ] Focused Docker test for the new entry point passes.

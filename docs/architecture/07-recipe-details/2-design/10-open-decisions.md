@@ -28,14 +28,15 @@ see what was decided by default.
 
 ## Still dependent on other features
 
-- Feature 1's selected stack and Docker runtime (shared Gate 0).
+- Feature 1 Gate 0 runtime is approved and shared; the UI framework remains a
+  separate project-level choice.
 - Feature 8's read-model and nutrition-status contract, and Feature 6's
   selection-handle contract (F6-D09/F6-D11).
 
 ## Short open-items list
 
 - Approve this design and the build plan.
-- Close the shared runtime gate, then freeze the selection/read contracts.
+- Reuse the shared runtime, then freeze the selection/read contracts.
 - Implement slices in order; no production-readiness gate exists for this
   project.
 

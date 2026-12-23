@@ -4,7 +4,8 @@
 **Status:** Discovery; planning/design is not yet approved for implementation.  
 **Scope:** Prepare and use the local recipe and USDA-derived nutrition data for
 Recipe Agent searches, including ingredient-based and nutrition-constrained
-requests, with web fallback when no reliable local result exists.
+requests, with dish-name web fallback only when no plausible local dish
+candidate exists. A preference-only miss does not trigger web fallback.
 
 ## Problem and intended outcome
 
@@ -205,12 +206,14 @@ them as the current canonical snapshot.
 
 ## Working assumptions for Feature 8
 
-- Use `recipes_with_nutrients.csv` as the **candidate** recipe-level catalog,
-  subject to reconciliation and quality review; use `Srno` as the stable key
-  because 27 recipe titles are duplicated.
-- Keep `recipe_ingredients_grams.csv` and `ingredient_nutrients.csv` as
-  provenance/audit inputs rather than discarding their source and status
-  details.
+- Use `IndianFoodDatasetCSV.csv` as the authoritative recipe source and `Srno`
+  as the stable key because 131 translated-title groups (262 rows) are
+  duplicated in the current source; `RecipeName` alone is not assumed unique.
+- Treat `recipes_with_nutrients.csv`, `recipes_with_calories.csv`,
+  `recipe_ingredients_grams.csv`, `ingredient_nutrients.csv`, and
+  `kcal_cache.json` as derived/candidate inputs that require lineage
+  reconciliation and quality review. Keep all current files read-only; generate
+  rebuilt snapshots as separate versioned outputs.
 - Treat all current nutrition values as estimates. Only records that pass
   approved completeness, quantity, and match-quality gates can satisfy hard
   numeric targets.
@@ -219,6 +222,22 @@ them as the current canonical snapshot.
 - Keep main/optional ingredient classification separate from the current
   quantity parser; save the classification and surface uncertain cases for
   review.
+
+## Owner confirmation — 2026-12-23
+
+The existing recipe dataset may be used and retained in this project for the
+local demo. This does not establish public redistribution rights; preserve
+source attribution and do not distribute the dataset outside the project
+without confirming its license.
+
+The owner also confirmed `IndianFoodDatasetCSV.csv` as the authoritative recipe
+source for the demo. Derived nutrition exports and caches are not authoritative
+until reconciled and quality-gated.
+
+The six source rows without `TranslatedIngredients` are retained in the source
+and reported for review; they are excluded from ingredient matching until a
+translation or other approved ingredient representation exists. Do not guess
+their meaning from the untranslated text.
 
 ## Open discovery items for design
 
@@ -232,8 +251,9 @@ them as the current canonical snapshot.
    with ingredients that account for the most total grams.
 4. Decide how main/optional classifications are generated, confidence-scored,
    reviewed, and versioned.
-5. Verify source-dataset redistribution terms, USDA API terms, and web-source
-   caching/attribution requirements before shipping these data.
+5. Record source attribution and confirm public redistribution rights before
+   any distribution beyond this local demo; decide USDA API and web-source
+   caching/attribution requirements before enabling those providers.
 6. Define fuzzy dish-name “plausible match” evaluation and the threshold for
    using web fallback.
 

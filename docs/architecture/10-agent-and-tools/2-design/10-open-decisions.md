@@ -27,12 +27,14 @@ rather than a pending owner answer.
 
 ## Still dependent on other features
 
-- Feature 1's selected stack, envelope, and conversation context (Gate 0/2).
+- Feature 1's approved Gate 0 runtime, plus the still-open request envelope and
+  conversation-context rules.
 - Per-tool contracts frozen with Features 3–9 owners (Gate 1).
 
 ## Short open-items list
 
-- Approve this design and the build plan; close Gate 0.
+- Approve this design and the build plan; freeze the request/context and
+  per-tool contracts.
 - Freeze Gate 1 tool contracts; confirm Gate 2 context rules with Feature 1.
 - Implement slices in order; no production-readiness gate exists for this
   project.

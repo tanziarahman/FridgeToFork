@@ -14,8 +14,8 @@ independently and read-only.
 - The design documents were revised against the findings below. The
   dispositions describe design constraints and required tests; they are not
   evidence that any implementation exists or passes.
-- Provider/stack selection, data-rights verification, calibrated thresholds,
-  numeric budgets, and production backup/SLO decisions remain open in
+- External provider selection, data-rights verification, calibrated thresholds,
+  numeric budgets, and provider cost limits remain open in
   `2-design/09-open-decisions.md`.
 - **Status:** Revised draft for owner review. Do not implement until the owner
   approves the complete design and closes the required gates.
@@ -115,10 +115,9 @@ independently and read-only.
 6. **MEDIUM — Backup/restore contract was deferred.**  
    **Evidence:** `06-guardrails-and-reliability.md` backups and
    `09-open-decisions.md` retention.  
-   **Disposition: Deferred to production-readiness planning.** The design now
-   requires restores to include compatible snapshot pointers, overlays,
-   manifests, and job state (or safely requeue in-flight jobs). Retention,
-   recovery objectives, and restore drills must be decided before production.
+   **Disposition: Out of scope for this non-production demo.** No app-managed
+   backup/restore service or restore drill is planned. Active-data deletion,
+   third-party retention disclosures, and source-term cleanup remain required.
 
 7. **MEDIUM — Readiness and operational alerts lacked actionable signals.**  
    **Evidence:** `06-guardrails-and-reliability.md` observability and
@@ -126,7 +125,7 @@ independently and read-only.
    **Disposition: Addressed at the design level.** Separate app liveness from
    DB/catalog readiness; monitor oldest pending job, lease reclaim/retry
    exhaustion, import/promotion failures, provider errors/429s, and worker
-   progress. Numerical SLOs remain open.
+   progress. Production SLOs are out of scope; demo request/cost limits remain.
 
 8. **LOW — Test configuration could target the wrong database.**  
    **Evidence:** `08-docker-runtime.md` test service.  
@@ -180,11 +179,12 @@ independently and read-only.
    offline from approved local/cache inputs. A separate refresh mode previews
    expected calls and requires explicit operator confirmation.
 
-7. **LOW — Snapshots, overlays, jobs, web cache, and backups can accumulate.**  
+7. **LOW — Snapshots, overlays, jobs, and web cache can accumulate.**
    **Evidence:** `06-guardrails-and-reliability.md` retention and
    `09-open-decisions.md`.  
-   **Disposition: Deferred to production retention policy.** Cleanup scope is
-   now listed; retention periods must be set before production.
+   **Disposition: Demo cleanup remains open.** Cleanup is still required for
+   superseded snapshots, terminal jobs, and permitted web-cache entries;
+   production backup retention is out of scope.
 
 8. **LOW — Worker/container cost cannot yet be sized.**  
    **Evidence:** `08-docker-runtime.md` worker role.  
@@ -229,9 +229,10 @@ not add a second database, queue, or cache service.
 
 ## Remaining approval gates
 
-- Provider/stack selection and provider terms/pricing.
-- Exact per-provider cost limits, numeric request caps, and production workload
-  targets.
+- UI framework and external provider selection/terms/pricing; the shared
+  runtime is approved.
+- Exact per-provider cost limits and demo request caps. Production workload
+  targets are out of scope.
 - Calibrated ingredient-mapping approval/alias rules and plausible quantity
   bounds; the strict hard-match baseline itself is owner-approved.
 - Reconciliation of the current cache/export mismatch and disposition of
@@ -239,7 +240,7 @@ not add a second database, queue, or cache service.
 - Source-dataset redistribution terms and web-cache permission/retention.
 - Exact UI/CLI for mapping review, snapshot promotion, and background-job
   status; proposed local flow is documented.
-- Production backup/recovery objectives and retention periods.
+- Demo data cleanup periods and any provider/source retention disclosures.
 
 No application code, tests, Docker files, API requests, or data modifications
 were made as part of this review.

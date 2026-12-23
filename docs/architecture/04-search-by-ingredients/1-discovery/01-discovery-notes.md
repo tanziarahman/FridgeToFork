@@ -53,7 +53,11 @@ source for the image, so it remains to be redrawn or replaced during design.
   cuisine eligibility/count threshold. Feature 4 must not invent these rules.
 - Feature 3 owns preference capture/application; Feature 6 owns result
   presentation.
-- Exact input limits, supported cuisine list/version contract, UI copy, and
-  test paths depend on the approved Feature 8 contract and project stack.
-- Review the replacement flow diagram and complete the numbered design,
-  decisions, and build-plan documents before implementation.
+- Exact input limits depend on Feature 2; supported cuisine/version and role
+  contracts depend on Feature 8/9. UI copy remains with Feature 2/6. Gate 0
+  runtime and Python test layout are approved.
+- Review the Mermaid workflow in `2-design/05-workflow.md` as the current
+  behavior source. The existing PNG remains stale and should be replaced only
+  if a maintained image is needed.
+- Review and approve the draft design and numbered build plan before
+  implementation.

@@ -221,5 +221,5 @@ pending.
 - Approve request ceilings, per-account/global limits, provider caps, usage
   metrics, and cost alerts before implementation/provider enablement.
 - Decide draft recovery after reload and whether switching paths clears cuisine.
-- Feature 2 design approval and project stack approval remain required before
-  implementation.
+- Feature 2 design approval and the remaining product/contract decisions remain
+  required before implementation; Gate 0 runtime is already approved.

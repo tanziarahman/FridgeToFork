@@ -1,51 +1,34 @@
-# Slice 1 — Docker Walking Skeleton
+# Slice 1 — Add Feature 8 Package to Shared App
 
-**Risk:** Medium — verifies the shared development/runtime path before touching recipe data.
+**Risk:** Low — establish the Feature 8 package boundary in the existing
+Python app without adding runtime infrastructure.
 
-**Depends on:** Gate 0 in [the roadmap](00-roadmap.md). Reuse Feature 1's
-Docker foundation if it already exists; do not duplicate its `Dockerfile`,
-Compose stack, database service, or Makefile.
+**Depends on:** Closed Gate 0 in [the roadmap](00-roadmap.md). Feature 1's
+Docker foundation exists and is the only shared app/database/test stack.
 
 ## Behavior
 
-A clean checkout starts the minimal shared app and database in Docker, returns
-a basic health result, and passes one app-level smoke test in a test
-container. If Feature 1's walking skeleton is already implemented, this slice
-adds only a tiny Feature 8 module registration/health smoke test to prove the
-feature can be wired into it.
+Feature 8 has an importable package under the shared application source root.
+Importing it requires no provider credentials and has no data or network side
+effects. The existing Docker health/test commands continue to pass.
 
 ## Files it may touch
 
-- If no shared skeleton exists: root `Dockerfile`, `compose.yaml`,
-  `.dockerignore`, `.env.example`, and `Makefile`.
-- Minimal application entry point and health/readiness module under the
-  source layout chosen in Gate 0.
-- One smoke-test module under the test layout chosen in Gate 0.
-- Feature 8 module registration/wiring only; no recipe tables or provider
-  integration in this slice.
-- `docs/architecture/08-recipe-data-preparation/README.md` for exact local
-  run instructions once the stack is approved.
+- `src/fridge_to_fork/recipe_data/__init__.py`
+- `tests/recipe_data/test_package.py`
+- No changes to root `Dockerfile`, `compose.yaml`, Makefile, or shared health
+  endpoints unless an independently approved correction is required.
 
-Exact application/test filenames and extensions are frozen in Gate 0; do not
-invent them before stack selection.
+Use the approved Python 3.12/FastAPI layout and existing Docker test profile.
 
 ## Tests — errors first
 
-1. Missing required configuration fails startup clearly and does not print
-   secret values.
-2. With valid configuration and a healthy database, the minimal app health
-   endpoint responds successfully. This is the one required passing
-   application smoke test.
-3. Clean Docker build and test target run without host-only dependencies.
+1. Feature 8 imports without requiring provider credentials or mutating data.
+2. Existing app liveness/readiness behavior remains unchanged.
+3. Existing Docker test profile runs with the isolated test database.
 
 ## Done checklist
 
-- [ ] Gate 0 is recorded.
-- [ ] Shared app/database services have health checks and correct startup
-  dependencies.
-- [ ] Test data is isolated from any persistent development dataset.
-- [ ] Secrets and local data are excluded from images.
-- [ ] `make up`/`make test` are defined only after stack selection and succeed
-  in Docker.
-- [ ] If Feature 1 already supplied the skeleton, no duplicate root runtime
-  files were created.
+- [x] Gate 0 is reused; no Feature 8 runtime is introduced.
+- [x] Feature 8 package imports without provider credentials or side effects.
+- [x] `make test` succeeds in Docker without live providers.

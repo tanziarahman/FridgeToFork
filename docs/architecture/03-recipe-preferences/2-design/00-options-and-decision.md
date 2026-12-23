@@ -26,15 +26,16 @@ recommended and selected
 
 Feature 3 defines the typed preference contract, validation, merge/update
 semantics, and no-match relaxation behavior. Feature 1 persists preferences
-with the conversation and orchestrates the flow. Feature 8 applies the strict
-filters and soft ranking to its authoritative recipe and quality data, returning
-explicit match, unavailable, estimated, and unverified statuses.
+with the conversation and orchestrates the flow. Feature 8 applies strict
+filters to its authoritative recipe and quality data and returns explicit
+candidate evidence, including eligible soft-goal data. Features 4/5 apply that
+evidence only after their primary ingredient-fit/dish-relevance ordering.
 
 - **Benefits:** Preserves the existing ownership boundaries and keeps
   data-quality decisions next to the recipe data they evaluate.
 - **Costs:** Requires a reviewed, shared contract between Features 1, 3, 4, 5,
-  6, and 8. Feature 8's current draft web-fallback behavior must be reconciled
-  with Feature 3's confirmed no-preference-only-fallback rule.
+  6, and 8. Feature 8's documents must reflect the resolved rule that a
+  preference-only miss does not trigger web fallback.
 - **Deployment:** Logical modules in the existing application; no new service
   or container.
 

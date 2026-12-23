@@ -17,7 +17,9 @@ worker, queue, or cache container.
   `get_essential_optional` tool returns saved labels only — it never calls a
   model.
 
-The application stack and provider are not selected; diagrams are logical.
+Feature 1 Gate 0 has approved Python 3.12, FastAPI/Uvicorn, PostgreSQL 16,
+pytest, and the shared Docker runtime. The optional classifier provider remains
+open; diagrams are logical.
 
 ## Logical components
 

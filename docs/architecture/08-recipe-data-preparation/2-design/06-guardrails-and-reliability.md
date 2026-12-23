@@ -149,13 +149,13 @@
   promotion action records the approved snapshot version; an import never
   auto-promotes. The review flow also approves/rejects ingredient mappings;
   unreviewed candidates remain excluded from hard nutrition matching.
-- **Backups:** data snapshots and application DB backups need a documented
-  retention/restore policy consistent with Feature 1 account deletion. A
-  restore must include the active pointer, compatible overlays, manifests,
-  and job state (or safely requeue in-flight jobs); test restoration before
-  production.
-- **Retention:** define cleanup for superseded snapshots, overlays, terminal
-  jobs, permitted web-cache entries, and backups before production operation.
+- **Backups:** production backup/restore infrastructure and restore drills are
+  out of scope for this non-production demo. Do not promise backup expiry that
+  the demo does not provide; preserve Feature 1's active-data deletion and
+  third-party privacy/retention safeguards.
+- **Retention:** define demo cleanup for superseded snapshots, overlays,
+  terminal jobs, and permitted web-cache entries. Retain/delete web content
+  according to the source terms even in the demo.
 
 ## Failure matrix
 
@@ -170,4 +170,5 @@
 | Database failure during import/promotion | Roll back staging or leave it inactive; keep last approved snapshot active. |
 | Worker interruption | Resume idempotently from persisted job state without duplicate lookups or partial output. |
 
-No latency, availability, or concurrent-user SLO has been approved.
+Production latency, availability, and concurrent-user SLOs are out of scope.
+Demo request limits and provider-cost caps remain required.

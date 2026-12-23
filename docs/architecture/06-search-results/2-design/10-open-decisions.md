@@ -18,6 +18,7 @@ are proposals, not decisions.
 - F6-D11 is resolved: transient web details use a short-lived reference only
   when source terms permit; no durable result cache is added.
 - Define how pending/unknown source operations are reconciled (F6-D13/F6-D14).
-- Finalize Feature 4/5 candidate contracts and project stack.
+- Finalize Feature 4/5 candidate contracts and reuse the approved Gate 0
+  runtime.
 - Review the provisional build plan; design/plan approval is required before
   implementation.

@@ -218,11 +218,13 @@ erDiagram
 3. Missing values are represented as missing/unknown, never silently
    converted into a claim of zero nutrient content.
 4. Hard nutrition matching requires a passed strict quality gate:
-   positive/valid servings; known quantities for every ingredient line
-   relevant to the requested nutrient; no assumed/default-density/missing/
-   unparsed quantities; an approved USDA mapping with the requested nutrient
-   present; and no unresolved recipe review flags. A score or
-   `calories_complete` alone is insufficient.
+    positive/valid servings; known quantities for every ingredient line
+    relevant to the requested nutrient; no assumed/default-density/missing/
+    unparsed quantities; an approved USDA mapping with the requested nutrient
+    present; and no unresolved recipe review flags. A score or
+    `calories_complete` alone is insufficient. Calculated-but-estimated
+    calories never satisfy a strict calorie limit (F3-D23), even when other
+    quality checks pass.
 5. Main/optional roles are saved once per recipe version, with uncertain
    classifications visible for review.
 6. User-provided ingredient matches are based on canonical names/aliases but

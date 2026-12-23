@@ -9,7 +9,8 @@ recipe collection and USDA FoodData Central. It covers:
 - ingredient-line parsing, gram estimates, and status/provenance;
 - ingredient-level USDA nutrition lookup/cache and recipe-level aggregates;
 - one-time main/optional ingredient classification with uncertainty review;
-- local recipe, main-ingredient, and requested-nutrition search;
+- authoritative recipe/cuisine/preference filtering and data reads for the
+  dish-name and ingredient-search features;
 - background enrichment for missing nutrition;
 - web fallback and optional web-recipe caching.
 
@@ -23,8 +24,9 @@ preparation, catalog/nutrition query modules, quality gates, and enrichment
 processing inside that existing application boundary; it is not a second UI or
 API service.
 
-The system stack, database engine, UI framework, search provider, and
-classifier/LLM provider are not selected. The diagrams are logical.
+Feature 1 Gate 0 approved Python 3.12, FastAPI/Uvicorn, PostgreSQL 16, pytest,
+and the shared Docker runtime. The diagrams remain logical. The UI framework,
+identity/search providers, and optional classifier/model provider remain open.
 
 ## Logical components
 
@@ -33,8 +35,16 @@ classifier/LLM provider are not selected. The diagrams are logical.
   calls Feature 8 modules with structured intent and the active conversation
   boundary.
 - **Feature 8 catalog/query module:** queries the active immutable snapshot,
-  approved enrichment overlays, and ingredient/main-role data; applies
-  deterministic matching, filters, and ranking.
+  approved enrichment overlays, and ingredient/role data; resolves user
+  ingredient terms; applies cuisine and strict preference eligibility; returns
+  candidate records and preference/data-quality evidence, including eligible
+  soft-goal evidence through Feature 4's
+  `Feature8CatalogPort.query_ingredient_candidates` contract. It does not
+  compare the user's ingredient list with recipe roles or rank ingredient fit.
+- **Feature 4 ingredient-search module:** compares Feature 8's recognized user
+  ingredients with saved essential/optional recipe roles, ranks full/partial
+  matches, and returns missing-essential details to Feature 6. The typed
+  request/result contract is owned by Feature 4 and implemented by Feature 8.
 - **Nutrition quality gate:** decides whether a recipe may count toward a hard
   numeric target. Existing `calories_complete` alone is insufficient.
 - **Data-preparation job:** creates an `ImportRun`, imports CSV inputs into
@@ -81,32 +91,39 @@ flowchart LR
     Classifier[Optional classifier if selected] --> Prep
 ```
 
-Feature 1's app searches through Feature 8's catalog modules using the active
-snapshot pointer. Each request pins one snapshot version for all reads. Only
-an explicit nutrition request may enqueue missing-data enrichment. The worker
-writes an approved versioned overlay tied to that snapshot; it does not mutate
-the base snapshot or hold the user's request open. Promotion and rollback
-atomically change the active pointer; overlays are applied only to the exact
-snapshot version they reference.
+Feature 1 dispatches ingredient requests to Feature 4 and dish requests to
+Feature 5. Both query Feature 8's catalogue modules using the active snapshot
+pointer. Each request pins one snapshot version for all reads. Feature 8
+resolves ingredient terms and applies cuisine/preference eligibility; Feature
+4 compares ingredient roles and ranks ingredient fit, while Feature 5 ranks
+dish relevance. Only an explicit nutrition request may enqueue missing-data
+enrichment. The worker writes an approved versioned overlay tied to that
+snapshot; it does not mutate the base snapshot or hold the user's request open.
+Promotion and rollback atomically change the active pointer; overlays are
+applied only to the exact snapshot version they reference.
 
 ## Query and fallback flow
 
 ```mermaid
 flowchart TD
-    A[Free-form prompt] --> B{Intent clear?}
+    A[Typed or free-form request] --> B{Intent clear?}
     B -->|No| C[Ask a clarification]
-    B -->|Yes| D[Parse dish, available main ingredients, and requested constraints]
-    D --> E[Find local candidates and classify full/partial matches]
+    B -->|Yes| D[Select dish or ingredient search path]
+    D --> E[Feature 8 resolves terms and applies cuisine/preferences]
     E --> F{Nutrition requested?}
-    F -->|No| G{Local candidate meets recipe/ingredient request?}
     F -->|Yes| H[Apply strict nutrition quality gate and hard constraints]
-    H --> I{Reliable local candidate meets constraints?}
-    I -->|Yes| J[Rank: hard limits, full main-ingredient matches, soft goals]
-    I -->|No| K[Keep local candidates as disclosed near-misses]
-    G -->|Yes| J
-    G -->|No| K
-    K --> L[Queue missing-nutrition enrichment when eligible]
-    K --> W
+    F -->|No| G[Return eligible local candidates and evidence]
+    H --> G
+    G --> I{Search path?}
+    I -->|Ingredients| J[Feature 4 compares roles and ranks ingredient fit]
+    I -->|Dish name| K{Plausible local dish candidate?}
+    K -->|Yes| L[Feature 5 ranks local dish candidates]
+    K -->|No| W[Feature 5 may use approved web fallback]
+    J --> M[Return local candidates and any unmet criteria]
+    L --> M
+    G --> N{Eligible nutrition missing and explicitly requested?}
+    N -->|Yes| O[Queue bounded enrichment for future requests]
+    N -->|No| M
     W --> X{Recipe fields sufficiently extracted?}
     X -->|No| Y[Keep local near-misses or report no reliable match]
     X -->|Yes| Z[Label From the web; check cache permission]
@@ -115,7 +132,7 @@ flowchart TD
     AA -->|Yes| AC{Ingredient data pass quality gate?}
     AC -->|Yes| AD[Calculate and label nutrition as estimated]
     AC -->|No| AE[Mark nutrition unverified; do not claim a match]
-    J --> R[Show ranked candidates and any unmet criteria]
+    M --> R[Show ranked candidates and any unmet criteria]
     Y --> R
     AB --> R
     AD --> R
@@ -127,7 +144,15 @@ show the closest candidate only as a disclosed near-miss and state which limit
 it misses. Qualitative goals such as “high protein” are soft ranking signals
 and show the estimated values. Recipe-match plausibility and nutrition
 eligibility are separate: an incomplete nutrition record does not erase an
-otherwise plausible local recipe candidate.
+otherwise plausible local recipe candidate. A preference-only miss never
+triggers web fallback; Feature 5 may use fallback only when no plausible local
+dish candidate exists. Feature 4's ingredient path is always local-only.
+
+Feature 4 compares a user's ingredients with the prepared roles and orders
+full/partial ingredient matches. Feature 8 supplies canonicalized user terms,
+snapshot-bound recipe/role data, cuisine eligibility, and preference evidence.
+Feature 4 may use eligible soft-goal evidence only after the owner-defined
+ingredient-fit dimensions; it does not recalculate that evidence.
 
 ## Data-preparation flow
 
@@ -166,7 +191,8 @@ volume. Promotion is a separate manual action, not an automatic side effect of
 import. Proposed operator flow: inspect the report with
 `data-prep review --snapshot <version>`, then explicitly approve using
 `data-prep promote --snapshot <version>`. These are logical command names; the
-executable and exact flags follow the selected stack. `ImportRun` records
+executable and exact flags follow the approved shared runtime conventions.
+`ImportRun` records
 `building`, `validated`, `approved`, `promoted`, or `rejected` state plus
 input hashes and expected/accepted/rejected row counts. Promotion requires a
 completed run whose manifest and validation report agree.

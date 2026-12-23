@@ -156,14 +156,21 @@ web candidate meets a constraint it cannot verify.
 **Reason:** This keeps Feature 5's initial scope focused and avoids unsupported
 filter claims.
 
-**Owner answer:** Pending with Feature 3.
+**Owner answer:** Feature 8 applies preferences to local recipe data and returns
+per-candidate evidence; Feature 5 passes that evidence through unchanged. Web
+fallback is allowed only when no plausible local dish candidate exists, not
+because a local candidate fails a strict preference. Web candidates with
+unknown/estimated evidence do not satisfy strict filters.
 
-**Owner reason:** Pending.
+**Owner reason:** F3-D11, F3-D18, and F3-D23 define the behavior and evidence
+ownership.
 
-### F5-D10 — Stack and Docker runtime
+**Date:** 2026-12-23.
 
-**Question:** Which language, UI/application framework, database, test runner,
-images, ports, and test commands are used?
+### F5-D10 — Shared runtime and Docker
+
+**Question:** Which approved runtime, database, test runner, images, ports, and
+Docker commands should this feature reuse?
 
 **Recommended answer:** Inherit the project/Feature 1 stack and runtime; add no
 Feature 5-specific containers.
@@ -171,9 +178,14 @@ Feature 5-specific containers.
 **Reason:** The modular-monolith direction and shared runtime are already
 approved at the architecture level.
 
-**Owner answer:** Pending in the project-level stack decision.
+**Owner answer:** Reuse the approved Feature 1 Gate 0 runtime: Python 3.12,
+FastAPI/Uvicorn, PostgreSQL 16, pytest, and the shared Docker services. The UI
+framework and Feature 5 web provider remain open.
 
-**Owner reason:** Pending.
+**Owner reason:** Gate 0 is approved; Feature 5 must not introduce a separate
+stack or runtime.
+
+**Date:** 2026-12-23.
 
 ### F5-D11 — Ambiguous provider completion
 
@@ -225,10 +237,12 @@ than “no match” when exhausted.
 ## Open items at this planning checkpoint
 
 - Owner answers remain pending for **F5-D01–F5-D06** and **F5-D11–F5-D13**;
-  D07–D10 are dependencies on Features 6, 1/2, 3, and the project stack.
+  D07–D08 and D12–D13 remain dependencies on Features 6, 1/2, and 8.
+- F5-D09 preference ownership/fallback behavior and F5-D10 shared runtime are
+  resolved; the web provider and its terms remain open.
 - Feature 8's fuzzy threshold, provider selection, cache rules, and budget
   decisions remain dependencies.
-- Feature 1/8/6 typed contracts, Feature 3 preference integration, and
+- Feature 1/8/6 typed contracts and
   conversation persistence remain open.
-- Feature 5 design approval and project stack approval are still required
+- Feature 5 design approval and provider decisions are still required
   before implementation.

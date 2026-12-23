@@ -34,6 +34,7 @@ framework commitment, or new container is introduced.
 
 ## Approval gate
 
-Review the design and build plan and settle the shared runtime and tool
-contract gates before writing application code or tests. Follow the project
+Review the design and build plan and settle the Feature 1 context and per-tool
+contract gates before writing application code or tests. Reuse Feature 1's
+approved runtime. Follow the project
 Build Playbook and the Docker-first, test-first workflow after approval.

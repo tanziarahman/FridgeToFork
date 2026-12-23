@@ -1,14 +1,14 @@
 # Implementation Roadmap
 
-This is a design-level sequence, not an approved slice plan. Exact files,
-commands, and implementation slices belong in the feature's `4-build/` plan
-after design review and project stack selection.
+This is a design-level sequence, not an approved slice plan. Exact files and
+implementation slices belong in the feature's `4-build/` plan after design
+review. Reuse the already-approved shared runtime and Docker commands.
 
 ## Dependencies
 
 ```mermaid
 flowchart LR
-    A[Approve Feature 3 semantics and open decisions] --> B[Select/reuse Feature 1 stack and Docker runtime]
+    A[Approve Feature 3 semantics and open decisions] --> B[Reuse approved Feature 1 runtime]
     B --> C[Freeze Feature 1/3 preference persistence and update contract]
     C --> D[Freeze Feature 3/8 search and quality contract]
     D --> E[Integrate Feature 4 and Feature 5 search requests]
@@ -21,9 +21,9 @@ flowchart LR
 1. **Close design gates:** resolve the remaining diet-evidence, nutrition
    status, cross-feature contract, lifecycle, request-limit, and Feature 8
    fallback decisions.
-2. **Reuse the shared runtime:** select the stack and test runner; verify or
-   establish Feature 1's Docker app/database/test foundation. Do not duplicate
-   root Docker files.
+2. **Reuse the shared runtime:** verify Feature 1's existing Docker
+   app/database/test foundation and commands. Do not duplicate root Docker
+   files.
 3. **Establish preference state and contract:** define typed values, partial
    update/per-field clear behavior, conversation ownership, atomic persistence,
    and revision checks.

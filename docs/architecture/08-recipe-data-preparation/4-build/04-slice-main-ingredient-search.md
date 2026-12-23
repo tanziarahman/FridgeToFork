@@ -1,59 +1,61 @@
-# Slice 4 — Main-Ingredient Search
+# Slice 4 — Feature 4 Catalogue Provider
 
-**Risk:** High — ingredient normalization and main/optional classification
-determine whether recommendations actually use what the user has.
+**Risk:** High — stale or uncertain canonical/role data could make Feature 4
+present an unsupported match.
 
-**Depends on:** Slice 2 and Gate 2. Can run in parallel with Slice 3 after
-Slice 2 freezes the shared recipe-candidate contract; keep search modules and
-UI components in disjoint files.
+**Depends on:** Slice 2, Gate 2, and Feature 4 Slice 1. The Feature 4 typed
+contract is defined at
+`src/fridge_to_fork/ingredient_search/contracts.py`; Feature 8 implements its
+provider port.
 
 ## Behavior
 
-A user lists available ingredients. The app canonicalizes them using
-approved aliases and finds recipes where all listed ingredients are
-classified as main ingredients. Those full matches rank first. If there are
-too few, the app may show labeled partial matches and identify which requested
-ingredients are used, missing, or only optional. Ingredient roles are
-classified once per recipe/version and saved; uncertain classifications are
-not treated as confirmed main ingredients.
+Implement `Feature8CatalogPort.query_ingredient_candidates(query)` against
+Feature 4's `IngredientCatalogQuery` and `CatalogResponse`.
+
+The provider resolves raw ingredient names, validates cuisine/snapshot context,
+applies strict preference eligibility, and returns snapshot-bound candidates,
+recognized/unrecognized terms, role review states, preference evidence, and
+provenance. A no-match reason distinguishes cuisine from strict-preference
+exclusion; operational failure is `UNAVAILABLE`, not an empty success.
+
+Role values are `ESSENTIAL`/`OPTIONAL`; review state is `approved`,
+`pending_review`, or `rejected`. Only approved labels may support confirmed
+matches. Pending, rejected, absent, or unclear roles remain uncertain. Feature
+8 does not compare the user's list with recipe roles or rank ingredient fit;
+Feature 4 owns those behaviors.
 
 ## Files it may touch
 
-- One-time ingredient-role classifier/review module under
-  `src/recipe_data/ingredient_roles/`.
-- Role persistence migration/repository under the selected data layout.
-- Ingredient normalization/alias module under
-  `src/catalog/ingredient-normalization/`.
-- Ingredient-search query and result assembler under
-  `src/catalog/ingredient-search/`.
-- Separate ingredient-search UI component/route.
-- Unit, catalog-integration, and browser tests under
-  `tests/catalog/ingredient-search/` and `tests/recipe_data/ingredient_roles/`.
+- `src/fridge_to_fork/recipe_data/ingredient_catalog.py` — provider for
+  Feature 4's `Feature8CatalogPort`.
+- `tests/recipe_data/test_ingredient_catalog.py` — provider and contract tests.
+- Import the types from Feature 4's contract; do not duplicate them or expose
+  persistence rows.
 
-Exact physical filenames/extensions follow Gate 0. This slice must not change
-the shared candidate contract without coordination with Slice 3.
+The package paths above are proposed for the approved Python layout. Any
+contract change must be coordinated with Feature 4 before implementation.
 
 ## Tests — errors first
 
-1. Empty input, malformed ingredient tokens, and unsupported/ambiguous aliases
-   return a clarification or safe no-match result.
-2. A recipe with an uncertain main/optional classification is not treated as
-   a confirmed full main-ingredient match.
-3. If no full matches exist, partial matches are explicitly labeled and show
-   which requested main ingredients are not covered.
-4. An ingredient classified only as optional does not satisfy a main-
-   ingredient constraint.
-5. A user input whose normalized ingredients all match a recipe's approved
-   main roles returns that recipe ahead of partial matches.
+1. A selected cuisine without the same snapshot version returns a validation
+   or stale outcome; the provider never silently uses a different snapshot.
+2. Recognized canonical terms and unrecognized raw terms remain separate.
+3. Missing, pending, or rejected role labels do not become approved.
+4. Preference evidence, snapshot version, and provenance survive the response
+   mapping unchanged.
+5. A strict-preference miss and a cuisine no-match return distinct reasons.
+6. Database/catalogue failure returns `UNAVAILABLE`, not `NO_MATCH`.
+7. Feature 8 returns candidate records/roles but does not compute ingredient
+   match status or ingredient-fit rank.
 
 ## Done checklist
 
-- [ ] Gate 2 is recorded.
-- [ ] Classification is stored once per recipe/version with method,
-  confidence, and review state.
-- [ ] Uncertain labels do not silently become main-ingredient matches.
-- [ ] Alias normalization retains the raw user/source terms for explanation.
-- [ ] Results distinguish full matches from partial matches.
-- [ ] This slice touches no dish-search files owned by Slice 3 unless the
-  shared interface change is reviewed.
+- [ ] Gate 2 is approved by Features 8/9; only approved role labels support
+  confirmed matching.
+- [ ] Provider responses validate as the Feature 4 `CatalogResponse`.
+- [ ] Canonical resolution, unknown terms, cuisine, preference evidence, and
+  snapshot status are explicit.
+- [ ] Feature 4 remains the only owner of ingredient comparison and ranking.
+- [ ] No ingredient-search UI, duplicate ranker, or new service is added.
 

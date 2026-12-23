@@ -14,9 +14,9 @@ the modular monolith. Feature 10 owns the tool registry, call/result
 contracts, error taxonomy, chain sequences, and model boundary. Features 3–9
 implement each tool. No agent service, framework, or container is added.
 
-**Tech stack:** Not selected. Reuse Feature 1's stack/Docker runtime and its
-LLM/web settings; do not assume a language, framework, agent library,
-provider, test runner, image, port, or command.
+**Tech stack:** Reuse Feature 1 Gate 0's approved Python 3.12, FastAPI/Uvicorn,
+PostgreSQL 16, pytest, and Docker runtime. Agent framework, LLM provider, and
+web-provider settings remain open.
 
 **Spec:** [Feature 10 design](../2-design/README.md), especially the
 [tool registry](../2-design/02-system-architecture.md),
@@ -30,10 +30,9 @@ replaced with demo gates below. This roadmap is not implementation approval.
 
 ## Shared file-path contract
 
-Paths under `src/` and `tests/` are logical boundaries only. Gate 0 freezes
-exact filenames, extensions, and test commands after Feature 1's stack is
-selected. Slice 1 verifies/reuses the shared foundation rather than
-duplicating root Docker files.
+Paths under `src/` and `tests/` are logical boundaries only. Gate 0 approves
+the runtime and Docker test commands; feature module paths remain to be agreed.
+Reuse the shared foundation rather than duplicating root Docker files.
 
 ## Global constraints
 
@@ -56,7 +55,7 @@ duplicating root Docker files.
 
 | Gate | Needed before | Required outcome |
 |---|---|---|
-| **Gate 0 — Shared runtime** | Slice 1 | Approve/reuse Feature 1 stack, Docker foundation, test runner, exact paths, and commands (F10-D01). |
+| **Gate 0 — Shared runtime** | All slices | Closed: reuse Feature 1's approved runtime, Docker foundation, test runner, and commands (F10-D01). |
 | **Gate 1 — Tool contracts** | Slice 2 | Freeze per-tool arguments/results and the error taxonomy with Features 3–9 owners (F10-D02/F10-D06). |
 | **Gate 2 — Context and envelope** | Slice 3 | Confirm bounded conversation context, generation/idempotency handling, and phrasing-only model use with Feature 1 (F10-D03/F10-D05). |
 | **Gate 3 — Demo providers** | Slice 5 | Live LLM/web keys wired server-side or fakes retained. No production provider gate (F10-D07). |
@@ -65,7 +64,7 @@ duplicating root Docker files.
 
 | # | Slice | Visible result | Depends on | Risk |
 |---|---|---|---|---|
-| 1 | [Docker walking skeleton](01-slice-docker-walking-skeleton.md) | Shared app starts in Docker; one smoke test passes. | Gate 0 | Medium: shared runtime. |
+| 1 | [Verify shared runtime](01-slice-docker-walking-skeleton.md) | Feature 10 is wired into the shared app/test profile without adding runtime services. | Closed Gate 0 | Low: no duplicate foundation. |
 | 2 | [Tool registry and deterministic dispatch](02-slice-tool-registry-and-dispatch.md) | Typed submission dispatches a validated fake-tool call and renders typed outcomes. | Slice 1; Gate 1 | High: contract shape travellers all features. |
 | 3 | [Model interpretation and phrasing](03-slice-model-interpretation-and-phrasing.md) | Free-form request becomes a validated intent (or clarification); explanations use only tool fields. | Slice 2; Gate 2 | High: invented facts/links. |
 | 4 | [Two-chain wiring to real tools](04-slice-two-chain-wiring.md) | Both chains run end-to-end through owning-feature adapters, incl. reruns and the one fallback trigger. | Slice 3; Gates 1–2 | Medium-high: cross-feature drift. |
@@ -81,8 +80,7 @@ design; adapter wiring inside Slice 4 follows already-frozen contracts.
 
 - Each slice: failure tests first, confirm the expected failure, implement the
   smallest behaviour, rerun focused tests, then the full Docker suite.
-- Slice 1 establishes the actual focused/full test commands; until Gate 0 none
-  is assumed.
+- Reuse the focused/full Docker commands recorded in Feature 1 Gate 0.
 - Use a disposable test database and fake LLM/tools; never live keys in
   routine tests.
 - Assert call counts: zero model parses for typed paths, zero classifier calls
@@ -104,6 +102,6 @@ scope.
 
 ## Open items at this planning checkpoint
 
-- Approve the design and this plan; close Gate 0 (shared stack).
+- Approve the design and this plan; close Gate 1/2 contracts.
 - Freeze Gate 1 contracts with Features 3–9; confirm Gate 2 with Feature 1.
 - Decide at Slice 5 whether to wire a live model or retain fakes for the demo.

@@ -14,8 +14,9 @@ orchestration. Feature 8 owns local catalogue queries, web-recipe validation,
 and permitted persistence. Feature 6 owns result presentation. Feature 5
 introduces no separate agent, service, database, worker, or provider integration.
 
-**Tech stack:** Not selected. Reuse Feature 1's approved stack and Docker
-runtime; do not assume languages, frameworks, images, ports, or commands.
+**Tech stack:** Reuse the approved Feature 1 Gate 0 runtime: Python 3.12,
+FastAPI/Uvicorn, PostgreSQL 16, pytest, and the shared Docker services. The UI
+framework and web provider remain open.
 
 **Spec:** [Feature 5 design](../2-design/README.md), especially the
 [system architecture](../2-design/02-system-architecture.md),
@@ -25,19 +26,19 @@ runtime; do not assume languages, frameworks, images, ports, or commands.
 [testing strategy](../2-design/07-testing-strategy.md), and
 [owner decisions](../3-decisions/02-owner-decisions.md).
 
-**Plan status:** Draft for owner review. The design and stack are not yet
-approved for implementation. Provider, cache, match-threshold, and reliability
-decisions remain open.
+**Plan status:** Draft for owner review. The design is not approved for
+implementation. Provider, cache, match-threshold, and reliability decisions
+remain open; Gate 0 runtime is closed.
 
 ## Shared file-path contract
 
-Paths under `src/` and `tests/` are logical file boundaries only. Gate 0 freezes
-exact filenames, extensions, framework conventions, and test commands after
-the stack is selected. Do not invent stack-specific paths to fill these gaps.
+Paths under `src/` and `tests/` are logical file boundaries only. Gate 0
+approves the Python runtime and Docker test commands; feature module paths and
+the UI framework remain to be agreed. Do not duplicate root runtime files.
 
-The root Docker files in Slice 1 belong to the shared Feature 1 foundation.
-Create them once. If Feature 1's walking skeleton exists by execution time,
-verify and reuse it rather than duplicating or replacing it.
+The root Docker files belong to the shared Feature 1 foundation and are
+already present. Reuse the shared app/database/test profile; do not recreate
+or modify it as part of Feature 5.
 
 ## Global constraints
 
@@ -66,7 +67,7 @@ verify and reuse it rather than duplicating or replacing it.
 
 | Gate | Needed before | Required outcome |
 |---|---|---|
-| **Gate 0 — Shared runtime** | Slice 1 | Resolve/reuse Feature 1 stack, Docker foundation, test runner, paths, and focused/full commands. |
+| **Gate 0 — Shared runtime** | All slices | Closed: reuse Feature 1's approved runtime, Docker foundation, test runner, and commands. |
 | **Gate 1 — Local match contract** | Slice 2 | Feature 8 evaluates local matching; owner approves the plausible-match threshold (F5-D01). |
 | **Gate 2 — Provider and rights** | Slice 3 | Select provider and settle quotas, terms, retention, display/cache permission, extraction bounds, and cache key/freshness (F5-D02–D04). |
 | **Gate 3 — Integration contract** | Slices 2–4 | Feature 1/8/6 agree on request, local-status, web-outcome, cache-status, and result contracts (F5-D05/F5-D07). |
@@ -77,7 +78,7 @@ verify and reuse it rather than duplicating or replacing it.
 
 | # | Slice | Visible result | Depends on | Risk |
 |---|---|---|---|---|
-| 1 | [Shared Docker walking skeleton](01-slice-docker-walking-skeleton.md) | Shared app starts in Docker and one health/smoke test passes. | Gate 0; shared Feature 1 foundation | Medium: establishes shared runtime |
+| 1 | [Reuse shared Docker foundation](01-slice-docker-walking-skeleton.md) | Feature 5 reuses the shared app/database/test profile; no runtime services are added. | Closed Gate 0 | Complete: shared foundation already implemented and verified |
 | 2 | [Local dish lookup](02-slice-local-dish-lookup.md) | A dish name returns local candidates or a distinct no-plausible-local-match state. | Slice 1, Gates 1 and 3 | Medium: fuzzy-match quality |
 | 3 | [Cache-first web fallback](03-slice-cache-first-web-fallback.md) | A local miss checks permitted cache, then invokes bounded web fallback and validates extraction. | Slice 2, Gates 2–4 | High: provider cost, rights, untrusted extraction |
 | 4 | [No-usable-result recovery](04-slice-no-usable-result-recovery.md) | Web no-results/failures lead to catalogue-backed suggestions or a clear no-reliable-result state. | Slices 2–3, Gates 3–5 | Medium-high: consistent status and retry behavior |
@@ -93,8 +94,8 @@ consumed by Slice 4. All slices reuse shared Feature 1/8/6 state and contracts.
 - Each slice writes the listed failure tests first, runs them to confirm the
   expected failure, implements the minimum behavior, reruns focused tests, then
   runs the full Docker suite.
-- Slice 1 establishes the actual Docker test service and focused/full test
-  commands. Until Gate 0, no application command is assumed.
+- Reuse the shared Docker test service and focused/full commands recorded in
+  Feature 1 Gate 0.
 - Use a disposable test database and fake identity, catalogue, cache, and web
   providers. Never use production credentials or live provider calls in routine
   tests.
@@ -131,5 +132,6 @@ before implementation. This roadmap is not implementation approval.
   and timeout/cache-write reconciliation.
 - Agree Feature 1/8/6 contracts, Feature 2 conversation persistence, Feature 3
   preference integration, and Feature 6 presentation behavior.
-- Confirm the stack and close the shared walking-skeleton gate.
+- Reuse the shared runtime; approve the open UI/provider choices that affect
+  Feature 5.
 - Implementation remains blocked until design and plan approval.

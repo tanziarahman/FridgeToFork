@@ -1,12 +1,13 @@
-# Slice 1 — Shared Docker Walking Skeleton
+# Slice 1 — Reuse Shared Docker Foundation
 
 > **Plan only.** This slice establishes or verifies the shared Feature 1
 > runtime. Do not create a second Feature 2 app/database stack.
 
 ## Goal
 
-Prove that the selected project stack can start the shared application in
-Docker, report readiness honestly, and pass one smoke test.
+This shared walking skeleton is already implemented and verified under Feature
+1 Gate 0. Feature 2 must reuse it; this slice does not recreate or modify the
+root runtime.
 
 ## Behavior
 
@@ -19,17 +20,13 @@ Docker, report readiness honestly, and pass one smoke test.
 
 ## Files it may touch
 
-Shared Feature 1 foundation only:
+No shared runtime files are expected to change in this completed prerequisite.
+Feature 2 behavior and UI files belong to the following slices. Any defect in
+the shared foundation requires a separately approved change.
 
-- Create/modify root `Dockerfile`, `compose.yaml`, `.dockerignore`,
-  `.env.example`, and `Makefile`.
-- Add the smallest stack-specific app entry/health endpoint under the
-  application source root.
-- Add one smoke test under the test root and a test service/profile in Compose.
-- Add only the minimum setup/run instructions needed for the shared skeleton.
-
-Exact source/test filenames, image tags, ports, and test command are selected at
-Gate 0. Feature 2-specific UI, search, and catalog files are out of scope here.
+Feature 1 Gate 0 records the approved Python paths, images, port, and test
+commands. Feature 2-specific UI, search, and catalogue files are out of scope
+here.
 
 ## Tests — errors first
 
@@ -40,20 +37,16 @@ Gate 0. Feature 2-specific UI, search, and catalog files are out of scope here.
 3. **Healthy startup:** with required services healthy, the app health check
    responds successfully and the Docker smoke test passes.
 
-The exact test names and commands are frozen at Gate 0.
+Gate 0 records the focused Docker pytest command and full `make test` command.
 
 ## Done checklist
 
-- [ ] Gate 0 choices and exact paths/commands are recorded.
-- [ ] Shared Docker files are created once or verified/reused from Feature 1.
-- [ ] App and database health checks distinguish readiness from liveness.
-- [ ] The test service uses disposable test data.
-- [ ] Error tests fail for the intended reason before implementation.
-- [ ] `make up` and `make test` work from a clean checkout in Docker.
+- [x] Gate 0 choices and the shared runtime are recorded.
+- [x] Shared Docker files, health checks, and test service exist in Feature 1.
+- [x] `make up` and `make test` were verified for the shared foundation.
 - [ ] No Feature 2 search behavior or provider is introduced.
 
 ## Open items before execution
 
-- Close Gate 0: stack, images, ports, exact health path, focused test command,
-  and whether Feature 1's shared skeleton already exists.
+- Gate 0 is closed; reuse Feature 1's shared foundation.
 - Design/plan approval is still required; this document authorizes no code.

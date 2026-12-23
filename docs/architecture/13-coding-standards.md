@@ -27,7 +27,9 @@ These are the initial, stack-neutral standards for FridgeToFork. Apply them when
 - Enable the strictest practical type-checking mode supported by the selected language and tooling.
 - Prefer precise types at boundaries and in shared interfaces.
 - Avoid untyped escape hatches and unsafe casts; when one is necessary, keep it narrow and document why.
-- Do not choose a language-specific type checker or configuration until the project stack is approved.
+- Python 3.12 is the approved runtime. Choose any language-specific type
+  checker/configuration when its implementation plan is approved; do not add
+  tooling ahead of that plan.
 
 ## Errors and failures
 

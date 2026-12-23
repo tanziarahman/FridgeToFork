@@ -49,8 +49,8 @@
 - Record redacted page-request, replay/coalescing, and failure counts through
   the existing observability boundary. Provider billed units and cost remain
   owned by Feature 5.
-- No latency, availability, or concurrent-user SLO is approved. Reuse project
-  targets from Feature 1.
+- Production latency, availability, and concurrent-user SLOs are out of scope.
+  Reuse demo request limits and provider-cost controls from Features 1/5/8.
 
 ## Failure matrix
 

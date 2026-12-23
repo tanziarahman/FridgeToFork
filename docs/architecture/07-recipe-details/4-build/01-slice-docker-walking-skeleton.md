@@ -1,24 +1,20 @@
-# Slice 1 — Docker Walking Skeleton
+# Slice 1 — Reuse Shared Docker Foundation
 
-**Risk:** Medium — verifies the shared runtime before detail behaviour.
+**Status:** Complete prerequisite. Feature 1 Gate 0 already established and
+verified the shared runtime; Feature 7 adds no separate Docker work.
 
-**Depends on:** Gate 0 in the [roadmap](00-roadmap.md). Reuse Feature 1's
-foundation if it exists; do not duplicate root Docker files or services.
+**Depends on:** Closed Gate 0 in the [roadmap](00-roadmap.md). Reuse Feature
+1's existing foundation; do not duplicate root Docker files or services.
 
 ## Behavior
 
-A clean checkout starts the minimal shared app and database in Docker, returns
-a health result, and passes one smoke test in the shared test profile. If
-Feature 1's skeleton already exists, this slice only verifies it and registers
-the Feature 7 detail module with a smoke test.
+The shared runtime has already been implemented and verified. The Feature 7
+detail module is introduced by its behavior slice, not by modifying the
+shared-health skeleton.
 
 ## Files it may touch
 
-- If no shared skeleton exists: shared root `Dockerfile`, `compose.yaml`,
-  `.dockerignore`, `.env.example`, `Makefile`, coordinated with Feature 1.
-- Minimal app entry point and health/readiness module (Gate 0 layout).
-- Feature 7 detail-module registration only; no detail page yet.
-- One smoke test under the Gate 0 test layout.
+- No shared runtime files are expected to change in this completed prerequisite.
 
 ## Tests — errors first
 
@@ -30,8 +26,6 @@ the Feature 7 detail module with a smoke test.
 
 ## Done checklist
 
-- [ ] Gate 0 recorded, including actual Docker/test commands.
-- [ ] Shared services have health checks and correct startup dependencies.
-- [ ] Test data isolated from development data.
-- [ ] Feature 7 module registered without duplicating the shared app.
-- [ ] Focused and full test commands pass inside Docker.
+- [x] Gate 0 and shared Docker commands are recorded.
+- [x] Shared services have health checks and isolated test data.
+- [x] No duplicate runtime is required for Feature 7.

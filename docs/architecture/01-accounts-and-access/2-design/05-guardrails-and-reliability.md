@@ -14,8 +14,9 @@
 - Saved chats are used for that user's history and context, not cross-user
   personalization. Whether external LLM providers may retain or train on
   submitted text is unresolved and must be addressed before launch.
-- Account deletion has no recovery window and makes account/chat data
-  unrecoverable in the product. Backup expiry is separate and must be disclosed.
+- Account deletion has no recovery window and removes active account/chat data.
+  The non-production demo has no app-managed backup/restore service; do not
+  promise one. Provider-side deletion/retention limits must be disclosed.
 - Only tool-returned, validated links may be shown. The LLM must not invent URLs.
 - Search and ranking are application-controlled; LLM output cannot override
   recipe filters or claim a result exists when the data layer returned none.
@@ -59,11 +60,12 @@
 - Account deletion across the app database and identity provider must be
   retryable while immediately preventing access. A partial failure must be
   visible to operators and must not create a recovery path for the user.
-- Maintain database backups and test restoration. Backup retention must be
-  reconciled with the promise that deleted accounts are not recoverable.
+- Production backup/restore infrastructure and restore drills are out of scope.
+  Preserve active-data deletion and disclose third-party provider retention.
 - Add health checks for local containers and structured, redacted logs for
   operational errors. Do not log full chat content or credentials by default.
-- No latency, availability, or concurrent-user SLO has been approved.
+- Production latency, availability, and concurrent-user SLOs are out of scope.
+  Demo request limits and external-provider cost safeguards remain required.
 
 ## Degraded states to design and test
 
@@ -78,5 +80,6 @@
 | Account deletion provider call fails | Keep access blocked, retry cleanup, and report status honestly. |
 | Nutrition value missing/estimated | Apply the eventual display rule; never imply verified precision. |
 
-Specific provider choices, failure budgets, retry intervals, backup duration,
-and user-facing fallback copy remain open.
+Specific provider choices, failure budgets, retry intervals, provider-retention
+disclosures, and user-facing fallback copy remain open. No app-managed backup
+duration is planned for the demo.

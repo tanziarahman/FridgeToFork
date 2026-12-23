@@ -44,8 +44,9 @@
 - Emit redacted counters for submissions, retries, deduplicated requests, and
   downstream provider usage; never log user-entered recipe/ingredient text for
   cost attribution.
-- No latency, availability, or concurrent-user service target has been
-  approved. Record targets before production readiness.
+- Production latency, availability, and concurrent-user targets are out of
+  scope for this demo. Keep request-rate and provider-cost controls under the
+  approved request-budget decisions.
 
 ## Failure recovery
 

@@ -6,13 +6,11 @@ Recipe Agent.
 ## Folders
 
 - `1-discovery/` — user needs, behavior, and unresolved questions.
-- `2-design/` — approved scope, architecture, workflows, and testing strategy.
+- `2-design/` — owner-approved architecture, workflows, and testing strategy.
 - `3-decisions/` — owner answers/reasons and independent design-review findings.
-- `4-build/` — approved roadmap and numbered implementation slices.
+- `4-build/` — owner-approved roadmap and numbered implementation slices.
 - `5-results/` — Docker test and browser verification evidence.
 
-**Status:** Discovery recorded. Owner-confirmed behavior is in
-[`1-discovery/01-discovery-notes.md`](1-discovery/01-discovery-notes.md), with
-answers in [`3-decisions/01-owner-decisions.md`](3-decisions/01-owner-decisions.md).
-Design and build plans remain to be prepared and approved. No implementation
-approval is recorded in this folder.
+**Status:** Owner-approved design and roadmap. Feature 4 Slices 1–3 are
+implemented with Docker tests. Feature 8 provider adoption and downstream
+contract gates remain before integration.

@@ -52,14 +52,18 @@ by this design-document task.
 
 ### Search/workflow tests
 
-- Ingredient-only prompt uses available ingredients as main-ingredient
-  anchors; full matches rank before partial matches.
-- Partial results clearly show which requested main ingredients are missing
-  or not classified as main.
+- Feature 4 contract tests verify ingredient-match ranking and missing-item
+  details against Feature 8's canonical terms and prepared role data.
+- Feature 8 tests verify role, cuisine, snapshot, and preference evidence are
+  returned without Feature 8 computing ingredient-fit rank.
+- Feature 8's `query_ingredient_candidates` response validates against the
+  `CatalogResponse` type from Feature 4, including stale, no-match, and
+  unavailable outcomes.
 - Nutrition is ignored for filtering/ranking when not explicitly requested;
   it may be displayed as optional, estimated information.
-- Hard limits run only against quality-approved nutrition values; no flagged
-  near-miss is labeled a match.
+- Hard limits run only against quality-approved nutrition values; calculated-
+  but-estimated calories never satisfy a strict calorie limit (F3-D23), and no
+  flagged near-miss is labeled a match.
 - Soft goals rank after hard constraints and ingredient-match quality.
 - Dish-name fuzzy candidates are shown for user selection; web fallback runs
   only when no plausible local result exists.
@@ -98,9 +102,9 @@ by this design-document task.
 10. Simulate DB, USDA quota, USDA timeout, lease expiry, private redirect, and
     web-provider failures.
 
-Use the Docker test profile and test doubles. Do not use production API keys or
-destructively test production datasets. Exact commands are set after the stack
-and test runner are approved.
+Use Feature 1's approved Docker test profile and test doubles. Do not use
+production API keys or destructively test source datasets. The exact focused
+and full commands are recorded in Feature 1 Gate 0.
 
 ## Development roadmap (proposal)
 
@@ -114,9 +118,9 @@ rebuild it here if it already exists.
 2. **Data import and visible quality report:** load a staging snapshot, report
    row counts, duplicates, missing values, outliers, and coverage; promote only
    after owner-approved gates pass.
-3. **Ingredient line normalization:** persist raw and canonical forms,
-   estimated grams, and statuses; provide a review report for the missing and
-   assumed cases.
+3. **Ingredient and cuisine read contracts:** expose canonical ingredient
+   resolution, prepared role data, supported cuisines, and snapshot version to
+   Feature 4. Feature 4 owns user-to-recipe ingredient comparison and ranking.
 4. **USDA mapping and nutrition aggregates:** preserve FDC provenance, improve
    high-impact matches, calculate recipe totals/per-serving values, and
    distinguish unknown from zero.

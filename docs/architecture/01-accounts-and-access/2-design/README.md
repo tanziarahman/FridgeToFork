@@ -1,8 +1,8 @@
 # Accounts and Access — Design
 
-**Status:** Planning. The owner approved the modular-monolith direction with
-managed authentication and application-owned product data. Specific technologies
-and several product policies remain open. This is not approval to implement.
+**Status:** Planning. The owner approved the modular-monolith direction and
+Feature 1 Gate 0 runtime. The UI framework, identity/provider choices, and
+several product policies remain open. This is not approval to implement.
 
 ## Read in order
 
@@ -29,9 +29,10 @@ and several product policies remain open. This is not approval to implement.
 
 ## Scope and limitations
 
-These documents describe the proposed architecture and local Docker runtime.
-They do not select a language, UI framework, database engine, authentication
-vendor, LLM provider, or external API. Those choices and the questions in
-`08-open-decisions.md` must be settled before the architecture is final.
+These documents describe the proposed product architecture. Gate 0 has selected
+Python 3.12, FastAPI/Uvicorn, PostgreSQL 16, pytest, and the shared Docker
+runtime. The UI framework, authentication vendor, LLM provider, and external
+APIs remain undecided. Resolve the relevant questions in
+`08-open-decisions.md` before finalizing the design.
 
 No application code, tests, or Docker configuration is included.

@@ -122,8 +122,9 @@ erDiagram
 5. Deleting a conversation removes its messages and conversation-scoped
    preferences from active application data.
 6. Deleting an account makes its conversations inaccessible and permanently
-   non-recoverable in the product; backup copies expire according to a
-   disclosed schedule that remains to be set.
+   removes them from active application data. The demo has no app-managed
+   backup/restore service; provider-side retention remains subject to each
+   provider's documented deletion policy.
 7. Account deletion does not remove shared recipe catalog data or
    recipe-level essential/optional classifications.
 8. Export includes only the requesting user's conversations and messages.

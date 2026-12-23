@@ -12,8 +12,9 @@ rather than a pending owner answer.
   Feature 9 owns policy/contract, Feature 8 owns execution/storage.
 - **F9-D03 Method:** LLM helper drafts labels per recipe in bounded batches;
   fake in tests, live wiring optional for the demo.
-- **F9-D04 Confidence gate:** ≥0.85 approved; 0.60–0.84 pending review;
-  <0.60 rejected. Only fully-approved recipes support confirmed matches.
+- **F9-D04 Confidence gate (owner-approved 2026-12-23):** ≥0.85 approved;
+  0.60–0.84 pending review; <0.60 rejected. Only fully-approved recipes
+  support confirmed matches.
 - **F9-D05 Output validation:** every ingredient exactly once, enum roles,
   in-range confidence; one bounded retry, then review queue. No partial
   acceptance.
@@ -27,15 +28,15 @@ rather than a pending owner answer.
 
 ## Still dependent on other features
 
-- Feature 1's selected stack and Docker runtime (shared Gate 0).
+- Feature 1 Gate 0 runtime is approved and reused.
 - Feature 8's snapshot/staging and canonical-ingredient contracts (Gate 1).
 - Feature 4/7 confirmed-vs-uncertain consumption (Gate 2).
 
 ## Short open-items list
 
-- Approve this design and the build plan; close Gate 0.
-- Freeze Gate 1 contract with Feature 8; eyeball the first real report and
-  adjust F9-D04 thresholds if needed.
+- Approve this design and the build plan; close the Feature 8/4/7 contracts.
+- Freeze Gate 1 contract with Feature 8. Inspect the first report; change
+  F9-D04 thresholds only with renewed owner approval.
 - Implement slices in order; no production-readiness gate exists for this
   project.
 

@@ -71,7 +71,8 @@ correction; deferred items name the owning feature/decision.
 
 ## Short open-items list
 
-- Approve this design and build plan; close Gate 0 (shared stack).
+- Approve this design and build plan; reuse the already-approved Gate 0 runtime
+  and close the Feature 8/4/7 contract gates.
 - Freeze Gate 1 contract with Feature 8 (snapshot, canonical ingredients,
   report location); confirm Gate 2 consumption with Features 4/7.
 - Eyeball the first real classification report and retune F9-D04 thresholds

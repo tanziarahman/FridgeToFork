@@ -9,7 +9,8 @@ articles and videos are optional. Search, filtering, comparison, and ranking
 belong in application tools rather than being delegated to free-form LLM output.
 
 The product is at the planning stage, the initial recipe collection is about
-6,000 records, and no application stack has been approved. The owner has
+6,000 records, and the owner has approved the modular-monolith direction and
+shared Gate 0 runtime. The owner has
 approved the overall direction of managed authentication plus application-owned
 product data.
 
@@ -84,6 +85,7 @@ avoids premature distributed-system complexity and preserves clear internal
 seams. A worker or separate service can be introduced later if measured
 enrichment volume, latency, or team ownership justifies it.
 
-This decision does not select a language, UI framework, database engine,
-identity vendor, LLM, web-search API, or nutrition API. Those remain open
-decisions; see `08-open-decisions.md`.
+Gate 0 separately selected Python 3.12, FastAPI/Uvicorn, PostgreSQL 16,
+pytest, and the shared Docker runtime. This decision does not select the UI
+framework, identity vendor, LLM, web-search API, or nutrition API. Those remain
+open decisions; see `08-open-decisions.md`.

@@ -60,5 +60,5 @@ catalogue, and use web fallback when local search has no plausible match.
 - Feature 8 already tracks fuzzy-match evaluation, web provider selection,
   cache permission, and provider budgets as open decisions; Feature 5 must
   coordinate rather than duplicate those decisions.
-- Design, review, owner decisions, stack approval, and a build plan are still
-  required before implementation.
+- Design, review, remaining owner decisions, and a build plan are still
+  required before implementation. The shared runtime is approved.

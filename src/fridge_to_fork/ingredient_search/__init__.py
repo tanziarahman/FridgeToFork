@@ -1,0 +1,1 @@
+"""Ingredient-search application module."""

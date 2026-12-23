@@ -12,5 +12,5 @@ return. This placeholder is not a review result.
   finding.
 - Owner answers remain pending in
   [01-owner-decisions.md](01-owner-decisions.md).
-- Feature 6 design and project-stack approval remain required before
-  implementation.
+- Feature 6 design and plan approval remain required before implementation.
+  Feature 1 Gate 0 runtime is already approved.

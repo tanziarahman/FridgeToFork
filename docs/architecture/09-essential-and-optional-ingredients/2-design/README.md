@@ -34,6 +34,7 @@ user search, and no new service, worker, or cache container is introduced.
 
 ## Approval gate
 
-Review the design and build plan and settle the shared runtime and contract
-gates before writing application code or tests. Follow the project Build
+Review the design and build plan and settle the Feature 8/4/7 contract
+gates before writing application code or tests. Reuse Feature 1's approved
+shared runtime. Follow the project Build
 Playbook and the Docker-first, test-first workflow after approval.

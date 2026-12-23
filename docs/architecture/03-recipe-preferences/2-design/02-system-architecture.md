@@ -34,12 +34,11 @@ container ports remain unselected.
   updates, preserves unchanged values, and defines which user-selected changes
   are valid. It does not own UI prompts or candidate evaluation.
 - **Recipe query and quality modules (Feature 8):** apply strict diet/calorie
-  constraints, order comparable candidates using an eligible soft-goal value,
-  and return candidate-level data-quality and match evidence for local and web
-  candidates.
-- **Search modules (Features 4/5):** provide the selected search path and its
-  primary relevance/ingredient-fit ordering. They pass preference evidence
-  through unchanged.
+  constraints and return candidate-level data-quality and preference evidence,
+  including whether a soft-goal value is eligible for comparison.
+- **Search modules (Features 4/5):** own path-specific relevance and ranking.
+  They keep their primary relevance/ingredient-fit order ahead of any
+  soft-goal ordering, and pass Feature 8's evidence through unchanged.
 - **Result view (Feature 6):** displays reliable matches and separately
   classified unverified/near-miss candidates.
 
@@ -81,8 +80,9 @@ provider calls.
 5. Feature 8 applies preferences using its authoritative data and quality
    policy; Features 4/5 preserve the returned evidence.
 6. Search relevance and ingredient fit remain primary ordering criteria.
-7. Feature 8 applies the soft nutrition goal only to comparable candidates
-   using eligible per-serving values.
+7. Features 4/5 may use Feature 8's eligible soft-goal evidence only after
+   primary path relevance/ingredient-fit criteria; they do not recalculate or
+   rewrite the evidence.
 8. Feature 6 presents upstream evidence without inference.
 
 Feature 8 owns the candidate-evidence schema. Feature 3 requires the shared
