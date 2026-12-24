@@ -32,3 +32,5 @@ build/
 # Root playbook files
 # /Build Playbook.md
 # /Build Playbook.html
+
+graphify-out/

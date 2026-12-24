@@ -24,14 +24,14 @@
     "semantic_hash": ""
   },
   ".agents/skills/executing-plans/scripts/task-done": {
-    "mtime": 1798001743.1766915,
-    "seen": 1798004923.1643543,
+    "mtime": 1798022500.6695213,
+    "seen": 1798111090.8642244,
     "ast_hash": "0899da4bb2d5693292973bb638a12f26",
     "semantic_hash": ""
   },
   ".agents/skills/executing-plans/scripts/task-start": {
-    "mtime": 1798001743.177692,
-    "seen": 1798004923.1643555,
+    "mtime": 1798022500.6695213,
+    "seen": 1798111090.8642268,
     "ast_hash": "abcbb9258dc0f5b9878f954a5a660c85",
     "semantic_hash": ""
   },
@@ -84,99 +84,99 @@
     "semantic_hash": ""
   },
   ".agents/skills/subagent-driven-development/scripts/review-package": {
-    "mtime": 1798001743.1862051,
-    "seen": 1798004923.164368,
+    "mtime": 1798022500.683771,
+    "seen": 1798111090.864243,
     "ast_hash": "9de9ed4ebbc8338dbecf8123fc5b6b14",
     "semantic_hash": ""
   },
   ".agents/skills/subagent-driven-development/scripts/sdd-repo": {
-    "mtime": 1798001743.1872046,
-    "seen": 1798004923.164369,
+    "mtime": 1798022500.684771,
+    "seen": 1798111090.8642445,
     "ast_hash": "cc04da417e0be42e5359d53f825302c6",
     "semantic_hash": ""
   },
   ".agents/skills/subagent-driven-development/scripts/sdd-workspace": {
-    "mtime": 1798001743.1872046,
-    "seen": 1798004923.1643705,
+    "mtime": 1798022500.685772,
+    "seen": 1798111090.8642461,
     "ast_hash": "8877bad234a59efc551ca056603c8e0d",
     "semantic_hash": ""
   },
   ".agents/skills/subagent-driven-development/scripts/task-brief": {
-    "mtime": 1798001743.1882055,
-    "seen": 1798004923.1643717,
+    "mtime": 1798022500.6866488,
+    "seen": 1798111090.8642478,
     "ast_hash": "d5fc92722334d8ff486a522ac9668182",
     "semantic_hash": ""
   },
   ".agents/skills/tdd-guide/assets/expected_output.json": {
-    "mtime": 1798001778.3875997,
-    "seen": 1798004923.164373,
-    "ast_hash": "bca73fb34483fca88d8fa99ee665150a",
+    "mtime": 1798022500.6906247,
+    "seen": 1798111090.8642492,
+    "ast_hash": "00a44314365f0fa5608ae92e218c3dc8",
     "semantic_hash": ""
   },
   ".agents/skills/tdd-guide/assets/sample_input_python.json": {
-    "mtime": 1798001778.3881042,
-    "seen": 1798004923.164374,
-    "ast_hash": "daaeb541b3bbda72ac5d1f229fd437d9",
+    "mtime": 1798022500.692141,
+    "seen": 1798111090.8642507,
+    "ast_hash": "a61dca6eb28924be47194e17a207dd77",
     "semantic_hash": ""
   },
   ".agents/skills/tdd-guide/assets/sample_input_typescript.json": {
-    "mtime": 1798001778.3889804,
-    "seen": 1798004923.1643755,
-    "ast_hash": "53c163ea770cd98a5076d16ebd399381",
+    "mtime": 1798022500.692141,
+    "seen": 1798111090.864252,
+    "ast_hash": "2c6a9eb4e31d4ca16dc844d833b260aa",
     "semantic_hash": ""
   },
   ".agents/skills/tdd-guide/scripts/coverage_analyzer.py": {
-    "mtime": 1798001778.3910928,
-    "seen": 1798004923.1643765,
-    "ast_hash": "0dfef8f709959ec73d8e3367a7b1633a",
+    "mtime": 1798022500.6973617,
+    "seen": 1798111090.8642538,
+    "ast_hash": "67b46cd0b7fa2234455b2f7678e8a73b",
     "semantic_hash": ""
   },
   ".agents/skills/tdd-guide/scripts/fixture_generator.py": {
-    "mtime": 1798001778.3910928,
-    "seen": 1798004923.1643786,
-    "ast_hash": "7fa5fa9b3e8b4e94dc96a077170ad5c5",
+    "mtime": 1798022500.6985588,
+    "seen": 1798111090.8642552,
+    "ast_hash": "dfc753edfc2e3eabb7f0bf121a6cd6e7",
     "semantic_hash": ""
   },
   ".agents/skills/tdd-guide/scripts/format_detector.py": {
-    "mtime": 1798001778.3910928,
-    "seen": 1798004923.1643798,
-    "ast_hash": "9feea43154eb5bda64ae93a97cfa920a",
+    "mtime": 1798022500.699561,
+    "seen": 1798111090.8642566,
+    "ast_hash": "b533a56048ccf9e497872b52a35b5dff",
     "semantic_hash": ""
   },
   ".agents/skills/tdd-guide/scripts/framework_adapter.py": {
-    "mtime": 1798001778.3929064,
-    "seen": 1798004923.1643813,
-    "ast_hash": "f0e4341a4c81e6de79b16133c8dc3968",
+    "mtime": 1798022500.699561,
+    "seen": 1798111090.864258,
+    "ast_hash": "aa85be04367ba83644d541424045b6f1",
     "semantic_hash": ""
   },
   ".agents/skills/tdd-guide/scripts/metrics_calculator.py": {
-    "mtime": 1798001778.3929064,
-    "seen": 1798004923.1643867,
-    "ast_hash": "912b65e3aa41115a9112a2ca36d0ba80",
+    "mtime": 1798022500.7005608,
+    "seen": 1798111090.8642592,
+    "ast_hash": "757d527dc361ba80e7feb42b4eeb5d5b",
     "semantic_hash": ""
   },
   ".agents/skills/tdd-guide/scripts/output_formatter.py": {
-    "mtime": 1798001778.3929064,
-    "seen": 1798004923.1643882,
-    "ast_hash": "775d36a340e5389b101f4391e55e294f",
+    "mtime": 1798022500.70156,
+    "seen": 1798111090.864261,
+    "ast_hash": "25eda34265ba749efe05a7e9f971289d",
     "semantic_hash": ""
   },
   ".agents/skills/tdd-guide/scripts/tdd_workflow.py": {
-    "mtime": 1798001778.3929064,
-    "seen": 1798004923.1643894,
-    "ast_hash": "4dc500d1c677a5bd77b0ce7eaa8cb19c",
+    "mtime": 1798022500.70156,
+    "seen": 1798111090.864262,
+    "ast_hash": "7f8598f1532c3dade60e94c21071afe2",
     "semantic_hash": ""
   },
   ".agents/skills/tdd-guide/scripts/test_generator.py": {
-    "mtime": 1798001778.3946533,
-    "seen": 1798004923.1643903,
-    "ast_hash": "688cd35379dd60ebf1360c7afba8d796",
+    "mtime": 1798022500.7030652,
+    "seen": 1798111090.8642638,
+    "ast_hash": "642bf356cd488c4888a31a76ba99d0b5",
     "semantic_hash": ""
   },
   ".agents/skills/tdd/agents/openai.yaml": {
-    "mtime": 1798001767.465815,
-    "seen": 1798004923.1643918,
-    "ast_hash": "59675eba19fbb5a677a621278f5ef618",
+    "mtime": 1798022500.7066412,
+    "seen": 1798111090.8642652,
+    "ast_hash": "e37e499fa0b017cde536bacb0ebaae67",
     "semantic_hash": ""
   },
   "compose.yaml": {
@@ -216,8 +216,8 @@
     "semantic_hash": ""
   },
   "skills-lock.json": {
-    "mtime": 1798001781.111301,
-    "seen": 1798004923.1643996,
+    "mtime": 1798022501.0693822,
+    "seen": 1798111090.8642766,
     "ast_hash": "14d886ac1dc110f925380b17619a203e",
     "semantic_hash": ""
   },
@@ -240,20 +240,20 @@
     "semantic_hash": ""
   },
   "src/fridge_to_fork/ingredient_search/__init__.py": {
-    "mtime": 1798004664.1344428,
-    "seen": 1798004923.1644046,
+    "mtime": 1798022501.0693822,
+    "seen": 1798111090.8643079,
     "ast_hash": "69948ee951019ed5cb62c500c1ba2ba0",
     "semantic_hash": ""
   },
   "src/fridge_to_fork/ingredient_search/catalog.py": {
-    "mtime": 1798004664.1364496,
-    "seen": 1798004923.164406,
+    "mtime": 1798022501.0693822,
+    "seen": 1798111090.8643095,
     "ast_hash": "727b5014a79609da5b81fb5e4d13cfbf",
     "semantic_hash": ""
   },
   "src/fridge_to_fork/ingredient_search/contracts.py": {
-    "mtime": 1798009446.9832003,
-    "seen": 1798009476.5922549,
+    "mtime": 1798022501.0693822,
+    "seen": 1798111090.8643107,
     "ast_hash": "d138961745f38527b44a523800e5ca7e",
     "semantic_hash": ""
   },
@@ -264,8 +264,8 @@
     "semantic_hash": ""
   },
   "tests/ingredient_search/test_catalog_contract.py": {
-    "mtime": 1798009454.2700772,
-    "seen": 1798009476.5922592,
+    "mtime": 1798022501.0834682,
+    "seen": 1798111090.8643794,
     "ast_hash": "e3294b5b223acf2b80a52c880d94358d",
     "semantic_hash": ""
   },
@@ -372,8 +372,8 @@
     "semantic_hash": ""
   },
   ".agents/skills/executing-plans/SKILL.md": {
-    "mtime": 1798001743.1766915,
-    "seen": 1798004923.1644325,
+    "mtime": 1798022500.6689942,
+    "seen": 1798111090.8644297,
     "ast_hash": "2e20ed83440a6190a70634c4772777ca",
     "semantic_hash": ""
   },
@@ -402,14 +402,14 @@
     "semantic_hash": ""
   },
   ".agents/skills/python-testing/SKILL.md": {
-    "mtime": 1798001758.9157727,
-    "seen": 1798004923.164439,
+    "mtime": 1798022500.6695213,
+    "seen": 1798111090.8644376,
     "ast_hash": "c091a31fac5153267e8b1eed56745483",
     "semantic_hash": ""
   },
   ".agents/skills/react-testing/SKILL.md": {
-    "mtime": 1798001758.9304402,
-    "seen": 1798004923.1644404,
+    "mtime": 1798022500.6695213,
+    "seen": 1798111090.8644388,
     "ast_hash": "a95f25e11de050fb44045cabb7759988",
     "semantic_hash": ""
   },
@@ -486,135 +486,135 @@
     "semantic_hash": ""
   },
   ".agents/skills/subagent-driven-development/SKILL.md": {
-    "mtime": 1798001743.1806905,
-    "seen": 1798004923.164456,
+    "mtime": 1798022500.6695213,
+    "seen": 1798111090.8644593,
     "ast_hash": "5873341c68b705cb83d608c31abbe8a2",
     "semantic_hash": ""
   },
   ".agents/skills/subagent-driven-development/implementer-prompt.md": {
-    "mtime": 1798001743.1816902,
-    "seen": 1798004923.1644573,
+    "mtime": 1798022500.6695213,
+    "seen": 1798111090.8644607,
     "ast_hash": "6d0fa556b17657ecd996cca75a04ae46",
     "semantic_hash": ""
   },
   ".agents/skills/subagent-driven-development/re-review-prompt.md": {
-    "mtime": 1798001743.1821978,
-    "seen": 1798004923.1644585,
+    "mtime": 1798022500.6695213,
+    "seen": 1798111090.8644621,
     "ast_hash": "0933c762ba152111c13809fdc7625fa3",
     "semantic_hash": ""
   },
   ".agents/skills/subagent-driven-development/references/batching.md": {
-    "mtime": 1798001743.1821978,
-    "seen": 1798004923.1644597,
+    "mtime": 1798022500.6695213,
+    "seen": 1798111090.8644636,
     "ast_hash": "746f51b69a22e7499fe051547c62320b",
     "semantic_hash": ""
   },
   ".agents/skills/subagent-driven-development/references/branch-guard.md": {
-    "mtime": 1798001743.1832047,
-    "seen": 1798004923.1644611,
+    "mtime": 1798022500.6695213,
+    "seen": 1798111090.8644652,
     "ast_hash": "3bb623b4d8933f55113fa859d199cc78",
     "semantic_hash": ""
   },
   ".agents/skills/subagent-driven-development/references/cannot-verify.md": {
-    "mtime": 1798001743.1832047,
-    "seen": 1798004923.1644635,
+    "mtime": 1798022500.6695213,
+    "seen": 1798111090.8644667,
     "ast_hash": "69c421878733cde7e266d677e8430221",
     "semantic_hash": ""
   },
   ".agents/skills/subagent-driven-development/references/final-review.md": {
-    "mtime": 1798001743.184206,
-    "seen": 1798004923.164465,
+    "mtime": 1798022500.6695213,
+    "seen": 1798111090.8644683,
     "ast_hash": "067612af1181c2ce66e7acff14fa266d",
     "semantic_hash": ""
   },
   ".agents/skills/subagent-driven-development/references/fix-loop.md": {
-    "mtime": 1798001743.184206,
-    "seen": 1798004923.1644661,
+    "mtime": 1798022500.6801825,
+    "seen": 1798111090.8644695,
     "ast_hash": "fda1e5834c9e4d400eeae83a165abdd8",
     "semantic_hash": ""
   },
   ".agents/skills/subagent-driven-development/references/handling-reports.md": {
-    "mtime": 1798001743.1852064,
-    "seen": 1798004923.1644676,
+    "mtime": 1798022500.680671,
+    "seen": 1798111090.8644712,
     "ast_hash": "17919f32f0a3053bbea1782cdb5ec9ca",
     "semantic_hash": ""
   },
   ".agents/skills/subagent-driven-development/references/preflight.md": {
-    "mtime": 1798001743.1852064,
-    "seen": 1798004923.164469,
+    "mtime": 1798022500.6816723,
+    "seen": 1798111090.8644726,
     "ast_hash": "99e436c5cce1fd94c198796cfeb82e9a",
     "semantic_hash": ""
   },
   ".agents/skills/subagent-driven-development/references/resuming.md": {
-    "mtime": 1798001743.1862051,
-    "seen": 1798004923.1644702,
+    "mtime": 1798022500.6826725,
+    "seen": 1798111090.864474,
     "ast_hash": "7638fcb1b5dfbc0a5686878e1e908bc5",
     "semantic_hash": ""
   },
   ".agents/skills/subagent-driven-development/task-reviewer-prompt.md": {
-    "mtime": 1798001743.1882055,
-    "seen": 1798004923.1644716,
+    "mtime": 1798022500.6866488,
+    "seen": 1798111090.8644755,
     "ast_hash": "3d6db426e729b5aa3bd0ace206ed8bfe",
     "semantic_hash": ""
   },
   ".agents/skills/tdd-guide/HOW_TO_USE.md": {
-    "mtime": 1798001778.385594,
-    "seen": 1798004923.1644728,
-    "ast_hash": "dad5cbfbc014c7f85490d629eb9af32a",
+    "mtime": 1798022500.6866488,
+    "seen": 1798111090.864477,
+    "ast_hash": "2be119760d6e98dbd197cb7c92a63558",
     "semantic_hash": ""
   },
   ".agents/skills/tdd-guide/README.md": {
-    "mtime": 1798001778.385594,
-    "seen": 1798004923.164474,
-    "ast_hash": "663e167920696d501db03f48aebfba37",
+    "mtime": 1798022500.6866488,
+    "seen": 1798111090.864478,
+    "ast_hash": "d34973958214c9ebb5cba8f974cf516d",
     "semantic_hash": ""
   },
   ".agents/skills/tdd-guide/SKILL.md": {
-    "mtime": 1798001778.385594,
-    "seen": 1798004923.1644754,
-    "ast_hash": "8a8102115d5bfd5e76b55a5b3fa96b1f",
+    "mtime": 1798022500.6906247,
+    "seen": 1798111090.8644795,
+    "ast_hash": "2c286e025627701c4606c0429c7a28dd",
     "semantic_hash": ""
   },
   ".agents/skills/tdd-guide/references/ci-integration.md": {
-    "mtime": 1798001778.3889804,
-    "seen": 1798004923.1644764,
-    "ast_hash": "15292fce5d506ada9b6ac3a621f1aa20",
+    "mtime": 1798022500.692141,
+    "seen": 1798111090.8644807,
+    "ast_hash": "1b1db34f2773b244c0aaffd11c171d59",
     "semantic_hash": ""
   },
   ".agents/skills/tdd-guide/references/framework-guide.md": {
-    "mtime": 1798001778.3898394,
-    "seen": 1798004923.1644776,
-    "ast_hash": "c1158ffddc32e510daeec41b52468546",
+    "mtime": 1798022500.692141,
+    "seen": 1798111090.8644822,
+    "ast_hash": "7e7412ee7aefcd20a1f2784818c23182",
     "semantic_hash": ""
   },
   ".agents/skills/tdd-guide/references/tdd-best-practices.md": {
-    "mtime": 1798001778.3903441,
-    "seen": 1798004923.164479,
-    "ast_hash": "b5a6b386dc97f347f78dc8d177307150",
+    "mtime": 1798022500.692141,
+    "seen": 1798111090.8644896,
+    "ast_hash": "534aaa4e30091ea569cff896fdcdf9b9",
     "semantic_hash": ""
   },
   ".agents/skills/tdd-workflow/SKILL.md": {
-    "mtime": 1798001759.0603004,
-    "seen": 1798004923.1644802,
+    "mtime": 1798022500.7046375,
+    "seen": 1798111090.8644907,
     "ast_hash": "6d61bf5def25f2b14c087d6fc2cc4087",
     "semantic_hash": ""
   },
   ".agents/skills/tdd/SKILL.md": {
-    "mtime": 1798001767.465815,
-    "seen": 1798004923.1644816,
-    "ast_hash": "d46681e18cda26010e74480455c466cc",
+    "mtime": 1798022500.705637,
+    "seen": 1798111090.864492,
+    "ast_hash": "1a241de08030456e2da2abce2403030b",
     "semantic_hash": ""
   },
   ".agents/skills/tdd/mocking.md": {
-    "mtime": 1798001767.465815,
-    "seen": 1798004923.1644828,
-    "ast_hash": "d5bba1ea1f387c4809b7dc7c4e75c862",
+    "mtime": 1798022500.7066412,
+    "seen": 1798111090.8644936,
+    "ast_hash": "c5505e8da8f516c7dacebd01c58a4c2c",
     "semantic_hash": ""
   },
   ".agents/skills/tdd/tests.md": {
-    "mtime": 1798001767.465815,
-    "seen": 1798004923.164484,
-    "ast_hash": "89c7c4b26e8ebfc0b7699dbe96b433e5",
+    "mtime": 1798022500.7076383,
+    "seen": 1798111090.864495,
+    "ast_hash": "0a462499661825df11a0852c42382f10",
     "semantic_hash": ""
   },
   ".agents/skills/test-driven-development/SKILL.md": {
@@ -690,8 +690,8 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1798001821.3590846,
-    "seen": 1798004923.1644995,
+    "mtime": 1798022500.708637,
+    "seen": 1798111090.864515,
     "ast_hash": "a939379078e548135cdf09d41bbb59d0",
     "semantic_hash": ""
   },
@@ -708,8 +708,8 @@
     "semantic_hash": ""
   },
   "docs/architecture/01-accounts-and-access/2-design/01-options-and-decision.md": {
-    "mtime": 1798000971.353643,
-    "seen": 1798004923.1645029,
+    "mtime": 1798022500.7096386,
+    "seen": 1798111090.86452,
     "ast_hash": "5d54dcea8e38b815ee1b0aa75bb6180f",
     "semantic_hash": ""
   },
@@ -720,44 +720,44 @@
     "semantic_hash": ""
   },
   "docs/architecture/01-accounts-and-access/2-design/03-domain-model.md": {
-    "mtime": 1798001124.5698571,
-    "seen": 1798004923.1645052,
+    "mtime": 1798022500.7106395,
+    "seen": 1798111090.8645232,
     "ast_hash": "96a1960c2c4bb18a1d363caca1d11ea2",
     "semantic_hash": ""
   },
   "docs/architecture/01-accounts-and-access/2-design/04-workflows.md": {
-    "mtime": 1798001124.569076,
-    "seen": 1798004923.1645067,
+    "mtime": 1798022500.711637,
+    "seen": 1798111090.8645248,
     "ast_hash": "5fe91c5956d77df532bac3315dfa254c",
     "semantic_hash": ""
   },
   "docs/architecture/01-accounts-and-access/2-design/05-guardrails-and-reliability.md": {
-    "mtime": 1798001000.1444714,
-    "seen": 1798004923.1645079,
+    "mtime": 1798022500.7126367,
+    "seen": 1798111090.864526,
     "ast_hash": "49d541ea312bbff68cfbab4b70daae8e",
     "semantic_hash": ""
   },
   "docs/architecture/01-accounts-and-access/2-design/06-testing-and-roadmap.md": {
-    "mtime": 1798001000.1444714,
-    "seen": 1798004923.1645088,
+    "mtime": 1798022500.7131732,
+    "seen": 1798111090.864528,
     "ast_hash": "9c1b96cd3a399cac87a00a6264ff298b",
     "semantic_hash": ""
   },
   "docs/architecture/01-accounts-and-access/2-design/07-docker-runtime.md": {
-    "mtime": 1798000992.9803085,
-    "seen": 1798004923.1645103,
+    "mtime": 1798022500.7141469,
+    "seen": 1798111090.8645294,
     "ast_hash": "3927a5ee11a507e8ff3896233debf9c6",
     "semantic_hash": ""
   },
   "docs/architecture/01-accounts-and-access/2-design/08-open-decisions.md": {
-    "mtime": 1798000982.1305964,
-    "seen": 1798004923.1645112,
+    "mtime": 1798022500.7141469,
+    "seen": 1798111090.8645308,
     "ast_hash": "ee47ffb9b60527219eca81d9dee79890",
     "semantic_hash": ""
   },
   "docs/architecture/01-accounts-and-access/2-design/README.md": {
-    "mtime": 1798000971.3526294,
-    "seen": 1798004923.1645124,
+    "mtime": 1798022500.715186,
+    "seen": 1798111090.864532,
     "ast_hash": "3ed0c0f5a21af9ca95d17d77feb46909",
     "semantic_hash": ""
   },
@@ -768,8 +768,8 @@
     "semantic_hash": ""
   },
   "docs/architecture/01-accounts-and-access/4-build/00-roadmap.md": {
-    "mtime": 1798001124.5698571,
-    "seen": 1798004923.1645153,
+    "mtime": 1798022500.7156904,
+    "seen": 1798111090.8645353,
     "ast_hash": "2b0a7ca0c642c4e0d9afa94c78555ed3",
     "semantic_hash": ""
   },
@@ -810,8 +810,8 @@
     "semantic_hash": ""
   },
   "docs/architecture/01-accounts-and-access/4-build/07-slice-permanent-account-deletion.md": {
-    "mtime": 1798001124.5698571,
-    "seen": 1798004923.1645238,
+    "mtime": 1798022500.7166958,
+    "seen": 1798111090.8645463,
     "ast_hash": "b71fd4e68ec8548d067f6b83670d105f",
     "semantic_hash": ""
   },
@@ -840,8 +840,8 @@
     "semantic_hash": ""
   },
   "docs/architecture/02-start-a-recipe-search/2-design/02-system-architecture.md": {
-    "mtime": 1798001255.925394,
-    "seen": 1798004923.16453,
+    "mtime": 1798022500.7176971,
+    "seen": 1798111090.864554,
     "ast_hash": "2cabff306b0ff595db20713f744f1daa",
     "semantic_hash": ""
   },
@@ -864,8 +864,8 @@
     "semantic_hash": ""
   },
   "docs/architecture/02-start-a-recipe-search/2-design/06-reliability-and-scalability.md": {
-    "mtime": 1798001129.268802,
-    "seen": 1798004923.1645348,
+    "mtime": 1798022500.7186947,
+    "seen": 1798111090.8645601,
     "ast_hash": "3bc4efaa7680a65f45612056e050f156",
     "semantic_hash": ""
   },
@@ -876,8 +876,8 @@
     "semantic_hash": ""
   },
   "docs/architecture/02-start-a-recipe-search/2-design/08-implementation-roadmap.md": {
-    "mtime": 1798001255.925394,
-    "seen": 1798004923.1645372,
+    "mtime": 1798022500.7186947,
+    "seen": 1798111090.8645632,
     "ast_hash": "3de37536b8a95db39d5573d89991298c",
     "semantic_hash": ""
   },
@@ -888,38 +888,38 @@
     "semantic_hash": ""
   },
   "docs/architecture/02-start-a-recipe-search/2-design/10-open-decisions.md": {
-    "mtime": 1798001300.2861693,
-    "seen": 1798004923.1645398,
+    "mtime": 1798022500.7196977,
+    "seen": 1798111090.864566,
     "ast_hash": "dbdcac271ecf002b866bb769608aed5d",
     "semantic_hash": ""
   },
   "docs/architecture/02-start-a-recipe-search/2-design/README.md": {
-    "mtime": 1798001129.268053,
-    "seen": 1798004923.164541,
+    "mtime": 1798022500.7206962,
+    "seen": 1798111090.8645673,
     "ast_hash": "5f3b88c8361f5c7090a1ab7647576401",
     "semantic_hash": ""
   },
   "docs/architecture/02-start-a-recipe-search/3-decisions/01-design-review.md": {
-    "mtime": 1798001129.268802,
-    "seen": 1798004923.1645422,
+    "mtime": 1798022500.7206962,
+    "seen": 1798111090.8645685,
     "ast_hash": "ef22a6de7afc325b96e8f58e107f84fd",
     "semantic_hash": ""
   },
   "docs/architecture/02-start-a-recipe-search/3-decisions/02-owner-decisions.md": {
-    "mtime": 1798001482.0855184,
-    "seen": 1798004923.1645434,
+    "mtime": 1798022500.7216952,
+    "seen": 1798111090.8645701,
     "ast_hash": "4f15e4419f7f87e92e64f9667a7ef24d",
     "semantic_hash": ""
   },
   "docs/architecture/02-start-a-recipe-search/4-build/00-roadmap.md": {
-    "mtime": 1798001455.0182436,
-    "seen": 1798004923.1645448,
+    "mtime": 1798022500.722695,
+    "seen": 1798111090.8645716,
     "ast_hash": "9027d5f658ac80074cc617b4d82b7288",
     "semantic_hash": ""
   },
   "docs/architecture/02-start-a-recipe-search/4-build/01-slice-docker-walking-skeleton.md": {
-    "mtime": 1798001450.3245292,
-    "seen": 1798004923.1645477,
+    "mtime": 1798022500.7236958,
+    "seen": 1798111090.864573,
     "ast_hash": "b218b017a34fe3893b31f0ca8a01b49a",
     "semantic_hash": ""
   },
@@ -942,26 +942,26 @@
     "semantic_hash": ""
   },
   "docs/architecture/03-recipe-preferences/1-discovery/01-discovery-notes.md": {
-    "mtime": 1798001255.925394,
-    "seen": 1798004923.1645527,
+    "mtime": 1798022500.7246969,
+    "seen": 1798111090.864579,
     "ast_hash": "d6f463d1c03d91df13a04d15e81f5f62",
     "semantic_hash": ""
   },
   "docs/architecture/03-recipe-preferences/2-design/00-options-and-decision.md": {
-    "mtime": 1798001366.4031365,
-    "seen": 1798004923.1645539,
+    "mtime": 1798022500.7246969,
+    "seen": 1798111090.8645806,
     "ast_hash": "82e7b8c3f7c62245e6adf29bcdb9cc7f",
     "semantic_hash": ""
   },
   "docs/architecture/03-recipe-preferences/2-design/01-vision-and-goals.md": {
-    "mtime": 1798001255.925394,
-    "seen": 1798004923.1645553,
+    "mtime": 1798022500.7256985,
+    "seen": 1798111090.864582,
     "ast_hash": "98289c1096411c568ce66651653ae8c7",
     "semantic_hash": ""
   },
   "docs/architecture/03-recipe-preferences/2-design/02-system-architecture.md": {
-    "mtime": 1798001327.9716177,
-    "seen": 1798004923.1645565,
+    "mtime": 1798022500.7267067,
+    "seen": 1798111090.8645835,
     "ast_hash": "7c7f92280eee8889bf85e0202da82757",
     "semantic_hash": ""
   },
@@ -978,8 +978,8 @@
     "semantic_hash": ""
   },
   "docs/architecture/03-recipe-preferences/2-design/05-guardrails-and-security.md": {
-    "mtime": 1798001164.4341457,
-    "seen": 1798004923.16456,
+    "mtime": 1798022500.7277038,
+    "seen": 1798111090.864588,
     "ast_hash": "26875f7ffa8fc2ac9ddabebf6fe48dc8",
     "semantic_hash": ""
   },
@@ -996,50 +996,50 @@
     "semantic_hash": ""
   },
   "docs/architecture/03-recipe-preferences/2-design/08-implementation-roadmap.md": {
-    "mtime": 1798001255.925394,
-    "seen": 1798004923.164564,
+    "mtime": 1798022500.7277038,
+    "seen": 1798111090.8645926,
     "ast_hash": "600be8226de24e830cadf31f8f96a5de",
     "semantic_hash": ""
   },
   "docs/architecture/03-recipe-preferences/2-design/09-docker-runtime.md": {
-    "mtime": 1798001255.925394,
-    "seen": 1798004923.1645653,
+    "mtime": 1798022500.7287037,
+    "seen": 1798111090.8645942,
     "ast_hash": "4e863f679f754f127872d2324c6dcd1f",
     "semantic_hash": ""
   },
   "docs/architecture/03-recipe-preferences/2-design/10-open-decisions.md": {
-    "mtime": 1798000808.9481504,
-    "seen": 1798004923.1645665,
+    "mtime": 1798022500.7297049,
+    "seen": 1798111090.8645954,
     "ast_hash": "1950a24b745920d16250fd18ab398107",
     "semantic_hash": ""
   },
   "docs/architecture/03-recipe-preferences/2-design/README.md": {
-    "mtime": 1798001300.2861693,
-    "seen": 1798004923.1645677,
+    "mtime": 1798022500.730704,
+    "seen": 1798111090.864597,
     "ast_hash": "dd5a33de31516a91de2c248bd294a0fc",
     "semantic_hash": ""
   },
   "docs/architecture/03-recipe-preferences/3-decisions/01-owner-decisions.md": {
-    "mtime": 1798001312.7517085,
-    "seen": 1798004923.1645691,
+    "mtime": 1798022500.7317038,
+    "seen": 1798111090.8645983,
     "ast_hash": "d11cc15326a2f31909d590b9d3102ffe",
     "semantic_hash": ""
   },
   "docs/architecture/03-recipe-preferences/3-decisions/02-design-review.md": {
-    "mtime": 1798001270.5121267,
-    "seen": 1798004923.164573,
+    "mtime": 1798022500.7317038,
+    "seen": 1798111090.8645997,
     "ast_hash": "c9731a9dd9c7345ef0b043ebc2b82a92",
     "semantic_hash": ""
   },
   "docs/architecture/03-recipe-preferences/4-build/00-roadmap.md": {
-    "mtime": 1798001161.3062997,
-    "seen": 1798004923.1645741,
+    "mtime": 1798022500.7317038,
+    "seen": 1798111090.8646011,
     "ast_hash": "7130e90c9f3f919fb3e5faf1f804ea67",
     "semantic_hash": ""
   },
   "docs/architecture/03-recipe-preferences/4-build/01-slice-docker-walking-skeleton.md": {
-    "mtime": 1798001450.3265061,
-    "seen": 1798004923.1645758,
+    "mtime": 1798022500.7317038,
+    "seen": 1798111090.8646026,
     "ast_hash": "e99256cae31b8265c5b15b65a81cc98d",
     "semantic_hash": ""
   },
@@ -1074,8 +1074,8 @@
     "semantic_hash": ""
   },
   "docs/architecture/04-search-by-ingredients/1-discovery/01-discovery-notes.md": {
-    "mtime": 1798001261.2563763,
-    "seen": 1798004923.1645832,
+    "mtime": 1798022500.7317038,
+    "seen": 1798111090.864612,
     "ast_hash": "c57a8904295165e72913c6e68b251eeb",
     "semantic_hash": ""
   },
@@ -1086,68 +1086,68 @@
     "semantic_hash": ""
   },
   "docs/architecture/04-search-by-ingredients/2-design/01-options-and-decision.md": {
-    "mtime": 1798000737.4616866,
-    "seen": 1798004923.1645858,
+    "mtime": 1798022500.7317038,
+    "seen": 1798111090.8646154,
     "ast_hash": "ce4e93ef6c4a9b615262c9a3f32116a5",
     "semantic_hash": ""
   },
   "docs/architecture/04-search-by-ingredients/2-design/02-vision-and-goals.md": {
-    "mtime": 1798000737.4626873,
-    "seen": 1798004923.164587,
+    "mtime": 1798022500.7317038,
+    "seen": 1798111090.8646166,
     "ast_hash": "d89a9f28387ea7e2c0dc9434cf5b4747",
     "semantic_hash": ""
   },
   "docs/architecture/04-search-by-ingredients/2-design/03-system-architecture.md": {
-    "mtime": 1798013607.4622767,
-    "seen": 1798013826.073397,
+    "mtime": 1798022500.7317038,
+    "seen": 1798111090.864618,
     "ast_hash": "4e8d0481458a93bc09a0695636747bc2",
     "semantic_hash": ""
   },
   "docs/architecture/04-search-by-ingredients/2-design/04-domain-model.md": {
-    "mtime": 1798013806.762871,
-    "seen": 1798013826.0733984,
+    "mtime": 1798022500.7317038,
+    "seen": 1798111090.8646195,
     "ast_hash": "f6d6bda8f7e81492aa7a68fce24b371b",
     "semantic_hash": ""
   },
   "docs/architecture/04-search-by-ingredients/2-design/05-workflow.md": {
-    "mtime": 1798001370.317797,
-    "seen": 1798004923.1645906,
+    "mtime": 1798022500.7317038,
+    "seen": 1798111090.8646207,
     "ast_hash": "1b5198e32ff771c739e8b9923641ab76",
     "semantic_hash": ""
   },
   "docs/architecture/04-search-by-ingredients/2-design/06-guardrails-and-reliability.md": {
-    "mtime": 1798000737.4679396,
-    "seen": 1798004923.1645916,
+    "mtime": 1798022500.7317038,
+    "seen": 1798111090.8646224,
     "ast_hash": "9d942c731e1925013d6bb90e7d328aa1",
     "semantic_hash": ""
   },
   "docs/architecture/04-search-by-ingredients/2-design/07-testing-strategy.md": {
-    "mtime": 1798001370.3186846,
-    "seen": 1798004923.164593,
+    "mtime": 1798022500.7317038,
+    "seen": 1798111090.8646235,
     "ast_hash": "422801a40b9fb5c94b174475d318f498",
     "semantic_hash": ""
   },
   "docs/architecture/04-search-by-ingredients/2-design/08-docker-runtime.md": {
-    "mtime": 1798000737.4702852,
-    "seen": 1798004923.164594,
+    "mtime": 1798022500.7317038,
+    "seen": 1798111090.8646252,
     "ast_hash": "dcd7adf6b6738bbb4af573e1caf88fac",
     "semantic_hash": ""
   },
   "docs/architecture/04-search-by-ingredients/2-design/09-open-decisions.md": {
-    "mtime": 1798013627.23003,
-    "seen": 1798013826.0734057,
+    "mtime": 1798022500.7317038,
+    "seen": 1798111090.8646266,
     "ast_hash": "031d0aa0078aaf77ec3c3c34efdd37ff",
     "semantic_hash": ""
   },
   "docs/architecture/04-search-by-ingredients/2-design/README.md": {
-    "mtime": 1798004771.4846368,
-    "seen": 1798004923.1645966,
+    "mtime": 1798022500.7410347,
+    "seen": 1798111090.864628,
     "ast_hash": "4c0087761a1bc8c6b83b6b14481ff753",
     "semantic_hash": ""
   },
   "docs/architecture/04-search-by-ingredients/3-decisions/01-owner-decisions.md": {
-    "mtime": 1798013623.4089296,
-    "seen": 1798013826.0734088,
+    "mtime": 1798022500.7410347,
+    "seen": 1798111090.8646293,
     "ast_hash": "3f1108a6624a550b2f9f7922f8cf8b62",
     "semantic_hash": ""
   },
@@ -1158,38 +1158,38 @@
     "semantic_hash": ""
   },
   "docs/architecture/04-search-by-ingredients/4-build/00-roadmap.md": {
-    "mtime": 1798014071.8301294,
-    "seen": 1798014079.1472576,
+    "mtime": 1798022500.7410347,
+    "seen": 1798111090.8646324,
     "ast_hash": "44b93c57ce2b307a8f4638f026b428eb",
     "semantic_hash": ""
   },
   "docs/architecture/04-search-by-ingredients/4-build/01-slice-catalogue-query-contract.md": {
-    "mtime": 1798004814.1013527,
-    "seen": 1798004923.164601,
+    "mtime": 1798022500.7410347,
+    "seen": 1798111090.8646338,
     "ast_hash": "98dbd8c545ef787fab94776acc38e86e",
     "semantic_hash": ""
   },
   "docs/architecture/04-search-by-ingredients/4-build/02-slice-ingredient-comparison-and-ranking.md": {
-    "mtime": 1798013803.3090818,
-    "seen": 1798013826.0734146,
+    "mtime": 1798022500.7410347,
+    "seen": 1798111090.8646352,
     "ast_hash": "3468ef5b8f88f54f7a18be37bbfdb22c",
     "semantic_hash": ""
   },
   "docs/architecture/04-search-by-ingredients/4-build/03-slice-unknown-input-and-no-match.md": {
-    "mtime": 1798014071.847658,
-    "seen": 1798014079.147262,
+    "mtime": 1798022500.7410347,
+    "seen": 1798111090.8646367,
     "ast_hash": "0460a496152974632d9a57a3fa881c36",
     "semantic_hash": ""
   },
   "docs/architecture/04-search-by-ingredients/4-build/04-slice-search-flow-integration.md": {
-    "mtime": 1798000737.4796386,
-    "seen": 1798004923.1646047,
+    "mtime": 1798022500.7410347,
+    "seen": 1798111090.8646379,
     "ast_hash": "b767856deb875710303b9e51e49aef05",
     "semantic_hash": ""
   },
   "docs/architecture/04-search-by-ingredients/4-build/README.md": {
-    "mtime": 1798004771.4858637,
-    "seen": 1798004923.1646056,
+    "mtime": 1798022500.7410347,
+    "seen": 1798111090.8646395,
     "ast_hash": "f0a208aab6c874fb619edf1cdf56dfdc",
     "semantic_hash": ""
   },
@@ -1200,14 +1200,14 @@
     "semantic_hash": ""
   },
   "docs/architecture/04-search-by-ingredients/README.md": {
-    "mtime": 1798014071.8222399,
-    "seen": 1798014079.147268,
+    "mtime": 1798022500.7410347,
+    "seen": 1798111090.8646426,
     "ast_hash": "9588ab598641c479f48edcaaa00c9aaa",
     "semantic_hash": ""
   },
   "docs/architecture/05-search-by-dish-name/1-discovery/01-discovery-notes.md": {
-    "mtime": 1798001134.909098,
-    "seen": 1798004923.1646094,
+    "mtime": 1798022500.7410347,
+    "seen": 1798111090.8646438,
     "ast_hash": "4faae07e7b1f71e7f012e9a276badcc4",
     "semantic_hash": ""
   },
@@ -1260,8 +1260,8 @@
     "semantic_hash": ""
   },
   "docs/architecture/05-search-by-dish-name/2-design/08-implementation-roadmap.md": {
-    "mtime": 1798001134.9083927,
-    "seen": 1798004923.1646206,
+    "mtime": 1798022500.7477381,
+    "seen": 1798111090.8646579,
     "ast_hash": "d98540834e7a5d06163044d38439ce24",
     "semantic_hash": ""
   },
@@ -1272,26 +1272,26 @@
     "semantic_hash": ""
   },
   "docs/architecture/05-search-by-dish-name/2-design/10-open-decisions.md": {
-    "mtime": 1798001014.4105,
-    "seen": 1798004923.1646228,
+    "mtime": 1798022500.7477381,
+    "seen": 1798111090.8646607,
     "ast_hash": "0dd5da4c5cf65608d4c6544f43c86061",
     "semantic_hash": ""
   },
   "docs/architecture/05-search-by-dish-name/2-design/README.md": {
-    "mtime": 1798001134.9083927,
-    "seen": 1798004923.164624,
+    "mtime": 1798022500.7477381,
+    "seen": 1798111090.8646622,
     "ast_hash": "80ce75d884b53530105ad6fd8534c26c",
     "semantic_hash": ""
   },
   "docs/architecture/05-search-by-dish-name/3-decisions/01-design-review.md": {
-    "mtime": 1798001134.909098,
-    "seen": 1798004923.1646252,
+    "mtime": 1798022500.7477381,
+    "seen": 1798111090.8646636,
     "ast_hash": "995b64546b27c900a6963062dce50461",
     "semantic_hash": ""
   },
   "docs/architecture/05-search-by-dish-name/3-decisions/02-owner-decisions.md": {
-    "mtime": 1798001482.0877197,
-    "seen": 1798004923.1646264,
+    "mtime": 1798022500.7477381,
+    "seen": 1798111090.864665,
     "ast_hash": "9ada6403d3d3c69abb6697611fa6ee31",
     "semantic_hash": ""
   },
@@ -1302,14 +1302,14 @@
     "semantic_hash": ""
   },
   "docs/architecture/05-search-by-dish-name/4-build/00-roadmap.md": {
-    "mtime": 1798001455.0182436,
-    "seen": 1798004923.1646287,
+    "mtime": 1798022500.7477381,
+    "seen": 1798111090.864668,
     "ast_hash": "c2bc4aa77659d0503e17627a2bee7b74",
     "semantic_hash": ""
   },
   "docs/architecture/05-search-by-dish-name/4-build/01-slice-docker-walking-skeleton.md": {
-    "mtime": 1798001450.3255286,
-    "seen": 1798004923.16463,
+    "mtime": 1798022500.7477381,
+    "seen": 1798111090.8646693,
     "ast_hash": "666d903e28351db4c901d9abbe1ec0a2",
     "semantic_hash": ""
   },
@@ -1386,8 +1386,8 @@
     "semantic_hash": ""
   },
   "docs/architecture/06-search-results/2-design/06-reliability-and-scalability.md": {
-    "mtime": 1798001234.448086,
-    "seen": 1798004923.1646454,
+    "mtime": 1798022500.7477381,
+    "seen": 1798111090.8646894,
     "ast_hash": "44c8f6f253a33193cc69bb96e5ad7756",
     "semantic_hash": ""
   },
@@ -1398,26 +1398,26 @@
     "semantic_hash": ""
   },
   "docs/architecture/06-search-results/2-design/08-implementation-roadmap.md": {
-    "mtime": 1798001437.1340065,
-    "seen": 1798004923.1646476,
+    "mtime": 1798022500.7477381,
+    "seen": 1798111090.8646924,
     "ast_hash": "d5c2c6a6fb22d4c3eb5ca4ab221f03c5",
     "semantic_hash": ""
   },
   "docs/architecture/06-search-results/2-design/09-docker-runtime.md": {
-    "mtime": 1798001025.8080015,
-    "seen": 1798004923.164649,
+    "mtime": 1798022500.7477381,
+    "seen": 1798111090.8646936,
     "ast_hash": "f87adf1feb39bff54af35b1e41021aeb",
     "semantic_hash": ""
   },
   "docs/architecture/06-search-results/2-design/10-open-decisions.md": {
-    "mtime": 1798001300.285151,
-    "seen": 1798004923.1646502,
+    "mtime": 1798022500.7477381,
+    "seen": 1798111090.8646953,
     "ast_hash": "ae58de2452af7c7a701c42775b90d432",
     "semantic_hash": ""
   },
   "docs/architecture/06-search-results/2-design/README.md": {
-    "mtime": 1798001025.8080015,
-    "seen": 1798004923.1646516,
+    "mtime": 1798022500.7477381,
+    "seen": 1798111090.8646965,
     "ast_hash": "d5267486ba7ade3b5af8e77bbee947e9",
     "semantic_hash": ""
   },
@@ -1428,8 +1428,8 @@
     "semantic_hash": ""
   },
   "docs/architecture/06-search-results/3-decisions/02-design-review.md": {
-    "mtime": 1798001139.9697762,
-    "seen": 1798004923.1646538,
+    "mtime": 1798022500.7477381,
+    "seen": 1798111090.8646996,
     "ast_hash": "60d52630ab623cb49d8d5b78b05970d9",
     "semantic_hash": ""
   },
@@ -1440,20 +1440,20 @@
     "semantic_hash": ""
   },
   "docs/architecture/06-search-results/4-build/00-roadmap.md": {
-    "mtime": 1798001025.8080015,
-    "seen": 1798004923.1646562,
+    "mtime": 1798022500.7477381,
+    "seen": 1798111090.8647027,
     "ast_hash": "75dc91726ee1e7cd77aa6d05e51a1124",
     "semantic_hash": ""
   },
   "docs/architecture/06-search-results/4-build/01-slice-docker-walking-skeleton.md": {
-    "mtime": 1798001185.899394,
-    "seen": 1798004923.1646574,
+    "mtime": 1798022500.7477381,
+    "seen": 1798111090.864704,
     "ast_hash": "fc5915c95e9430269bcb0da8cfa057ff",
     "semantic_hash": ""
   },
   "docs/architecture/06-search-results/4-build/02-slice-initial-grouped-results.md": {
-    "mtime": 1798001466.9767015,
-    "seen": 1798004923.1646585,
+    "mtime": 1798022500.7477381,
+    "seen": 1798111090.8647056,
     "ast_hash": "d3694cdabb87f0df7f33abc03d1175e8",
     "semantic_hash": ""
   },
@@ -1512,8 +1512,8 @@
     "semantic_hash": ""
   },
   "docs/architecture/07-recipe-details/2-design/02-system-architecture.md": {
-    "mtime": 1798001031.356733,
-    "seen": 1798004923.1646707,
+    "mtime": 1798022500.7477381,
+    "seen": 1798111090.864721,
     "ast_hash": "7c22dd8ac811ef4c01041c6e5c97f9d7",
     "semantic_hash": ""
   },
@@ -1560,8 +1560,8 @@
     "semantic_hash": ""
   },
   "docs/architecture/07-recipe-details/2-design/10-open-decisions.md": {
-    "mtime": 1798001031.356733,
-    "seen": 1798004923.1646802,
+    "mtime": 1798022500.7477381,
+    "seen": 1798111090.8647332,
     "ast_hash": "20443946208424f08a5f49d8b80dda99",
     "semantic_hash": ""
   },
@@ -1590,14 +1590,14 @@
     "semantic_hash": ""
   },
   "docs/architecture/07-recipe-details/4-build/00-roadmap.md": {
-    "mtime": 1798001031.356733,
-    "seen": 1798004923.164686,
+    "mtime": 1798022500.7477381,
+    "seen": 1798111090.864741,
     "ast_hash": "63aa92fc5c7f104de78c9536b2560cca",
     "semantic_hash": ""
   },
   "docs/architecture/07-recipe-details/4-build/01-slice-docker-walking-skeleton.md": {
-    "mtime": 1798001441.8743591,
-    "seen": 1798004923.1646874,
+    "mtime": 1798022500.7477381,
+    "seen": 1798111090.8647425,
     "ast_hash": "65a0189951fdb7bf5a262c1e17018f25",
     "semantic_hash": ""
   },
@@ -1644,92 +1644,92 @@
     "semantic_hash": ""
   },
   "docs/architecture/08-recipe-data-preparation/1-discovery/01-discovery-notes.md": {
-    "mtime": 1798015378.3455129,
-    "seen": 1798015407.3595083,
+    "mtime": 1798022500.7634654,
+    "seen": 1798111090.8647552,
     "ast_hash": "23c3780c1c857eb6ea874100b5c7e452",
     "semantic_hash": ""
   },
   "docs/architecture/08-recipe-data-preparation/2-design/01-options-and-decision.md": {
-    "mtime": 1798013162.898533,
-    "seen": 1798013237.995141,
+    "mtime": 1798022500.7634654,
+    "seen": 1798111090.8647566,
     "ast_hash": "7b2cf76023c082219b7766bc34c46cd1",
     "semantic_hash": ""
   },
   "docs/architecture/08-recipe-data-preparation/2-design/02-system-architecture.md": {
-    "mtime": 1798009412.6607425,
-    "seen": 1798009476.592625,
+    "mtime": 1798022500.7634654,
+    "seen": 1798111090.864758,
     "ast_hash": "bd0db1606d58e7b806c9b7a08525df81",
     "semantic_hash": ""
   },
   "docs/architecture/08-recipe-data-preparation/2-design/03-domain-model.md": {
-    "mtime": 1798001386.9092445,
-    "seen": 1798004923.1647005,
+    "mtime": 1798022500.7634654,
+    "seen": 1798111090.8647592,
     "ast_hash": "bb82f6884476e4c4ef82739f4b13c068",
     "semantic_hash": ""
   },
   "docs/architecture/08-recipe-data-preparation/2-design/04-workflows.md": {
-    "mtime": 1798001386.910245,
-    "seen": 1798004923.1647017,
+    "mtime": 1798022500.7663248,
+    "seen": 1798111090.8647609,
     "ast_hash": "dadcfa6d0db5c04c9194b6943fad1d92",
     "semantic_hash": ""
   },
   "docs/architecture/08-recipe-data-preparation/2-design/05-technical-decisions.md": {
-    "mtime": 1798015378.3588593,
-    "seen": 1798015407.359516,
+    "mtime": 1798022500.7663248,
+    "seen": 1798111090.8647623,
     "ast_hash": "3eae92786688dedc09a6d1a9dbeea1ca",
     "semantic_hash": ""
   },
   "docs/architecture/08-recipe-data-preparation/2-design/06-guardrails-and-reliability.md": {
-    "mtime": 1798000881.167993,
-    "seen": 1798004923.164704,
+    "mtime": 1798022500.7663248,
+    "seen": 1798111090.8647637,
     "ast_hash": "c4f5f306ac1365b98078d987cafa5ed3",
     "semantic_hash": ""
   },
   "docs/architecture/08-recipe-data-preparation/2-design/07-testing-and-roadmap.md": {
-    "mtime": 1798009412.6617432,
-    "seen": 1798009476.5926325,
+    "mtime": 1798022500.768858,
+    "seen": 1798111090.8647652,
     "ast_hash": "48c9d96df26385b60f8b7d38e3b53fb4",
     "semantic_hash": ""
   },
   "docs/architecture/08-recipe-data-preparation/2-design/08-docker-runtime.md": {
-    "mtime": 1798000864.0916574,
-    "seen": 1798004923.1647067,
+    "mtime": 1798022500.768858,
+    "seen": 1798111090.8647664,
     "ast_hash": "36ba2219ef4ed8959078a6d5be4786fc",
     "semantic_hash": ""
   },
   "docs/architecture/08-recipe-data-preparation/2-design/09-open-decisions.md": {
-    "mtime": 1798013477.924723,
-    "seen": 1798013826.073551,
+    "mtime": 1798022500.768858,
+    "seen": 1798111090.8647678,
     "ast_hash": "c7182b41e6bd1b4d72a4e855347d2ebe",
     "semantic_hash": ""
   },
   "docs/architecture/08-recipe-data-preparation/2-design/README.md": {
-    "mtime": 1798013162.8975344,
-    "seen": 1798013237.995157,
+    "mtime": 1798022500.768858,
+    "seen": 1798111090.8647692,
     "ast_hash": "c9df042285da825e38dead2b4c6ca626",
     "semantic_hash": ""
   },
   "docs/architecture/08-recipe-data-preparation/3-decisions/01-design-review.md": {
-    "mtime": 1798001395.6346495,
-    "seen": 1798004923.1647103,
+    "mtime": 1798022500.768858,
+    "seen": 1798111090.8647707,
     "ast_hash": "f3a20e0ee5ea32f3c53cbf3ab1123b0a",
     "semantic_hash": ""
   },
   "docs/architecture/08-recipe-data-preparation/4-build/00-roadmap.md": {
-    "mtime": 1798015369.52663,
-    "seen": 1798015407.3595264,
+    "mtime": 1798022500.768858,
+    "seen": 1798111090.8647718,
     "ast_hash": "d30073c85f5be100a4eea3763aefc655",
     "semantic_hash": ""
   },
   "docs/architecture/08-recipe-data-preparation/4-build/01-slice-docker-walking-skeleton.md": {
-    "mtime": 1798013228.740241,
-    "seen": 1798013237.995162,
+    "mtime": 1798022500.768858,
+    "seen": 1798111090.8647733,
     "ast_hash": "9db37b6b39cad5cd4e9c609c4eb0bd72",
     "semantic_hash": ""
   },
   "docs/architecture/08-recipe-data-preparation/4-build/02-slice-import-and-quality-report.md": {
-    "mtime": 1798015570.9758258,
-    "seen": 1798015575.4107497,
+    "mtime": 1798022500.768858,
+    "seen": 1798111090.864775,
     "ast_hash": "69e20339fa36777701f381c6a9fc6049",
     "semantic_hash": ""
   },
@@ -1740,8 +1740,8 @@
     "semantic_hash": ""
   },
   "docs/architecture/08-recipe-data-preparation/4-build/04-slice-main-ingredient-search.md": {
-    "mtime": 1798009424.600889,
-    "seen": 1798009476.5926461,
+    "mtime": 1798022500.774774,
+    "seen": 1798111090.8647778,
     "ast_hash": "f5aa5bbd363eaf32234043a698ef410f",
     "semantic_hash": ""
   },
@@ -1788,8 +1788,8 @@
     "semantic_hash": ""
   },
   "docs/architecture/09-essential-and-optional-ingredients/2-design/02-system-architecture.md": {
-    "mtime": 1798001058.8578162,
-    "seen": 1798004923.164726,
+    "mtime": 1798022500.774774,
+    "seen": 1798111090.8647902,
     "ast_hash": "153fd806ac923189fac8799d33ab55c5",
     "semantic_hash": ""
   },
@@ -1830,32 +1830,32 @@
     "semantic_hash": ""
   },
   "docs/architecture/09-essential-and-optional-ingredients/2-design/09-docker-runtime.md": {
-    "mtime": 1798001058.8633223,
-    "seen": 1798004923.1647341,
+    "mtime": 1798022500.774774,
+    "seen": 1798111090.864801,
     "ast_hash": "c040b6a63457c00a2508173a71b20592",
     "semantic_hash": ""
   },
   "docs/architecture/09-essential-and-optional-ingredients/2-design/10-open-decisions.md": {
-    "mtime": 1798013487.945135,
-    "seen": 1798013826.073586,
+    "mtime": 1798022500.774774,
+    "seen": 1798111090.8648024,
     "ast_hash": "b3a485163f6535af97119b0925bce90a",
     "semantic_hash": ""
   },
   "docs/architecture/09-essential-and-optional-ingredients/2-design/README.md": {
-    "mtime": 1798001058.8578162,
-    "seen": 1798004923.1647365,
+    "mtime": 1798022500.774774,
+    "seen": 1798111090.8648038,
     "ast_hash": "d212660dac6e82d02fb404cb32bc3efd",
     "semantic_hash": ""
   },
   "docs/architecture/09-essential-and-optional-ingredients/3-decisions/01-planner-decisions.md": {
-    "mtime": 1798013487.9464045,
-    "seen": 1798013826.073589,
+    "mtime": 1798022500.774774,
+    "seen": 1798111090.8648052,
     "ast_hash": "4a150e749b98e72b2671c4727b5265fd",
     "semantic_hash": ""
   },
   "docs/architecture/09-essential-and-optional-ingredients/3-decisions/02-design-review.md": {
-    "mtime": 1798001227.1676872,
-    "seen": 1798004923.164739,
+    "mtime": 1798022500.7791595,
+    "seen": 1798111090.8648067,
     "ast_hash": "8c15ae6a41eb953a53dd276b8f228aa0",
     "semantic_hash": ""
   },
@@ -1866,14 +1866,14 @@
     "semantic_hash": ""
   },
   "docs/architecture/09-essential-and-optional-ingredients/4-build/00-roadmap.md": {
-    "mtime": 1798013477.924723,
-    "seen": 1798013826.0735934,
+    "mtime": 1798022500.7791595,
+    "seen": 1798111090.8648098,
     "ast_hash": "7b7a124482d9cc6cdfad4db5a94c1da7",
     "semantic_hash": ""
   },
   "docs/architecture/09-essential-and-optional-ingredients/4-build/01-slice-docker-walking-skeleton.md": {
-    "mtime": 1798001199.1953664,
-    "seen": 1798004923.1647425,
+    "mtime": 1798022500.7791595,
+    "seen": 1798111090.864811,
     "ast_hash": "b82e28829e77f4b480ec1c233008d89c",
     "semantic_hash": ""
   },
@@ -1932,8 +1932,8 @@
     "semantic_hash": ""
   },
   "docs/architecture/10-agent-and-tools/2-design/00-options-and-decision.md": {
-    "mtime": 1798001261.2563763,
-    "seen": 1798004923.1647542,
+    "mtime": 1798022500.7791595,
+    "seen": 1798111090.8648267,
     "ast_hash": "b8d41438ed70237c0a37898df991fdd4",
     "semantic_hash": ""
   },
@@ -1944,8 +1944,8 @@
     "semantic_hash": ""
   },
   "docs/architecture/10-agent-and-tools/2-design/02-system-architecture.md": {
-    "mtime": 1798001092.0536397,
-    "seen": 1798004923.1647565,
+    "mtime": 1798022500.7791595,
+    "seen": 1798111090.8648295,
     "ast_hash": "f1a38853e6547ca6659f5c23cfe1c51c",
     "semantic_hash": ""
   },
@@ -1992,26 +1992,26 @@
     "semantic_hash": ""
   },
   "docs/architecture/10-agent-and-tools/2-design/10-open-decisions.md": {
-    "mtime": 1798001092.055147,
-    "seen": 1798004923.164767,
+    "mtime": 1798022500.7791595,
+    "seen": 1798111090.8648422,
     "ast_hash": "a9f164a932900868e156d6b189036263",
     "semantic_hash": ""
   },
   "docs/architecture/10-agent-and-tools/2-design/README.md": {
-    "mtime": 1798001092.0536397,
-    "seen": 1798004923.164768,
+    "mtime": 1798022500.7791595,
+    "seen": 1798111090.8648436,
     "ast_hash": "a03937839821112ab2cc0c855c6cb281",
     "semantic_hash": ""
   },
   "docs/architecture/10-agent-and-tools/3-decisions/01-planner-decisions.md": {
-    "mtime": 1798001092.055147,
-    "seen": 1798004923.1647692,
+    "mtime": 1798022500.7791595,
+    "seen": 1798111090.864845,
     "ast_hash": "dde2e8aef8f717109e4f3849690bcb75",
     "semantic_hash": ""
   },
   "docs/architecture/10-agent-and-tools/3-decisions/02-design-review.md": {
-    "mtime": 1798001098.327669,
-    "seen": 1798004923.1647706,
+    "mtime": 1798022500.7791595,
+    "seen": 1798111090.8648467,
     "ast_hash": "4afcbbf47ab00291e98497048f0e4082",
     "semantic_hash": ""
   },
@@ -2022,69 +2022,69 @@
     "semantic_hash": ""
   },
   "docs/architecture/10-agent-and-tools/4-build/00-roadmap.md": {
-    "mtime": 1798001098.327669,
-    "seen": 1798004923.1647727,
+    "mtime": 1798022500.7791595,
+    "seen": 1798111090.864851,
     "ast_hash": "823d67e0e5eb912265370d5c59fb3524",
     "semantic_hash": ""
   },
   "docs/architecture/10-agent-and-tools/4-build/01-slice-docker-walking-skeleton.md": {
-    "mtime": 1798001203.2662404,
-    "seen": 1798004923.1647742,
+    "mtime": 1798022500.7791595,
+    "seen": 1798111090.8648524,
     "ast_hash": "0e4ad460c87f50cadecff29f73658ffb",
     "semantic_hash": ""
   },
   "docs/architecture/10-agent-and-tools/4-build/02-slice-tool-registry-and-dispatch.md": {
-    "mtime": 1797314638.3780496,
-    "seen": 1798004923.1647754,
-    "ast_hash": "fb7b47979ce1d061a4a7c32e7cb3b892",
+    "mtime": 1798111067.6758552,
+    "seen": 1798111090.8648539,
+    "ast_hash": "bf651c2b64f8a52c430cfcb6e0513abd",
     "semantic_hash": ""
   },
   "docs/architecture/10-agent-and-tools/4-build/03-slice-model-interpretation-and-phrasing.md": {
-    "mtime": 1797314638.3808615,
-    "seen": 1798004923.1647766,
-    "ast_hash": "74d698d4db8fe9809fbc23cb15dcb24e",
+    "mtime": 1798111067.674855,
+    "seen": 1798111090.864855,
+    "ast_hash": "5c043c55fc7a296bcf3cc156c0497883",
     "semantic_hash": ""
   },
   "docs/architecture/10-agent-and-tools/4-build/04-slice-two-chain-wiring.md": {
-    "mtime": 1797314638.4032335,
-    "seen": 1798004923.1647778,
-    "ast_hash": "86020f943c0f374495828efb15a4646c",
+    "mtime": 1798111067.6758552,
+    "seen": 1798111090.8648565,
+    "ast_hash": "74db47bc0eeaba3a05406d4136c82569",
     "semantic_hash": ""
   },
   "docs/architecture/10-agent-and-tools/4-build/05-slice-guardrail-scenarios.md": {
-    "mtime": 1797314638.4032335,
-    "seen": 1798004923.1647828,
-    "ast_hash": "2815d52c2b2b2966eac90ad091ea5c7a",
+    "mtime": 1798111067.6758552,
+    "seen": 1798111090.864858,
+    "ast_hash": "02e5feb54550404b6feb382975f38f01",
     "semantic_hash": ""
   },
   "docs/architecture/10-agent-and-tools/4-build/README.md": {
-    "mtime": 1797314638.3527958,
-    "seen": 1798004923.1647842,
-    "ast_hash": "8ee2e29836b5532fe6f397098b724d2e",
+    "mtime": 1798111067.6758552,
+    "seen": 1798111090.8648593,
+    "ast_hash": "72f5d1553c5086ea56ad8458492702cd",
     "semantic_hash": ""
   },
   "docs/architecture/10-agent-and-tools/5-results/README.md": {
-    "mtime": 1797314638.4032335,
-    "seen": 1798004923.1647854,
-    "ast_hash": "076cd7bd21ba5ceaaf62a55e659732d8",
+    "mtime": 1798111057.1000028,
+    "seen": 1798111090.8648608,
+    "ast_hash": "7e8beef7dcaa47544226b2e7adc23d38",
     "semantic_hash": ""
   },
   "docs/architecture/10-agent-and-tools/README.md": {
-    "mtime": 1797314568.3077545,
-    "seen": 1798004923.1647866,
-    "ast_hash": "2c30f578a6a05427dfa6b350a5a2da34",
+    "mtime": 1798111067.674855,
+    "seen": 1798111090.8648634,
+    "ast_hash": "2ba4741d7e773d2601dd0ed3087ee2cb",
     "semantic_hash": ""
   },
   "docs/architecture/13-coding-standards.md": {
-    "mtime": 1798001300.285151,
-    "seen": 1798004923.164788,
+    "mtime": 1798022500.7791595,
+    "seen": 1798111090.864865,
     "ast_hash": "ea8791488ccb4936db591a22a0ac469b",
     "semantic_hash": ""
   },
   "docs/architecture/README.md": {
-    "mtime": 1798015369.5139902,
-    "seen": 1798015407.359622,
-    "ast_hash": "eff38a43a9c469de46f42a828c13357e",
+    "mtime": 1798111076.9003582,
+    "seen": 1798111090.8648663,
+    "ast_hash": "a1ab04c829d6ecb54319c2513cbf3ce7",
     "semantic_hash": ""
   },
   "docs/architecture/recipe-agent-features.md": {
@@ -2136,159 +2136,489 @@
     "semantic_hash": ""
   },
   "src/fridge_to_fork/recipe_data/__init__.py": {
-    "mtime": 1798013189.474925,
-    "seen": 1798013237.9944751,
+    "mtime": 1798022501.0693822,
+    "seen": 1798111090.8643198,
     "ast_hash": "2b093f0ef05d88f7769bb6b666b48f8e",
     "semantic_hash": ""
   },
   "tests/recipe_data/test_package.py": {
-    "mtime": 1798013180.851106,
-    "seen": 1798013237.9944797,
+    "mtime": 1798022501.0834682,
+    "seen": 1798111090.8643944,
     "ast_hash": "65b5d9a334db0a82370b664df942a80f",
     "semantic_hash": ""
   },
   "src/fridge_to_fork/ingredient_search/matching.py": {
-    "mtime": 1798013758.0524006,
-    "seen": 1798013826.0731654,
+    "mtime": 1798022501.0693822,
+    "seen": 1798111090.8643126,
     "ast_hash": "f404fc2246d42b007029c17237ae3ac2",
     "semantic_hash": ""
   },
   "tests/ingredient_search/test_matching.py": {
-    "mtime": 1798013748.2613542,
-    "seen": 1798013826.073173,
+    "mtime": 1798022501.0834682,
+    "seen": 1798111090.8643808,
     "ast_hash": "730e947708020a506beabb02abbd9c29",
     "semantic_hash": ""
   },
   "src/fridge_to_fork/ingredient_search/outcomes.py": {
-    "mtime": 1798013938.3378444,
-    "seen": 1798014079.1470108,
+    "mtime": 1798022501.0693822,
+    "seen": 1798111090.864314,
     "ast_hash": "7c526a1d546c2a5e0754786d3bc7b730",
     "semantic_hash": ""
   },
   "tests/ingredient_search/test_outcomes.py": {
-    "mtime": 1798013922.3602026,
-    "seen": 1798014079.1470203,
+    "mtime": 1798022501.0834682,
+    "seen": 1798111090.8643827,
     "ast_hash": "b03f58bdbd1a166cbefd82d9c9149f10",
     "semantic_hash": ""
   },
   "src/fridge_to_fork/recipe_data/errors.py": {
-    "mtime": 1798014939.3727534,
-    "seen": 1798015407.359124,
+    "mtime": 1798022501.0781453,
+    "seen": 1798111090.8643253,
     "ast_hash": "d3cf0acfc31e5d3ba61c42ca319336b3",
     "semantic_hash": ""
   },
   "src/fridge_to_fork/recipe_data/importer/__init__.py": {
-    "mtime": 1798015542.8303626,
-    "seen": 1798015575.41032,
+    "mtime": 1798022501.0781453,
+    "seen": 1798111090.864327,
     "ast_hash": "bb455ba13e7d7e67622e08aedead5898",
     "semantic_hash": ""
   },
   "src/fridge_to_fork/recipe_data/importer/inputs.py": {
-    "mtime": 1798014976.7588716,
-    "seen": 1798015407.3591275,
+    "mtime": 1798022501.0781453,
+    "seen": 1798111090.864331,
     "ast_hash": "30a0d5488a12c71a6ec00ef959a57a87",
     "semantic_hash": ""
   },
   "src/fridge_to_fork/recipe_data/importer/models.py": {
-    "mtime": 1798014954.2463496,
-    "seen": 1798015407.3591287,
+    "mtime": 1798022501.0781453,
+    "seen": 1798111090.8643322,
     "ast_hash": "d52abb38da0281dd0966a898bcf64bc6",
     "semantic_hash": ""
   },
   "src/fridge_to_fork/recipe_data/importer/validation.py": {
-    "mtime": 1798015496.8832448,
-    "seen": 1798015575.4103339,
+    "mtime": 1798022501.0834682,
+    "seen": 1798111090.8643382,
     "ast_hash": "1f67f7bba0507fc00ba50df9623b4fe5",
     "semantic_hash": ""
   },
   "src/fridge_to_fork/recipe_data/quality/__init__.py": {
-    "mtime": 1798015181.7550864,
-    "seen": 1798015407.3591313,
+    "mtime": 1798022501.0834682,
+    "seen": 1798111090.8643422,
     "ast_hash": "18923595153e01dffba39f524d045146",
     "semantic_hash": ""
   },
   "src/fridge_to_fork/recipe_data/quality/reporting.py": {
-    "mtime": 1798015106.6262498,
-    "seen": 1798015407.3591328,
+    "mtime": 1798022501.0834682,
+    "seen": 1798111090.8643436,
     "ast_hash": "16972e90e03698012896b19849d765a3",
     "semantic_hash": ""
   },
   "src/fridge_to_fork/recipe_data/schema.py": {
-    "mtime": 1798015119.510079,
-    "seen": 1798015407.359134,
-    "ast_hash": "42f0fb222c97f43bb9363deaa7272bab",
+    "mtime": 1798094792.0531304,
+    "seen": 1798111090.8643467,
+    "ast_hash": "c1cb818f1534eae8398bf81da61e204b",
     "semantic_hash": ""
   },
   "src/fridge_to_fork/recipe_data/snapshots/__init__.py": {
-    "mtime": 1798015542.8303626,
-    "seen": 1798015575.410341,
+    "mtime": 1798022501.0834682,
+    "seen": 1798111090.8643484,
     "ast_hash": "5c3023d9b4fb8b095f981c9153e1f1b5",
     "semantic_hash": ""
   },
   "src/fridge_to_fork/recipe_data/snapshots/repository.py": {
-    "mtime": 1798015527.0474875,
-    "seen": 1798015575.4103441,
+    "mtime": 1798022501.0834682,
+    "seen": 1798111090.8643515,
     "ast_hash": "876830c22e5874078514f961c99d4b08",
     "semantic_hash": ""
   },
   "tests/recipe_data/conftest.py": {
-    "mtime": 1798015207.9903798,
-    "seen": 1798015407.3591437,
+    "mtime": 1798022501.0834682,
+    "seen": 1798111090.8643856,
     "ast_hash": "294bf695a76c7246eee3bf74b2241091",
     "semantic_hash": ""
   },
   "tests/recipe_data/test_import_quality_and_promotion.py": {
-    "mtime": 1798014726.406533,
-    "seen": 1798015407.359145,
+    "mtime": 1798022501.0834682,
+    "seen": 1798111090.86439,
     "ast_hash": "608654785f9bfed7f38b575301d989c9",
     "semantic_hash": ""
   },
   "tests/recipe_data/test_import_validation.py": {
-    "mtime": 1798015284.8862877,
-    "seen": 1798015407.3591464,
+    "mtime": 1798022501.0834682,
+    "seen": 1798111090.8643913,
     "ast_hash": "e91c228bae28e80e1716433ddca1801b",
     "semantic_hash": ""
   },
   "src/fridge_to_fork/recipe_data/importer/common.py": {
-    "mtime": 1798015442.7383018,
-    "seen": 1798015575.4103227,
+    "mtime": 1798022501.0781453,
+    "seen": 1798111090.8643284,
     "ast_hash": "0ea8552e393a4826a6546031643be394",
     "semantic_hash": ""
   },
   "src/fridge_to_fork/recipe_data/importer/ingredient_validation.py": {
-    "mtime": 1798015480.4642675,
-    "seen": 1798015575.4103246,
+    "mtime": 1798022501.0781453,
+    "seen": 1798111090.8643298,
     "ast_hash": "793188ecc181f920c69aeb8703763e82",
     "semantic_hash": ""
   },
   "src/fridge_to_fork/recipe_data/importer/nutrition_validation.py": {
-    "mtime": 1798015469.1972997,
-    "seen": 1798015575.4103293,
+    "mtime": 1798022501.0781453,
+    "seen": 1798111090.8643339,
     "ast_hash": "20b5d01a5d9a0b96e707bd9ba594c5c9",
     "semantic_hash": ""
   },
   "src/fridge_to_fork/recipe_data/importer/records.py": {
-    "mtime": 1798015442.7383018,
-    "seen": 1798015575.4103308,
+    "mtime": 1798022501.0781453,
+    "seen": 1798111090.8643353,
     "ast_hash": "db998443e50ca1c9856012b2f16f0fdf",
     "semantic_hash": ""
   },
   "src/fridge_to_fork/recipe_data/importer/source_validation.py": {
-    "mtime": 1798015454.1143546,
-    "seen": 1798015575.4103327,
+    "mtime": 1798022501.0781453,
+    "seen": 1798111090.8643367,
     "ast_hash": "51e35cb6eb9e3a1f34801abd90d52643",
     "semantic_hash": ""
   },
   "src/fridge_to_fork/recipe_data/snapshots/promotion.py": {
-    "mtime": 1798015536.5692387,
-    "seen": 1798015575.4103427,
+    "mtime": 1798022501.0834682,
+    "seen": 1798111090.8643498,
     "ast_hash": "fe4a3b8a6368f8148ee7e5cbb7dc3da6",
     "semantic_hash": ""
   },
   "src/fridge_to_fork/recipe_data/snapshots/staging.py": {
-    "mtime": 1798015515.3169432,
-    "seen": 1798015575.410346,
+    "mtime": 1798022501.0834682,
+    "seen": 1798111090.8643532,
     "ast_hash": "17a2c21fc7bb7bd11c93fc2dd1688342",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/accounts/__init__.py": {
+    "mtime": 1798108578.8211153,
+    "seen": 1798111090.86428,
+    "ast_hash": "a9254c6a0c0dfcafcd82ec4345b0724e",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/accounts/contracts.py": {
+    "mtime": 1798108547.0316138,
+    "seen": 1798111090.8642817,
+    "ast_hash": "9391c05ba6f4bc947fda4c58aa6905e8",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/accounts/identity.py": {
+    "mtime": 1798108547.0316138,
+    "seen": 1798111090.864283,
+    "ast_hash": "e51b7ece4cb296b4e7431dd82bf0ccf7",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/accounts/service.py": {
+    "mtime": 1798108578.8211153,
+    "seen": 1798111090.8642845,
+    "ast_hash": "10dc13243a74b4df44dfca566a7b2daa",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/agent_tools/__init__.py": {
+    "mtime": 1798110154.302147,
+    "seen": 1798111090.8642857,
+    "ast_hash": "3de5fa6198c8e51c72f9fb512d8f63a5",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/agent_tools/adapters.py": {
+    "mtime": 1798110667.406931,
+    "seen": 1798111090.864287,
+    "ast_hash": "8c6b6ad348444b351d3cb71de82c2840",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/agent_tools/contracts.py": {
+    "mtime": 1798109551.1061466,
+    "seen": 1798111090.8642883,
+    "ast_hash": "751aab786a269a39ba1712e3f7ff2ee4",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/agent_tools/fakes.py": {
+    "mtime": 1798109575.8364432,
+    "seen": 1798111090.8642893,
+    "ast_hash": "b71395fc1fc0f80a6e7cae481e669b46",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/agent_tools/model.py": {
+    "mtime": 1798109662.6155915,
+    "seen": 1798111090.8642905,
+    "ast_hash": "aa2014473d8127820bbc93d18a07ead9",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/agent_tools/registry.py": {
+    "mtime": 1798109564.5877705,
+    "seen": 1798111090.8642917,
+    "ast_hash": "9206e79c6f76cae12d25665bdc1b2681",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/agent_tools/service.py": {
+    "mtime": 1798110339.2076693,
+    "seen": 1798111090.8642933,
+    "ast_hash": "f0f49d2f24d9cef1c92d2d5e4fba1b89",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/app_schema.py": {
+    "mtime": 1798109006.974107,
+    "seen": 1798111090.8642948,
+    "ast_hash": "6e76eae4b753b8af814899789a89c641",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/conversations/__init__.py": {
+    "mtime": 1798108680.166683,
+    "seen": 1798111090.8642979,
+    "ast_hash": "5c10232ce7ae744deadde613c0775493",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/conversations/service.py": {
+    "mtime": 1798108680.166683,
+    "seen": 1798111090.8642993,
+    "ast_hash": "116bf25df28a404cbbe3d260e210227f",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/ingredient_roles/__init__.py": {
+    "mtime": 1798094412.188561,
+    "seen": 1798111090.8643022,
+    "ast_hash": "2b536043d2f41e7be17bb58758848025",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/ingredient_roles/classifier.py": {
+    "mtime": 1798094433.4434605,
+    "seen": 1798111090.8643036,
+    "ast_hash": "f4715b49d3615e85b3e482fe86b44f10",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/ingredient_roles/contracts.py": {
+    "mtime": 1798094420.4681742,
+    "seen": 1798111090.8643048,
+    "ast_hash": "931542e507e549b3837e1dea7830c28f",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/ingredient_roles/validation.py": {
+    "mtime": 1798094433.4434605,
+    "seen": 1798111090.8643062,
+    "ast_hash": "bb547d8ee610b5f41c76ce1d26eb29a7",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/preferences/__init__.py": {
+    "mtime": 1798108680.1721559,
+    "seen": 1798111090.864317,
+    "ast_hash": "fc60811e8889722d5d70eb738b46559e",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/preferences/service.py": {
+    "mtime": 1798108680.1721559,
+    "seen": 1798111090.8643181,
+    "ast_hash": "2575cc6c2487f9a7222f2464b98f309c",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/recipe_data/detail_read.py": {
+    "mtime": 1798094888.5681896,
+    "seen": 1798111090.8643212,
+    "ast_hash": "5d68315ae8420716d094c4fddc3e7f76",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/recipe_data/dish_search.py": {
+    "mtime": 1798094881.0616076,
+    "seen": 1798111090.8643227,
+    "ast_hash": "532ff005c679168488a42b35c24bc797",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/recipe_data/enrichment.py": {
+    "mtime": 1798094977.0939856,
+    "seen": 1798111090.8643236,
+    "ast_hash": "f981fcbf5e6cc82beb13c0131f59cac8",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/recipe_data/ingredient_catalog.py": {
+    "mtime": 1798094833.4247587,
+    "seen": 1798111090.8643394,
+    "ast_hash": "744ddcfca083896b741eb43643822452",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/recipe_data/nutrition.py": {
+    "mtime": 1798108392.2441592,
+    "seen": 1798111090.8643408,
+    "ast_hash": "6e197c0bd6ef8b26600bf77550879ff0",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/recipe_data/roles.py": {
+    "mtime": 1798094504.1311116,
+    "seen": 1798111090.864345,
+    "ast_hash": "e46e948e9ede3695182ca64497d31243",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/recipe_data/substitutions.py": {
+    "mtime": 1798094888.9011323,
+    "seen": 1798111090.8643546,
+    "ast_hash": "30d4d4d2ea196b0b68cdd48135e10c6a",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/recipe_data/web_recipes.py": {
+    "mtime": 1798094977.4625695,
+    "seen": 1798111090.8643558,
+    "ast_hash": "ddda67e777791f01dd8048e9ca8f2359",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/recipes/__init__.py": {
+    "mtime": 1798109143.4021432,
+    "seen": 1798111090.8643572,
+    "ast_hash": "a277abf93f3cd20df87c6f0622c31203",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/recipes/service.py": {
+    "mtime": 1798109143.4021432,
+    "seen": 1798111090.8643584,
+    "ast_hash": "dc34433b9c9b2a921ad1d930f7504f4e",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/search_results/__init__.py": {
+    "mtime": 1798109036.5033784,
+    "seen": 1798111090.8643596,
+    "ast_hash": "066aba62f8fc7f9b882c3baf2fd29c73",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/search_results/contracts.py": {
+    "mtime": 1798109046.1036441,
+    "seen": 1798111090.864361,
+    "ast_hash": "a68bd1fd1fd33a1bf6e936ab8f80a2b7",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/search_results/service.py": {
+    "mtime": 1798109092.4732869,
+    "seen": 1798111090.864362,
+    "ast_hash": "0067b3b250038098ac008c6698ab36b8",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/search_start/__init__.py": {
+    "mtime": 1798108887.8960552,
+    "seen": 1798111090.8643632,
+    "ast_hash": "28d8254821c0fd58f6939f470954a29c",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/search_start/contracts.py": {
+    "mtime": 1798108819.4797099,
+    "seen": 1798111090.8643646,
+    "ast_hash": "daa0c268ffdfbfcf8e4c8b04de60e15d",
+    "semantic_hash": ""
+  },
+  "src/fridge_to_fork/search_start/service.py": {
+    "mtime": 1798110154.3171487,
+    "seen": 1798111090.8643658,
+    "ast_hash": "de40a0692c166067da35e1e54bf5612a",
+    "semantic_hash": ""
+  },
+  "tests/accounts/test_accounts_flow.py": {
+    "mtime": 1798108736.9972827,
+    "seen": 1798111090.864367,
+    "ast_hash": "8cad1a5266f382873ff0c8c6d3d79e13",
+    "semantic_hash": ""
+  },
+  "tests/agent_tools/conftest.py": {
+    "mtime": 1798110271.1514988,
+    "seen": 1798111090.8643687,
+    "ast_hash": "b43fa90ede20c95ac954f2f85333c21e",
+    "semantic_hash": ""
+  },
+  "tests/agent_tools/test_chains_integration.py": {
+    "mtime": 1798110622.5700967,
+    "seen": 1798111090.8643699,
+    "ast_hash": "8dd753363cffbadb7e158b037b9287fa",
+    "semantic_hash": ""
+  },
+  "tests/agent_tools/test_guardrail_scenarios.py": {
+    "mtime": 1798110925.729944,
+    "seen": 1798111090.8643713,
+    "ast_hash": "571189ca1c5f8d4ea69747874ba59ca4",
+    "semantic_hash": ""
+  },
+  "tests/agent_tools/test_model_boundary.py": {
+    "mtime": 1798110385.8130834,
+    "seen": 1798111090.8643725,
+    "ast_hash": "058b11898f12e10e57902273b618fd01",
+    "semantic_hash": ""
+  },
+  "tests/agent_tools/test_registry.py": {
+    "mtime": 1798110339.2220063,
+    "seen": 1798111090.864374,
+    "ast_hash": "dc87b1e765fdde5952cc9431809e3298",
+    "semantic_hash": ""
+  },
+  "tests/conftest.py": {
+    "mtime": 1798094394.7360218,
+    "seen": 1798111090.8643754,
+    "ast_hash": "562edeece19304cd91c8d9e91d8f2569",
+    "semantic_hash": ""
+  },
+  "tests/conversations/test_conversations.py": {
+    "mtime": 1798109172.071419,
+    "seen": 1798111090.8643765,
+    "ast_hash": "7cc2a5f6e1aed498a9c98593579ee45a",
+    "semantic_hash": ""
+  },
+  "tests/ingredient_roles/test_classification_and_review.py": {
+    "mtime": 1798094521.6645806,
+    "seen": 1798111090.8643777,
+    "ast_hash": "ca8a266b30f734196f0cd47298da019a",
+    "semantic_hash": ""
+  },
+  "tests/preferences/test_preferences.py": {
+    "mtime": 1798108704.1658745,
+    "seen": 1798111090.864384,
+    "ast_hash": "94871fa646f5a757a87166117f6191d3",
+    "semantic_hash": ""
+  },
+  "tests/recipe_data/test_dish_and_nutrition_search.py": {
+    "mtime": 1798094635.8255858,
+    "seen": 1798111090.864387,
+    "ast_hash": "26a1a87746e91060a9f1226300d72294",
+    "semantic_hash": ""
+  },
+  "tests/recipe_data/test_enrichment.py": {
+    "mtime": 1798094659.802348,
+    "seen": 1798111090.8643885,
+    "ast_hash": "0a5185e3475b1a11f592756958d675b3",
+    "semantic_hash": ""
+  },
+  "tests/recipe_data/test_ingredient_catalog.py": {
+    "mtime": 1798094616.5216062,
+    "seen": 1798111090.8643928,
+    "ast_hash": "1ff69b0401c34cc7f00bfbe24fd78fb5",
+    "semantic_hash": ""
+  },
+  "tests/recipe_data/test_web_recipes.py": {
+    "mtime": 1798094659.8279064,
+    "seen": 1798111090.864396,
+    "ast_hash": "60aabb3e34ba71a9f2d4c0c0ed4dfac6",
+    "semantic_hash": ""
+  },
+  "tests/recipes/test_details.py": {
+    "mtime": 1798109364.0142417,
+    "seen": 1798111090.8643973,
+    "ast_hash": "3ce84a0971e6c14e385070c30c74fef2",
+    "semantic_hash": ""
+  },
+  "tests/search_results/test_results.py": {
+    "mtime": 1798109069.7982838,
+    "seen": 1798111090.8643985,
+    "ast_hash": "82420e8bee270d7ad5f1bffe1f5316a4",
+    "semantic_hash": ""
+  },
+  "tests/search_start/test_search_start_and_flow.py": {
+    "mtime": 1798108961.1116917,
+    "seen": 1798111090.8644001,
+    "ast_hash": "722c5a466d3288cbaf316e009a417fbc",
+    "semantic_hash": ""
+  },
+  "docs/architecture/10-agent-and-tools/3-decisions/03-implementation-gate-record.md": {
+    "mtime": 1798111057.094995,
+    "seen": 1798111090.864848,
+    "ast_hash": "87adaa60f7d3860c539e0f6df08926fb",
+    "semantic_hash": ""
+  },
+  "docs/architecture/10-agent-and-tools/5-results/guardrail-scenario-evidence.md": {
+    "mtime": 1798111057.094995,
+    "seen": 1798111090.8648622,
+    "ast_hash": "0d903355f4c82e8dd7340711da360046",
     "semantic_hash": ""
   }
 }

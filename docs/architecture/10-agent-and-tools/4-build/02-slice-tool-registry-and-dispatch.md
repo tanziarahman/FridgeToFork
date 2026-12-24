@@ -42,8 +42,9 @@ state, or provider calls here.
 
 ## Done checklist
 
-- [ ] Gate 1 recorded: per-tool argument/result shapes and taxonomy frozen.
-- [ ] Envelope fields (auth, conversation, generation) propagated unchanged.
-- [ ] Fake tools live only behind contracts; no fake data presented as real
+- [x] Gate 1 recorded: per-tool argument/result shapes and taxonomy frozen
+  (`docs/architecture/10-agent-and-tools/3-decisions/03-implementation-gate-record.md`).
+- [x] Envelope fields (auth, conversation, generation) propagated unchanged.
+- [x] Fake tools live only behind contracts; no fake data presented as real
   catalogue data outside tests/demo fixtures.
-- [ ] Focused and full Docker tests pass.
+- [x] Focused and full Docker tests pass.

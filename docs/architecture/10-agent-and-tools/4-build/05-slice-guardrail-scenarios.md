@@ -38,8 +38,14 @@ No new features, frameworks, eval platforms, or provider integrations.
 
 ## Done checklist
 
-- [ ] Gate 3 recorded: live model wired or fakes retained for the demo.
-- [ ] Scenario evidence saved under `5-results/`.
-- [ ] No scenario required a design change outside Feature 10's boundaries;
-  any found gap is recorded in `3-decisions/` before fixing.
-- [ ] Full Docker suite and browser journeys pass.
+- [x] Gate 3 recorded: live model wired or fakes retained for the demo
+  (fakes retained per F10-D07; see
+  `../3-decisions/03-implementation-gate-record.md`).
+- [x] Scenario evidence saved under `5-results/`
+  (`guardrail-scenario-evidence.md`).
+- [x] No scenario required a design change outside Feature 10's boundaries;
+  any found gap is recorded in `3-decisions/` before fixing (none required).
+- [x] Full Docker suite passes (`make test`: 145 passed).
+- [ ] Browser journeys pass — not run; no browser UI exists in the current
+  backend/service-layer implementation (documented in
+  `../5-results/guardrail-scenario-evidence.md`).

@@ -39,7 +39,7 @@ No live provider, no prompt tuning program, no real tool adapters yet.
 
 ## Done checklist
 
-- [ ] Gate 2 recorded: context bounds and envelope/generation handling.
-- [ ] Typed paths still make zero model calls (regression assertion).
-- [ ] Clarification and validation states are user-visible and distinct.
-- [ ] Focused and full Docker tests pass with the fake model.
+- [x] Gate 2 recorded: context bounds and envelope/generation handling.
+- [x] Typed paths still make zero model calls (regression assertion).
+- [x] Clarification and validation states are user-visible and distinct.
+- [x] Focused and full Docker tests pass with the fake model.

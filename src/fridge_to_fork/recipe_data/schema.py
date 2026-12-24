@@ -127,6 +127,131 @@ SCHEMA_STATEMENTS: tuple[str, ...] = (
         PRIMARY KEY (snapshot_version, canonical_name)
     )
     """,
+    """
+    CREATE TABLE IF NOT EXISTS classification_run (
+        run_id TEXT PRIMARY KEY,
+        snapshot_version TEXT NOT NULL REFERENCES data_snapshot(snapshot_version)
+            ON DELETE CASCADE,
+        classifier_version TEXT NOT NULL,
+        status TEXT NOT NULL,
+        eligible_recipes INTEGER NOT NULL,
+        completed_recipes INTEGER NOT NULL,
+        incomplete_recipes INTEGER NOT NULL,
+        cache_hit_recipes INTEGER NOT NULL,
+        provider_calls INTEGER NOT NULL,
+        report_path TEXT NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL,
+        updated_at TIMESTAMPTZ NOT NULL
+    )
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS snapshot_ingredient_role (
+        snapshot_version TEXT NOT NULL REFERENCES data_snapshot(snapshot_version)
+            ON DELETE CASCADE,
+        source_srno TEXT NOT NULL,
+        canonical_name TEXT NOT NULL,
+        role TEXT,
+        confidence DOUBLE PRECISION,
+        method TEXT NOT NULL,
+        classifier_version TEXT NOT NULL,
+        review_status TEXT NOT NULL,
+        run_id TEXT NOT NULL,
+        source_run_id TEXT NOT NULL,
+        cache_key TEXT NOT NULL,
+        reviewer TEXT,
+        reason TEXT,
+        updated_at TIMESTAMPTZ NOT NULL,
+        PRIMARY KEY (snapshot_version, source_srno, canonical_name)
+    )
+    """,
+    """
+    CREATE INDEX IF NOT EXISTS idx_snapshot_ingredient_role_cache_key
+        ON snapshot_ingredient_role (cache_key)
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS snapshot_ingredient_nutrition_overlay (
+        snapshot_version TEXT NOT NULL REFERENCES data_snapshot(snapshot_version)
+            ON DELETE CASCADE,
+        canonical_name TEXT NOT NULL,
+        fdc_id TEXT NOT NULL,
+        matched_description TEXT NOT NULL,
+        data_type TEXT NOT NULL,
+        nutrients_per_100g JSONB NOT NULL,
+        mapping_review_status TEXT NOT NULL,
+        approved_by TEXT,
+        transform_version TEXT NOT NULL,
+        updated_at TIMESTAMPTZ NOT NULL,
+        PRIMARY KEY (snapshot_version, canonical_name)
+    )
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS snapshot_recipe_nutrition_overlay (
+        snapshot_version TEXT NOT NULL REFERENCES data_snapshot(snapshot_version)
+            ON DELETE CASCADE,
+        source_srno TEXT NOT NULL,
+        calories_per_serving DOUBLE PRECISION,
+        protein_g_per_serving DOUBLE PRECISION,
+        carbs_g_per_serving DOUBLE PRECISION,
+        fat_g_per_serving DOUBLE PRECISION,
+        quality_status TEXT NOT NULL,
+        transform_version TEXT NOT NULL,
+        updated_at TIMESTAMPTZ NOT NULL,
+        PRIMARY KEY (snapshot_version, source_srno)
+    )
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS nutrition_enrichment_job (
+        job_id TEXT PRIMARY KEY,
+        snapshot_version TEXT NOT NULL REFERENCES data_snapshot(snapshot_version)
+            ON DELETE CASCADE,
+        transform_version TEXT NOT NULL,
+        canonical_name TEXT NOT NULL,
+        status TEXT NOT NULL,
+        lease_owner TEXT,
+        lease_generation INTEGER NOT NULL DEFAULT 0,
+        lease_expires_at TIMESTAMPTZ,
+        attempt_count INTEGER NOT NULL DEFAULT 0,
+        last_error TEXT,
+        candidate_fdc_id TEXT,
+        candidate_description TEXT,
+        candidate_data_type TEXT,
+        candidate_score DOUBLE PRECISION,
+        candidate_nutrients_per_100g JSONB,
+        created_at TIMESTAMPTZ NOT NULL,
+        updated_at TIMESTAMPTZ NOT NULL,
+        UNIQUE (snapshot_version, transform_version, canonical_name)
+    )
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS provider_quota_ledger (
+        provider_name TEXT PRIMARY KEY,
+        used_units INTEGER NOT NULL DEFAULT 0,
+        updated_at TIMESTAMPTZ NOT NULL
+    )
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS permitted_web_recipe_cache (
+        cache_key TEXT PRIMARY KEY,
+        normalized_query TEXT NOT NULL,
+        title TEXT NOT NULL,
+        source_url TEXT NOT NULL,
+        ingredients JSONB NOT NULL,
+        steps JSONB NOT NULL,
+        servings INTEGER,
+        prep_time_mins INTEGER,
+        cook_time_mins INTEGER,
+        permission_basis TEXT NOT NULL,
+        parser_version TEXT NOT NULL,
+        pricing_version TEXT NOT NULL,
+        nutrition JSONB NOT NULL,
+        fetched_at TIMESTAMPTZ NOT NULL,
+        expires_at TIMESTAMPTZ NOT NULL
+    )
+    """,
+    """
+    CREATE INDEX IF NOT EXISTS idx_permitted_web_recipe_cache_query
+        ON permitted_web_recipe_cache (normalized_query, expires_at)
+    """,
 )
 
 

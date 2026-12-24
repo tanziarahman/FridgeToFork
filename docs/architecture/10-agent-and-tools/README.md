@@ -5,10 +5,11 @@ application: which tools exist, what each one accepts and returns, what the
 model may and may not decide, and how the two search chains run
 deterministically through those tools.
 
-**Status:** Planner-written discovery, draft design, planner decisions, and
-build plan. This project will not go into production, so the plan favours a
-small working demo over production hardening. No implementation approval is
-recorded here.
+**Status:** Implemented in the modular monolith (backend/service layer) with
+Docker tests passing as of 2026-12-24. Fakes remain the default for the
+non-production demo. Gate records and guardrail evidence are in
+[`3-decisions/03-implementation-gate-record.md`](3-decisions/03-implementation-gate-record.md)
+and [`5-results/guardrail-scenario-evidence.md`](5-results/guardrail-scenario-evidence.md).
 
 See [`1-discovery/01-discovery-notes.md`](1-discovery/01-discovery-notes.md),
 [`2-design/README.md`](2-design/README.md), and

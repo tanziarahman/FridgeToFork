@@ -39,7 +39,7 @@ contracts; no direct DB/provider access from the registry.
 
 ## Done checklist
 
-- [ ] All nine tools implemented behind contracts by their owners.
-- [ ] Chain sequences match the design; fallback trigger verified by tests.
-- [ ] Preference rerun and stale-discard verified end-to-end.
-- [ ] Focused and full Docker tests pass.
+- [x] All nine tools implemented behind contracts by their owners.
+- [x] Chain sequences match the design; fallback trigger verified by tests.
+- [x] Preference rerun and stale-discard verified end-to-end.
+- [x] Focused and full Docker tests pass.
