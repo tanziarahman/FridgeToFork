@@ -218,7 +218,7 @@ class ToolRegistry:
         if not envelope.account_id.strip() or not envelope.conversation_id.strip():
             return False
         if self._authorize is None:
-            return True
+            return False
         try:
             return bool(self._authorize(envelope.account_id, envelope.conversation_id))
         except Exception:

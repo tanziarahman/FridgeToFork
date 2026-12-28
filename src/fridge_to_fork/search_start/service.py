@@ -155,7 +155,7 @@ class SearchApplication:
         self._dish_searcher = dish_searcher or search_local_dishes
         self._web_fallback = web_fallback
         self._transient_store = transient_store or TransientWebRecipeStore()
-        self._web_admission = web_admission or (lambda _a, _c: True)
+        self._web_admission = web_admission
         self._dns_resolver = dns_resolver
         self._clock = clock or (lambda: datetime.now(UTC))
         self._dispatch_override = dispatch_override
@@ -274,6 +274,11 @@ class SearchApplication:
                         stored_pref_revision = int(
                             stored_request.get("preference_revision", pref_revision)
                         )
+                        if stored_pref_revision != pref_revision:
+                            raise PreferenceRevisionConflict(
+                                "Preferences changed since this search failed; "
+                                "start a new search."
+                            )
                         cursor.execute(
                             """
                             UPDATE app_idempotency
@@ -838,7 +843,9 @@ class SearchApplication:
                 terminal_status=TerminalSearchStatus.WEB_FALLBACK_UNAVAILABLE,
                 action="SHOW_NO_MATCH",
             )
-        if not self._web_admission(account_id, conversation_id):
+        if self._web_admission is None or not self._web_admission(
+            account_id, conversation_id
+        ):
             return SearchExecutionResult(
                 **base,
                 terminal_status=TerminalSearchStatus.WEB_FALLBACK_UNAVAILABLE,

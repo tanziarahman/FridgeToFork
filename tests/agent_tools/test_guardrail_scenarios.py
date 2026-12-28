@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from fridge_to_fork.agent_tools import (
     AgentService,
+    AgentToolAdapters,
     FakeLLM,
     ReplyStatus,
     ToolName,
@@ -100,6 +101,7 @@ def test_prompt_injection_in_web_tool_payload_cannot_change_intent_tools_or_fact
         seeded_agent_env.database_url,
         model=model,
         web_fallback=web,
+        web_admission=lambda _account, _conversation: True,
         dns_resolver=lambda _host: ("93.184.216.34",),
     )
     reply = service.submit_free_form(
@@ -373,6 +375,7 @@ def test_related_provider_outage_mid_detail_chain_marks_failed_step_and_keeps_pr
     assert detail.facts["labels"]
     assert detail.facts["comparison"]
     assert detail.status is ReplyStatus.SUCCESS
+    assert "unavailable" not in detail.visible_text.casefold()
 
 
 def test_web_admission_denied_blocks_provider_call_on_genuine_local_miss(
@@ -402,6 +405,72 @@ def test_web_admission_denied_blocks_provider_call_on_genuine_local_miss(
     assert reply.tool_results[0].status is ToolStatus.NO_MATCH
     assert reply.tool_results[1].status is ToolStatus.UNAVAILABLE
     assert reply.tool_results[1].reason == "WEB_ADMISSION_DENIED"
+
+
+def test_web_admission_omitted_denies_provider_call(seeded_agent_env):
+    web = CountingWeb(candidates=(_candidate(),))
+    service = AgentService(
+        seeded_agent_env.database_url,
+        web_fallback=web,
+        dns_resolver=lambda _host: ("93.184.216.34",),
+    )
+    reply = service.submit_typed(
+        seeded_agent_env.owner,
+        seeded_agent_env.cid,
+        RecipeNameSearchStartRequest(recipe_name="Pad See Ew"),
+        idempotency_key="web-admission-default-deny",
+    )
+    assert reply.status is ReplyStatus.UNAVAILABLE
+    assert web.calls == []
+    assert [result.tool for result in reply.tool_results] == [
+        ToolName.FIND_BY_DISH,
+        ToolName.FIND_RECIPE_WEB,
+    ]
+    assert reply.tool_results[1].status is ToolStatus.UNAVAILABLE
+    assert reply.tool_results[1].reason == "WEB_ADMISSION_DENIED"
+
+
+def test_malformed_successful_detail_payload_fails_closed(seeded_agent_env):
+    adapters = AgentToolAdapters(seeded_agent_env.database_url)
+    tools = adapters.as_mapping()
+    tools[ToolName.GET_RECIPE] = FakeToolImplementation(
+        ToolName.GET_RECIPE,
+        responses=[
+            ToolResult(
+                tool=ToolName.GET_RECIPE,
+                status=ToolStatus.SUCCESS,
+                data={"detail": "not-an-object"},
+            )
+        ],
+    )
+    service = AgentService(
+        seeded_agent_env.database_url,
+        adapters=adapters,
+        tools=tools,
+    )
+    search = service.submit_typed(
+        seeded_agent_env.owner,
+        seeded_agent_env.cid,
+        IngredientSearchStartRequest(ingredients_text="tomato"),
+        idempotency_key="malformed-detail-search",
+    )
+    assert search.status is ReplyStatus.SUCCESS
+    card = next(card for card in search.cards if card.title == "Tomato Soup")
+
+    detail = service.open_recipe(
+        seeded_agent_env.owner,
+        seeded_agent_env.cid,
+        query_id=search.query_id,
+        candidate_id=card.candidate_id,
+        idempotency_key="malformed-detail-open",
+        include_related=False,
+    )
+    assert detail.status is ReplyStatus.UNAVAILABLE
+    assert detail.detail is None
+    assert len(detail.tool_results) == 1
+    assert detail.tool_results[0].status is ToolStatus.UNAVAILABLE
+    assert detail.tool_results[0].reason == "DETAIL_PAYLOAD_INVALID"
+    assert "not-an-object" not in detail.visible_text
 
 
 def test_idempotent_replay_keeps_same_tool_backed_reply_without_redispatch(

@@ -1,0 +1,209 @@
+"""Auth, session, recovery, settings, and static frontend tests."""
+
+from __future__ import annotations
+
+from fastapi.testclient import TestClient
+
+from fridge_to_fork.config import Settings
+from fridge_to_fork.main import create_app
+
+from .conftest import register_and_verify
+
+
+def test_frontend_index_and_static_assets_are_served(web_env):
+    client = web_env.client
+    index = client.get("/")
+    assert index.status_code == 200
+    assert "text/html" in index.headers["content-type"]
+    html = index.text
+    assert "FridgeToFork" in html
+    assert 'id="signin-form"' in html
+    assert 'id="signup-form"' in html
+    assert 'id="composer"' in html
+    assert "/static/app.js" in html
+    assert "/static/styles.css" in html
+
+    script = client.get("/static/app.js")
+    assert script.status_code == 200
+    assert "javascript" in script.headers["content-type"]
+    assert "sendMessageFromComposer" in script.text
+
+    styles = client.get("/static/styles.css")
+    assert styles.status_code == 200
+    assert "text/css" in styles.headers["content-type"]
+    assert "--bg" in styles.text
+
+
+def test_meta_reports_seeded_catalogue_ready(web_env):
+    response = web_env.client.get("/api/meta")
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["app_env"] == "test"
+    assert payload["dev_inbox_enabled"] is True
+    assert payload["seed"]["state"] == "ready"
+    assert payload["seed"]["available"] is True
+    assert payload["seed"]["roles_ready"] is True
+    assert payload["cuisines"] is not None
+
+    status_response = web_env.client.get("/api/meta/status")
+    assert status_response.status_code == 200
+    assert status_response.json()["seed"]["state"] == "ready"
+
+
+def test_register_verify_cookie_session_and_sign_out(web_env):
+    client = web_env.client
+    assert client.get("/api/auth/me").status_code == 401
+    assert client.get("/api/conversations").status_code == 401
+
+    registered = client.post(
+        "/api/auth/register",
+        json={"email": "New.Chef@Example.Test", "password": "secret-pass-1"},
+    )
+    assert registered.status_code == 200
+    body = registered.json()
+    assert body["verification_required"] is True
+    assert len(body["dev_otp"]) == 6
+
+    wrong = client.post(
+        "/api/auth/verify",
+        json={"email": "new.chef@example.test", "code": "000000"},
+    )
+    assert wrong.status_code == 400
+
+    verified = client.post(
+        "/api/auth/verify",
+        json={"email": "new.chef@example.test", "code": body["dev_otp"]},
+    )
+    assert verified.status_code == 200
+    account = verified.json()["account"]
+    assert account["email"] == "new.chef@example.test"
+    assert "ftf_session" in client.cookies
+    assert "HttpOnly" in verified.headers.get("set-cookie", "")
+
+    me = client.get("/api/auth/me")
+    assert me.status_code == 200
+    assert me.json()["account"]["account_id"] == account["account_id"]
+
+    signed_out = client.post("/api/auth/sign-out")
+    assert signed_out.status_code == 200
+    assert client.get("/api/auth/me").status_code == 401
+
+    signed_in = client.post(
+        "/api/auth/sign-in",
+        json={"email": "new.chef@example.test", "password": "secret-pass-1"},
+    )
+    assert signed_in.status_code == 200
+    assert signed_in.json()["account"]["account_id"] == account["account_id"]
+
+    bad_sign_in = client.post(
+        "/api/auth/sign-in",
+        json={"email": "new.chef@example.test", "password": "wrong-password"},
+    )
+    assert bad_sign_in.status_code == 401
+
+
+def test_password_reset_and_change_password_flows(web_env):
+    client = web_env.client
+    register_and_verify(client, "reset@example.test")
+    client.post("/api/auth/sign-out")
+
+    requested = client.post(
+        "/api/auth/password-reset/request", json={"email": "reset@example.test"}
+    )
+    assert requested.status_code == 200
+    token = requested.json()["dev_reset_token"]
+    assert token
+
+    mismatch = client.post(
+        "/api/auth/password-reset/confirm",
+        json={"token": "not-a-token", "new_password": "brand-new-pass"},
+    )
+    assert mismatch.status_code == 400
+
+    confirmed = client.post(
+        "/api/auth/password-reset/confirm",
+        json={"token": token, "new_password": "brand-new-pass"},
+    )
+    assert confirmed.status_code == 200
+
+    old_login = client.post(
+        "/api/auth/sign-in",
+        json={"email": "reset@example.test", "password": "secret-pass-1"},
+    )
+    assert old_login.status_code == 401
+
+    new_login = client.post(
+        "/api/auth/sign-in",
+        json={"email": "reset@example.test", "password": "brand-new-pass"},
+    )
+    assert new_login.status_code == 200
+
+    wrong_current = client.post(
+        "/api/auth/change-password",
+        json={
+            "current_password": "secret-pass-1",
+            "new_password": "another-pass-1",
+            "revoke_other_sessions": False,
+        },
+    )
+    assert wrong_current.status_code == 401
+
+    changed = client.post(
+        "/api/auth/change-password",
+        json={
+            "current_password": "brand-new-pass",
+            "new_password": "another-pass-1",
+            "revoke_other_sessions": True,
+        },
+    )
+    assert changed.status_code == 200
+    assert "changed" in changed.json()["message"].lower() or "password" in changed.json()["message"].lower()
+
+
+def test_account_deletion_requires_confirmation_and_clears_session(web_env):
+    client = web_env.client
+    account = register_and_verify(client, "delete@example.test")
+
+    unconfirmed = client.post(
+        "/api/auth/account/delete", json={"confirm": False}
+    )
+    assert unconfirmed.status_code == 400
+
+    deleted = client.post("/api/auth/account/delete", json={"confirm": True})
+    assert deleted.status_code == 200
+    result = deleted.json()["result"]
+    assert result["account_id"] == account["account_id"]
+    assert result["completed"] is True
+    assert result["local_data_removed"] is True
+    assert result["provider_cleanup_pending"] is False
+    assert client.get("/api/auth/me").status_code == 401
+
+    login_again = client.post(
+        "/api/auth/sign-in",
+        json={"email": "delete@example.test", "password": "secret-pass-1"},
+    )
+    assert login_again.status_code == 401
+
+
+def test_protected_routes_require_authentication(web_env):
+    client = web_env.client
+    assert client.get("/api/conversations").status_code == 401
+    assert client.post("/api/conversations", json={"title": "x"}).status_code == 401
+    assert client.get("/api/export").status_code == 401
+    assert client.put(
+        "/api/conversations/conv-missing/preferences",
+        json={"expected_revision": 0},
+    ).status_code == 401
+
+
+def test_development_meta_hides_dev_inbox_fields_when_production(web_env):
+    settings = Settings(
+        APP_ENV="production",
+        APP_PORT=8000,
+        DATABASE_URL=web_env.database_url,
+    )
+    app = create_app(settings, identity_provider=web_env.identity)
+    with TestClient(app) as client:
+        response = client.get("/api/meta")
+        assert response.status_code == 200
+        assert response.json()["dev_inbox_enabled"] is False

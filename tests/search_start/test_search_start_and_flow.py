@@ -267,6 +267,29 @@ def test_catalog_failure_is_not_no_match_and_retry_reuses_turn(actor, isolated_d
     assert history[0].metadata["idempotency_key"] == "retry-key"
 
 
+def test_failed_search_retry_rejects_changed_preferences(actor, isolated_database_url):
+    owner, cid = actor
+    catalog = FakeCatalog(_catalog_response())
+    catalog.raise_error = True
+    app = SearchApplication(isolated_database_url, catalog=catalog)
+    preferences = PreferenceService(isolated_database_url)
+    request = IngredientSearchStartRequest(ingredients_text="tomato")
+
+    failed = app.submit(owner, cid, request, idempotency_key="retry-stale-pref")
+    assert failed.terminal_status is TerminalSearchStatus.FAILED
+    preferences.update(owner, cid, 0, PreferenceUpdate(diet="vegetarian"))
+
+    with pytest.raises(PreferenceRevisionConflict):
+        app.submit(owner, cid, request, idempotency_key="retry-stale-pref")
+    assert len(catalog.calls) == 1
+
+    catalog.raise_error = False
+    fresh = app.submit(owner, cid, request, idempotency_key="retry-fresh-pref")
+    assert fresh.terminal_status is TerminalSearchStatus.SUCCESS
+    assert fresh.preference_revision == 1
+    assert catalog.calls[-1].preferences.diet.value == "vegetarian"
+
+
 def test_cuisine_validation_and_stale_selection():
     options = CuisineOptionsResponse(
         snapshot_version="snap-2",
@@ -301,6 +324,7 @@ def test_dish_preference_miss_never_calls_web_and_valid_relaxation_requires_conf
         isolated_database_url,
         dish_searcher=searcher,
         web_fallback=web,
+        web_admission=lambda _account, _conversation: True,
         transient_store=TransientWebRecipeStore(),
     )
     result = app.submit(
@@ -405,6 +429,7 @@ def test_genuine_local_miss_runs_single_web_fallback_and_marks_unverified(actor,
         dish_searcher=searcher,
         web_fallback=web,
         transient_store=store,
+        web_admission=lambda _account, _conversation: True,
         dns_resolver=lambda host: ("93.184.216.34",),
     )
     result = app.submit(
@@ -437,6 +462,7 @@ def test_genuine_local_miss_runs_single_web_fallback_and_marks_unverified(actor,
         dish_searcher=FakeDishSearcher({"Pad See Ew": miss}),
         web_fallback=web2,
         transient_store=TransientWebRecipeStore(),
+        web_admission=lambda _account, _conversation: True,
         dns_resolver=lambda host: ("93.184.216.34",),
     )
     cautious = app2.submit(
@@ -462,6 +488,7 @@ def test_web_provider_failure_and_invalid_extraction_are_distinct(actor, isolate
         isolated_database_url,
         dish_searcher=FakeDishSearcher({"Pad See Ew": miss}),
         web_fallback=FakeWebFallback(error=RuntimeError("provider unavailable")),
+        web_admission=lambda _account, _conversation: True,
     )
     failed = failed_app.submit(
         owner, cid, RecipeNameSearchStartRequest(recipe_name="Pad See Ew"),
@@ -477,6 +504,7 @@ def test_web_provider_failure_and_invalid_extraction_are_distinct(actor, isolate
         dish_searcher=FakeDishSearcher({"Pad See Ew": miss}),
         web_fallback=FakeWebFallback([rejected_candidate]),
         transient_store=TransientWebRecipeStore(),
+        web_admission=lambda _account, _conversation: True,
     )
     invalid = invalid_app.submit(
         owner, cid, RecipeNameSearchStartRequest(recipe_name="Pad See Ew"),

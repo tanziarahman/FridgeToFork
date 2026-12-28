@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
+
 import pytest
 from pydantic import ValidationError
 
@@ -92,6 +95,43 @@ def test_update_partial_clear_defaults_and_revision_conflict(context):
     assert cleared.max_calories_per_serving == 350
     assert cleared.nutrition_goal is NutritionGoal.HIGH_PROTEIN
     assert cleared.revision == 4
+
+
+def test_concurrent_first_preference_updates_serialize_and_reject_loser(
+    context, monkeypatch
+):
+    account_id, conversation, service = context
+    cid = conversation.conversation_id
+    barrier = Barrier(2)
+    # Schema bootstrap is idempotent DDL and would itself contend/deadlock under
+    # two simultaneous first writes; the fixture already created the schema.
+    monkeypatch.setattr(
+        "fridge_to_fork.preferences.service.ensure_app_schema",
+        lambda _conn: None,
+    )
+
+    def attempt(diet: str):
+        barrier.wait(timeout=10)
+        try:
+            saved = service.update(
+                account_id,
+                cid,
+                0,
+                PreferenceUpdate(diet=diet),
+            )
+            return ("saved", saved)
+        except PreferenceRevisionConflict as exc:
+            return ("conflict", exc)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        outcomes = list(pool.map(attempt, ("vegetarian", "non-vegetarian")))
+
+    assert [kind for kind, _ in outcomes].count("saved") == 1
+    assert [kind for kind, _ in outcomes].count("conflict") == 1
+    winner = next(value for kind, value in outcomes if kind == "saved")
+    current = service.get(account_id, cid)
+    assert current.revision == 1
+    assert current.diet is winner.diet
 
 
 def test_skip_preserves_and_new_conversation_has_defaults(context):

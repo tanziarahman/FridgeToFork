@@ -14,7 +14,7 @@ from ..conversations.service import (
     ConversationValidationError,
     MessageRole,
 )
-from ..ingredient_search.contracts import PreferenceCriteria
+from ..ingredient_search.contracts import DietPreference, PreferenceCriteria
 from ..preferences.service import (
     PreferenceError,
     PreferenceRevisionConflict,
@@ -40,6 +40,8 @@ from ..search_results.contracts import ResultCard
 from ..search_start.contracts import (
     IngredientSearchStartRequest,
     RecipeNameSearchStartRequest,
+    RelaxationOption,
+    RelaxationOptionKind,
     RelaxationProposal,
     SearchDispatchError,
     SearchExecutionResult,
@@ -425,20 +427,25 @@ class AgentService:
         )
         tool_results.append(detail_result)
         detail: RecipeDetailView | None = None
-        if detail_result.status is ToolStatus.SUCCESS and detail_result.data:
-            raw_detail = detail_result.data.get("detail")
+        if detail_result.status is ToolStatus.SUCCESS:
+            raw_detail = (
+                detail_result.data.get("detail")
+                if isinstance(detail_result.data, Mapping)
+                else None
+            )
             if isinstance(raw_detail, Mapping):
                 try:
                     detail = RecipeDetailView.model_validate(raw_detail)
                 except ValidationError:
-                    detail_result = ToolResult(
-                        tool=ToolName.GET_RECIPE,
-                        status=ToolStatus.UNAVAILABLE,
-                        reason="DETAIL_PAYLOAD_INVALID",
-                        revision_ref=detail_result.revision_ref,
-                    )
-                    tool_results[0] = detail_result
                     detail = None
+            if detail is None:
+                detail_result = ToolResult(
+                    tool=ToolName.GET_RECIPE,
+                    status=ToolStatus.UNAVAILABLE,
+                    reason="DETAIL_PAYLOAD_INVALID",
+                    revision_ref=detail_result.revision_ref,
+                )
+                tool_results[0] = detail_result
 
         facts: dict[str, Any] = {}
         if detail_result.status is ToolStatus.SUCCESS:
@@ -484,7 +491,7 @@ class AgentService:
 
         results_tuple = tuple(tool_results)
         reply_status = self._reply_status_for_tool(detail_result)
-        explanation = deterministic_summary(results_tuple)
+        explanation = deterministic_summary((detail_result,))
         message = (
             explanation
             if reply_status is ReplyStatus.SUCCESS
@@ -640,6 +647,22 @@ class AgentService:
                 reason="PREFERENCE_STORAGE_FAILURE",
                 message=failure_summary(ToolStatus.UNAVAILABLE),
             )
+        return self.rerun_active_search(
+            account_id,
+            conversation_id,
+            expected_preference_revision=new_prefs.revision,
+            idempotency_key=idempotency_key,
+        )
+
+    def rerun_active_search(
+        self,
+        account_id: str,
+        conversation_id: str,
+        *,
+        expected_preference_revision: int,
+        idempotency_key: str | None = None,
+    ) -> AgentReply:
+        """Re-run the active search at an already-persisted preference revision."""
         try:
             active = self._search.get_active_search(account_id, conversation_id)
         except SearchStartError:
@@ -648,8 +671,8 @@ class AgentService:
             return AgentReply(
                 status=ReplyStatus.SUCCESS,
                 intent_source="typed",
-                preference_revision=new_prefs.revision,
-                facts={"preference_revision": new_prefs.revision},
+                preference_revision=expected_preference_revision,
+                facts={"preference_revision": expected_preference_revision},
                 explanation="Preferences saved.",
                 message="Preferences saved.",
             )
@@ -661,14 +684,14 @@ class AgentService:
             return AgentReply(
                 status=ReplyStatus.SUCCESS,
                 intent_source="typed",
-                preference_revision=new_prefs.revision,
-                facts={"preference_revision": new_prefs.revision},
+                preference_revision=expected_preference_revision,
+                facts={"preference_revision": expected_preference_revision},
                 explanation="Preferences saved.",
                 message="Preferences saved.",
             )
         rerun_key = (
             (idempotency_key or "").strip()
-            or f"pref-rerun-{new_prefs.revision}-{uuid.uuid4().hex[:16]}"
+            or f"pref-rerun-{expected_preference_revision}-{uuid.uuid4().hex[:16]}"
         )
         return self._submit_request(
             account_id=account_id,
@@ -676,7 +699,7 @@ class AgentService:
             request=request,
             idempotency_key=rerun_key,
             correlation_id=None,
-            expected_preference_revision=new_prefs.revision,
+            expected_preference_revision=expected_preference_revision,
             intent_source="typed",
             use_model_phrasing=False,
             free_form_context=None,
@@ -1000,12 +1023,78 @@ class AgentService:
                     ),
                 )
             ]
+        if (
+            result.status is SearchExecutionStatus.COMPLETED
+            and result.terminal_status is TerminalSearchStatus.PREFERENCE_NO_MATCH
+        ):
+            result = self._attach_relaxation_proposal(
+                result, preferences, query_id
+            )
         results_tuple = tuple(tool_results)
         self._last_tool_results[query_id] = results_tuple
         self._last_turn_results[
             (account_id, conversation_id, idempotency_key)
         ] = results_tuple
         return result
+
+    def _attach_relaxation_proposal(
+        self,
+        result: SearchExecutionResult,
+        preferences: PreferenceState,
+        query_id: str,
+    ) -> SearchExecutionResult:
+        options: list[RelaxationOption] = []
+        hint = self._adapters.pop_relaxation_hint(query_id) or {}
+        if preferences.diet is not DietPreference.ANY:
+            options.append(
+                RelaxationOption(
+                    kind=RelaxationOptionKind.CLEAR_DIET,
+                    current_value=preferences.diet.value,
+                    proposed_value=DietPreference.ANY.value,
+                    label="Change diet filter to Any",
+                    evidence_note=(
+                        "No local recipe meets the selected diet filter."
+                        if result.path is SearchPath.INGREDIENTS
+                        else "A local dish exists but does not meet the diet filter."
+                    ),
+                )
+            )
+        lowest = hint.get("lowest_verified_relaxation_calories")
+        if (
+            result.path is SearchPath.RECIPE_NAME
+            and preferences.max_calories_per_serving is not None
+            and isinstance(lowest, int)
+            and lowest > preferences.max_calories_per_serving
+        ):
+            options.append(
+                RelaxationOption(
+                    kind=RelaxationOptionKind.RAISE_CALORIES,
+                    current_value=preferences.max_calories_per_serving,
+                    proposed_value=lowest,
+                    label=f"Raise calorie limit to {lowest} kcal",
+                    evidence_note=(
+                        "Suggested from the lowest verified calorie value "
+                        "among nearby candidates satisfying other strict filters."
+                    ),
+                )
+            )
+        if not options:
+            return result
+        proposal_id = f"relax-{uuid.uuid4().hex[:16]}"
+        meta = {
+            "proposal_id": proposal_id,
+            "options": [option.model_dump(mode="json") for option in options],
+            "path": result.path.value,
+            "snapshot_version": result.snapshot_version or "",
+            "preference_revision": preferences.revision,
+            "search_generation": result.generation,
+        }
+        result = result.model_copy(
+            update={"relaxation_proposal_id": proposal_id}
+        )
+        return result.model_copy(
+            update={"_pending_proposal_meta": meta}  # type: ignore[call-arg]
+        )
 
     # ------------------------------------------------------------------
     # tool result mapping
@@ -1205,9 +1294,13 @@ class AgentService:
             error_message=message,
         )
 
-    @staticmethod
-    def _parse_search_result(data: Mapping[str, Any]) -> SearchExecutionResult | None:
+    def _parse_search_result(
+        self, data: Mapping[str, Any]
+    ) -> SearchExecutionResult | None:
         raw = data.get("search_result")
+        if not isinstance(raw, Mapping):
+            ref = data.get("search_result_ref")
+            raw = self._adapters.pop_search_result(ref) if isinstance(ref, str) else None
         if not isinstance(raw, Mapping):
             return None
         try:

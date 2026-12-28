@@ -73,10 +73,18 @@ the capabilities relevant to the task rather than loading every skill.
    `@gsd-plan-phase` is installed, but its upstream workflow references GSD
    helper agents and Claude-specific paths; verify those dependencies before
    relying on that workflow.
-4. **Review:** Use `@adversarial-reviewer` for a critical diff review,
-   `@security-review` and the `security-reviewer` subagent for security-sensitive
-   changes, the `database-reviewer` subagent for schema/query work, and the
+4. **Review:** For local changes, use `/ecc/code-review` (read-only; runs the
+   `code-reviewer` subagent) or `/ecc/python-review` (runs `python-reviewer`).
+   Use `@requesting-code-review` when finishing a task and
+   `@receiving-code-review` when acting on review feedback. Use
+   `@adversarial-reviewer` for a critical diff review, `@security-review` and
+   the `security-reviewer` subagent for security-sensitive changes, the
+   `python-reviewer` subagent for Python-specific checks, the
+   `silent-failure-hunter` subagent for swallowed errors/fallbacks, the
+   `pr-test-analyzer` subagent for test coverage quality, the
+   `database-reviewer` subagent for schema/query work, and the
    `rag-pipeline-reviewer` subagent for RAG retrieval/evaluation work.
+   `typescript-reviewer` is available if TypeScript/JavaScript is introduced.
    `@council` is for decisions with multiple credible options, not routine
    implementation.
 
@@ -93,7 +101,11 @@ the capabilities relevant to the task rather than loading every skill.
   `test-driven-development`, `tdd-workflow`, `tdd`, `tdd-guide`,
   `python-testing`, `react-testing`, `executing-plans`,
   `subagent-driven-development`.
-- **Review:** `adversarial-reviewer`, `council`, `security-review`.
+- **Review:** skills `adversarial-reviewer`, `council`, `security-review`,
+  `requesting-code-review`, `receiving-code-review`; commands
+  `/ecc/code-review`, `/ecc/python-review`; subagents `code-reviewer`,
+  `python-reviewer`, `typescript-reviewer`, `silent-failure-hunter`,
+  `pr-test-analyzer`, `security-reviewer`.
 - **Other previously selected skills:** `codebase-onboarding`,
   `coding-standards`, `configure-ecc`, `karpathy-guidelines`.
 - **Skill provenance/safety:** `tdd-guide` is installed from
@@ -110,3 +122,13 @@ the capabilities relevant to the task rather than loading every skill.
   warning because one example demonstrates Stripe/payment authorization. Use
   its architecture guidance only; do not execute payment examples or add
   payment integrations without explicit approval.
+- **Review-skill provenance:** `requesting-code-review` and
+  `receiving-code-review` were installed from `obra/superpowers` on 2026-12-27.
+  The Skills CLI flagged them with critical and medium Snyk risks respectively;
+  both `SKILL.md` files were read and contain workflow guidance only. Re-check
+  them when updating.
+- **Custom subagents:** `code-explorer`, `architect`, `code-architect`,
+  `database-reviewer`, `security-reviewer`, `rag-pipeline-reviewer`,
+  `code-reviewer`, `python-reviewer`, `typescript-reviewer`,
+  `silent-failure-hunter`, `pr-test-analyzer`; built-in `Explore` remains
+  available.

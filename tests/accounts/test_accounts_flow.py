@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 
+import psycopg
 import pytest
 
 from fridge_to_fork.accounts import (
@@ -16,6 +17,8 @@ from fridge_to_fork.accounts import (
     IdentityValidationError,
     UnsupportedOperationError,
 )
+from fridge_to_fork.conversations import ConversationService, MessageRole
+from fridge_to_fork.preferences import PreferenceService, PreferenceUpdate
 
 
 class Clock:
@@ -81,6 +84,24 @@ def test_otp_expiry_cooldown_and_resend_limit(isolated_database_url):
         service.verify_registration("chef@example.test", provider.last_otp_for("chef@example.test"))
 
 
+def test_session_expiry_is_enforced_and_sign_in_issues_fresh_session(isolated_database_url):
+    clock = Clock()
+    provider = FakeIdentityProvider(clock=clock)
+    service = AccountService(isolated_database_url, provider, clock=clock)
+    session = _verified_account(service, provider, "expiry@example.test")
+    remaining = int((session.expires_at - clock.now).total_seconds())
+    assert remaining > 1
+
+    clock.advance(seconds=remaining - 1)
+    assert service.authenticate(session.session_token).account_id == session.account_id
+    clock.advance(seconds=1)
+    with pytest.raises(AccountAuthenticationError):
+        service.authenticate(session.session_token)
+
+    fresh = service.sign_in("expiry@example.test", "secret-pass-1")
+    assert service.authenticate(fresh.session_token).account_id == session.account_id
+
+
 def test_password_reset_is_single_use_and_revokes_sessions(isolated_database_url):
     clock = Clock()
     provider = FakeIdentityProvider(clock=clock)
@@ -120,6 +141,35 @@ def test_account_deletion_blocks_access_retries_provider_cleanup_and_preserves_r
     provider = FakeIdentityProvider()
     service = AccountService(isolated_database_url, provider)
     session = _verified_account(service, provider, "chef@example.test")
+    other = _verified_account(service, provider, "other@example.test")
+    conversations = ConversationService(isolated_database_url)
+    preferences = PreferenceService(isolated_database_url)
+    owned_conversation = conversations.create(session.account_id, "Owned")
+    conversations.append_message(
+        session.account_id,
+        owned_conversation.conversation_id,
+        MessageRole.USER,
+        "private message",
+    )
+    preferences.update(
+        session.account_id,
+        owned_conversation.conversation_id,
+        0,
+        PreferenceUpdate(diet="vegetarian"),
+    )
+    other_conversation = conversations.create(other.account_id, "Other")
+    conversations.append_message(
+        other.account_id,
+        other_conversation.conversation_id,
+        MessageRole.USER,
+        "keep me",
+    )
+    preferences.update(
+        other.account_id,
+        other_conversation.conversation_id,
+        0,
+        PreferenceUpdate(diet="non-vegetarian"),
+    )
     with pytest.raises(AccountValidationError):
         service.delete_account(session.session_token, confirm=False)
 
@@ -128,6 +178,35 @@ def test_account_deletion_blocks_access_retries_provider_cleanup_and_preserves_r
     assert result.completed is False
     assert result.local_data_removed is True
     assert result.provider_cleanup_pending is True
+    with psycopg.connect(isolated_database_url) as conn:
+        with conn.cursor() as cursor:
+            for table in (
+                "app_conversation",
+                "app_message",
+                "app_conversation_preference",
+                "app_identity_mapping",
+                "app_idempotency",
+            ):
+                cursor.execute(
+                    f"SELECT COUNT(*) FROM {table} WHERE account_id = %s",
+                    (session.account_id,),
+                )
+                assert cursor.fetchone()[0] == 0
+            cursor.execute(
+                "SELECT COUNT(*) FROM app_conversation WHERE account_id = %s",
+                (other.account_id,),
+            )
+            assert cursor.fetchone()[0] == 1
+            cursor.execute(
+                "SELECT COUNT(*) FROM app_message WHERE account_id = %s",
+                (other.account_id,),
+            )
+            assert cursor.fetchone()[0] == 1
+            cursor.execute(
+                "SELECT COUNT(*) FROM app_conversation_preference WHERE account_id = %s",
+                (other.account_id,),
+            )
+            assert cursor.fetchone()[0] == 1
     with pytest.raises(AccountAuthenticationError):
         service.authenticate(session.session_token)
     with pytest.raises(AccountAuthenticationError):

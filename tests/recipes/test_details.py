@@ -32,6 +32,7 @@ from fridge_to_fork.recipe_data.web_recipes import (
     TransientWebRecipeStore,
 )
 from fridge_to_fork.recipes import (
+    DetailStorageError,
     DetailUnavailableError,
     DetailValidationError,
     RecipeDetailService,
@@ -280,9 +281,12 @@ def test_expired_selection_and_source_or_snapshot_mismatch_fail_safely(
     broken = RecipeDetailService(
         "postgresql://u:p@127.0.0.1:1/fridge_to_fork_test", clock=clock
     )
-    with pytest.raises(Exception) as excinfo:
+    with pytest.raises(DetailStorageError) as excinfo:
         broken.open_detail(owner, cid, handle3.handle_id)
-    assert "unavailable" not in str(excinfo.value).lower() or "unable" in str(excinfo.value).lower()
+    message = str(excinfo.value)
+    assert "unable" in message.lower()
+    assert "postgresql://" not in message
+    assert "127.0.0.1" not in message
 
 
 def test_local_detail_shows_record_comparison_canonical_and_substitutions(
@@ -446,6 +450,7 @@ def _submit_web(database_url, owner, cid, key, *, store, clock, candidate):
         dish_searcher=lambda db, q, *, preferences: miss,
         web_fallback=Web(),
         transient_store=store,
+        web_admission=lambda _account, _conversation: True,
         dns_resolver=lambda host: ("93.184.216.34",),
         clock=clock,
     )

@@ -158,16 +158,23 @@ class PreferenceService:
         self._database_url = database_url
         self._clock = clock or (lambda: datetime.now(UTC))
 
-    def _load_owned(self, cursor, account_id: str, conversation_id: str) -> dict[str, Any]:
-        cursor.execute(
-            """
+    def _load_owned(
+        self,
+        cursor,
+        account_id: str,
+        conversation_id: str,
+        *,
+        lock: bool = False,
+    ) -> dict[str, Any]:
+        query = """
             SELECT conversation_id
             FROM app_conversation
             WHERE conversation_id = %s AND account_id = %s
               AND deleted_at IS NULL
-            """,
-            (conversation_id, account_id),
-        )
+            """
+        if lock:
+            query += " FOR UPDATE"
+        cursor.execute(query, (conversation_id, account_id))
         row = cursor.fetchone()
         if row is None:
             raise ConversationNotFoundError("Conversation not found.")
@@ -221,7 +228,9 @@ class PreferenceService:
             with psycopg.connect(self._database_url, connect_timeout=5) as conn:
                 ensure_app_schema(conn)
                 with conn.cursor(row_factory=dict_row) as cursor:
-                    self._load_owned(cursor, account_id, conversation_id)
+                    self._load_owned(
+                        cursor, account_id, conversation_id, lock=True
+                    )
                     cursor.execute(
                         """
                         SELECT diet, max_calories_per_serving, nutrition_goal,
@@ -271,6 +280,7 @@ class PreferenceService:
                             updated_at = EXCLUDED.updated_at
                         WHERE app_conversation_preference.account_id = EXCLUDED.account_id
                           AND app_conversation_preference.revision = %s
+                        RETURNING revision
                         """,
                         (
                             conversation_id,
@@ -285,6 +295,12 @@ class PreferenceService:
                             current.revision,
                         ),
                     )
+                    persisted = cursor.fetchone()
+                    if persisted is None or int(persisted["revision"]) != new_revision:
+                        conn.rollback()
+                        raise PreferenceRevisionConflict(
+                            "Preferences changed; reload before updating."
+                        )
                     cursor.execute(
                         """
                         UPDATE app_conversation

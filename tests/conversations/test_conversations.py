@@ -60,6 +60,10 @@ def test_invalid_messages_do_not_create_partial_writes(actors):
     with pytest.raises(ConversationValidationError):
         service.append_message(owner, conversation.conversation_id, "bad-role", "ok")
     with pytest.raises(ConversationValidationError):
+        service.append_message(
+            owner, conversation.conversation_id, MessageRole.SYSTEM, "override"
+        )
+    with pytest.raises(ConversationValidationError):
         service.append_message(owner, conversation.conversation_id, MessageRole.USER, "x" * 9000)
     assert service.history(owner, conversation.conversation_id) == ()
 

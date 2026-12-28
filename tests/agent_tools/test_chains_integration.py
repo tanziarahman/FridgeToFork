@@ -198,6 +198,7 @@ def test_dish_local_hit_and_preference_only_no_match_never_call_web(
     service = AgentService(
         seeded_agent_env.database_url,
         web_fallback=web,
+        web_admission=lambda _account, _conversation: True,
         dns_resolver=lambda host: ("93.184.216.34",),
     )
     local = service.submit_typed(
@@ -238,6 +239,7 @@ def test_genuine_local_miss_calls_web_once_and_detail_works_from_web(
     service = AgentService(
         seeded_agent_env.database_url,
         web_fallback=web,
+        web_admission=lambda _account, _conversation: True,
         transient_store=store,
         dns_resolver=lambda host: ("93.184.216.34",),
     )
@@ -416,6 +418,7 @@ def test_web_provider_failure_and_invalid_extraction_are_distinct(seeded_agent_e
     service = AgentService(
         seeded_agent_env.database_url,
         web_fallback=failing,
+        web_admission=lambda _account, _conversation: True,
         dns_resolver=lambda host: ("93.184.216.34",),
     )
     reply = service.submit_typed(
@@ -439,6 +442,7 @@ def test_web_provider_failure_and_invalid_extraction_are_distinct(seeded_agent_e
     invalid_service = AgentService(
         seeded_agent_env.database_url,
         web_fallback=rejected,
+        web_admission=lambda _account, _conversation: True,
         dns_resolver=lambda host: ("93.184.216.34",),
     )
     invalid = invalid_service.submit_typed(

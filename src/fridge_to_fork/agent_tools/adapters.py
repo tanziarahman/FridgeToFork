@@ -6,6 +6,7 @@ each delegates to the owning Feature 1/3/4/5/7/8/9 service or read model.
 
 from __future__ import annotations
 
+import json
 from datetime import UTC, datetime
 from typing import Any, Callable, Mapping, Sequence
 
@@ -58,6 +59,7 @@ from ..search_start.contracts import (
 )
 from ..search_start.service import validate_cuisine_selection
 from .contracts import (
+    MAX_TOOL_RESULT_BYTES,
     CompareIngredientsArgs,
     FindArticlesArgs,
     FindByDishArgs,
@@ -125,11 +127,13 @@ class AgentToolAdapters:
     ) -> None:
         self._database_url = database_url
         self._web_fallback = web_fallback
-        self._web_admission = web_admission or (lambda _account, _conversation: True)
+        self._web_admission = web_admission
         self._transient_store = transient_store or TransientWebRecipeStore()
         self._related_tools = related_tools
         self._dns_resolver = dns_resolver
         self._clock = clock or (lambda: datetime.now(UTC))
+        self._relaxation_hints: dict[str, dict[str, Any]] = {}
+        self._offloaded_search_results: dict[str, dict[str, Any]] = {}
         self._preferences = PreferenceService(database_url, clock=self._clock)
         self._catalog = catalog or SnapshotIngredientCatalogProvider(database_url)
         self._dish_searcher = dish_searcher or search_local_dishes
@@ -155,6 +159,35 @@ class AgentToolAdapters:
     @property
     def selection_handles(self) -> SelectionHandleService:
         return self._handles
+
+    def pop_relaxation_hint(self, query_id: str | None) -> dict[str, Any] | None:
+        if not query_id:
+            return None
+        return self._relaxation_hints.pop(query_id, None)
+
+    def pop_search_result(self, query_id: str | None) -> dict[str, Any] | None:
+        if not query_id:
+            return None
+        return self._offloaded_search_results.pop(query_id, None)
+
+    def _search_result_data(
+        self,
+        envelope: RequestEnvelope,
+        result: SearchExecutionResult,
+    ) -> dict[str, Any]:
+        data: dict[str, Any] = {
+            "search_result": result.model_dump(mode="json")
+        }
+        serialized = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        if len(serialized) <= MAX_TOOL_RESULT_BYTES // 2:
+            return data
+        query_id = envelope.query_id or result.query_id
+        if query_id:
+            self._offloaded_search_results[query_id] = result.model_dump(
+                mode="json"
+            )
+            return {"search_result_ref": query_id}
+        return data
 
     def as_mapping(self) -> dict[ToolName, Callable[[RequestEnvelope, BaseModel], ToolResult]]:
         return {
@@ -336,7 +369,7 @@ class AgentToolAdapters:
             ToolName.FIND_BY_INGREDIENTS,
             envelope,
             ToolStatus.SUCCESS,
-            data={"search_result": result.model_dump(mode="json")},
+            data=self._search_result_data(envelope, result),
             revision_ref=revision,
         )
 
@@ -383,10 +416,16 @@ class AgentToolAdapters:
                 ToolName.FIND_BY_DISH,
                 envelope,
                 ToolStatus.SUCCESS,
-                data={"search_result": result.model_dump(mode="json")},
+                data=self._search_result_data(envelope, result),
                 revision_ref=revision,
             )
         if response.status is DishSearchStatus.PREFERENCE_NO_MATCH:
+            if envelope.query_id:
+                self._relaxation_hints[envelope.query_id] = {
+                    "lowest_verified_relaxation_calories": (
+                        response.lowest_verified_relaxation_calories
+                    ),
+                }
             return _tool_result(
                 ToolName.FIND_BY_DISH,
                 envelope,
@@ -434,7 +473,9 @@ class AgentToolAdapters:
                 reason="WEB_FALLBACK_UNAVAILABLE",
                 revision_ref=revision,
             )
-        if not self._web_admission(envelope.account_id, envelope.conversation_id):
+        if self._web_admission is None or not self._web_admission(
+            envelope.account_id, envelope.conversation_id
+        ):
             return _tool_result(
                 ToolName.FIND_RECIPE_WEB,
                 envelope,

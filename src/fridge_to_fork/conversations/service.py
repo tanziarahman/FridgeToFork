@@ -198,11 +198,15 @@ class ConversationService:
             parsed_role = MessageRole(role)
         except ValueError as exc:
             raise ConversationValidationError("Invalid message role.") from exc
+        if parsed_role is MessageRole.SYSTEM:
+            raise ConversationValidationError(
+                "System messages cannot be appended to a conversation."
+            )
         if not isinstance(content, str):
             raise ConversationValidationError("Message content must be text.")
         if len(content) > MAX_MESSAGE_LENGTH:
             raise ConversationValidationError("Message is too long.")
-        if parsed_role is not MessageRole.SYSTEM and not content.strip():
+        if not content.strip():
             raise ConversationValidationError("Message must not be blank.")
         if metadata is not None and not isinstance(metadata, Mapping):
             raise ConversationValidationError("Message metadata must be an object.")

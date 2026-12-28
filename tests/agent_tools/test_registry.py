@@ -37,6 +37,10 @@ def _envelope() -> RequestEnvelope:
     )
 
 
+def _allow_all(_account_id: str, _conversation_id: str) -> bool:
+    return True
+
+
 def _valid_args(tool: ToolName) -> dict[str, str]:
     if tool is ToolName.FIND_BY_INGREDIENTS:
         return {"ingredients_text": "tomato, onion"}
@@ -54,7 +58,7 @@ def _valid_args(tool: ToolName) -> dict[str, str]:
 
 def test_unknown_tool_and_malformed_arguments_rejected_before_dispatch():
     fakes = fake_tool_implementations()
-    registry = ToolRegistry(fakes)
+    registry = ToolRegistry(fakes, authorize=_allow_all)
     envelope = _envelope()
 
     unknown = registry.dispatch(envelope, "delete_everything", {})
@@ -122,9 +126,24 @@ def test_foreign_or_missing_conversation_rejected_before_validation_and_dispatch
     assert fake.call_count == 0
 
 
-def test_all_nine_tools_dispatch_with_fixtures_and_non_success_carries_no_data():
+def test_registry_without_authorization_callback_fails_closed():
     fakes = fake_tool_implementations()
     registry = ToolRegistry(fakes)
+
+    result = registry.dispatch(
+        _envelope(), ToolName.FIND_BY_DISH, {"recipe_name": "Soup"}
+    )
+
+    assert result.status is ToolStatus.UNAUTHORIZED
+    assert result.reason == "CONVERSATION_NOT_AUTHORIZED"
+    assert result.data is None
+    assert registry.dispatch_log == ()
+    assert all(fake.call_count == 0 for fake in fakes.values())
+
+
+def test_all_nine_tools_dispatch_with_fixtures_and_non_success_carries_no_data():
+    fakes = fake_tool_implementations()
+    registry = ToolRegistry(fakes, authorize=_allow_all)
     envelope = _envelope()
 
     for tool in ToolName:
@@ -174,7 +193,7 @@ def test_taxonomy_statuses_are_distinct_and_non_success_cannot_hide_data():
             ]
         }
     )
-    registry = ToolRegistry(scripted)
+    registry = ToolRegistry(scripted, authorize=_allow_all)
     seen: set[ToolStatus] = set()
     for _ in statuses[1:]:
         result = registry.dispatch(
@@ -203,16 +222,16 @@ def test_registry_rejects_oversized_malformed_or_mismatched_tool_results():
         )
     )
     result = ToolRegistry(
-        {ToolName.FIND_BY_DISH: oversized}
+        {ToolName.FIND_BY_DISH: oversized}, authorize=_allow_all
     ).dispatch(_envelope(), ToolName.FIND_BY_DISH, {"recipe_name": "Soup"})
     assert result.status is ToolStatus.UNAVAILABLE
     assert result.reason == "TOOL_RESULT_TOO_LARGE"
     assert result.data is None
 
     raw = RawImplementation("not a ToolResult")
-    result = ToolRegistry({ToolName.FIND_BY_DISH: raw}).dispatch(
-        _envelope(), ToolName.FIND_BY_DISH, {"recipe_name": "Soup"}
-    )
+    result = ToolRegistry(
+        {ToolName.FIND_BY_DISH: raw}, authorize=_allow_all
+    ).dispatch(_envelope(), ToolName.FIND_BY_DISH, {"recipe_name": "Soup"})
     assert result.status is ToolStatus.UNAVAILABLE
     assert result.reason == "INVALID_TOOL_RESULT"
 
@@ -223,11 +242,29 @@ def test_registry_rejects_oversized_malformed_or_mismatched_tool_results():
             data={"fixture": True},
         )
     )
-    result = ToolRegistry({ToolName.FIND_BY_DISH: wrong}).dispatch(
-        _envelope(), ToolName.FIND_BY_DISH, {"recipe_name": "Soup"}
-    )
+    result = ToolRegistry(
+        {ToolName.FIND_BY_DISH: wrong}, authorize=_allow_all
+    ).dispatch(_envelope(), ToolName.FIND_BY_DISH, {"recipe_name": "Soup"})
     assert result.status is ToolStatus.UNAVAILABLE
     assert result.reason == "TOOL_RESULT_MISMATCH"
+    assert result.data is None
+
+
+def test_registry_rejects_non_serializable_success_payload():
+    class UnserializableImplementation:
+        def __call__(self, envelope, arguments):
+            return ToolResult(
+                tool=ToolName.FIND_BY_DISH,
+                status=ToolStatus.SUCCESS,
+                data={"value": object()},
+            )
+
+    result = ToolRegistry(
+        {ToolName.FIND_BY_DISH: UnserializableImplementation()},
+        authorize=_allow_all,
+    ).dispatch(_envelope(), ToolName.FIND_BY_DISH, {"recipe_name": "Soup"})
+    assert result.status is ToolStatus.UNAVAILABLE
+    assert result.reason == "TOOL_RESULT_NOT_SERIALIZABLE"
     assert result.data is None
 
 
@@ -235,9 +272,9 @@ def test_implementation_exception_maps_to_bounded_failure_not_success():
     def crashing(envelope, arguments):
         raise RuntimeError("provider leaked sensitive detail")
 
-    result = ToolRegistry({ToolName.FIND_BY_DISH: crashing}).dispatch(
-        _envelope(), ToolName.FIND_BY_DISH, {"recipe_name": "Soup"}
-    )
+    result = ToolRegistry(
+        {ToolName.FIND_BY_DISH: crashing}, authorize=_allow_all
+    ).dispatch(_envelope(), ToolName.FIND_BY_DISH, {"recipe_name": "Soup"})
     assert result.status is ToolStatus.UNAVAILABLE
     assert result.reason == "TOOL_EXCEPTION"
     assert result.data is None
