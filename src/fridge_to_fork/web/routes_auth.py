@@ -1,4 +1,4 @@
-"""Authentication, verification, recovery, and account HTTP routes."""
+"""Authentication, recovery, and account HTTP routes."""
 
 from __future__ import annotations
 
@@ -8,7 +8,6 @@ from ..accounts.contracts import AccountContext, SessionResponse
 from .http import (
     attach_session_cookie,
     clear_session_cookie,
-    dev_otp,
     dev_reset_token,
     dump,
     get_services,
@@ -23,7 +22,6 @@ from .schemas import (
     ResetConfirmBody,
     RetryDeletionBody,
     SignInBody,
-    VerifyBody,
 )
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
@@ -38,44 +36,10 @@ def _session_payload(session: SessionResponse) -> dict:
 
 
 @router.post("/register")
-def register(body: RegisterBody, request: Request) -> dict:
+def register(body: RegisterBody, request: Request, response: Response) -> dict:
     services = get_services(request)
     try:
-        result = services.accounts.register(body.email, body.password)
-    except Exception as exc:
-        raise_account_http(exc)
-    payload = {
-        "message": result.message,
-        "verification_required": result.verification_required,
-    }
-    code = dev_otp(services, body.email)
-    if code:
-        payload["dev_otp"] = code
-    return payload
-
-
-@router.post("/resend-otp")
-def resend_otp(body: EmailBody, request: Request) -> dict:
-    services = get_services(request)
-    try:
-        result = services.accounts.resend_otp(body.email)
-    except Exception as exc:
-        raise_account_http(exc)
-    payload = {
-        "message": result.message,
-        "verification_required": result.verification_required,
-    }
-    code = dev_otp(services, body.email)
-    if code:
-        payload["dev_otp"] = code
-    return payload
-
-
-@router.post("/verify")
-def verify(body: VerifyBody, request: Request, response: Response) -> dict:
-    services = get_services(request)
-    try:
-        session = services.accounts.verify_registration(body.email, body.code)
+        session = services.accounts.register(body.email, body.password)
     except Exception as exc:
         raise_account_http(exc)
     attach_session_cookie(response, session, services)

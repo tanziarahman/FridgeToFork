@@ -46,10 +46,6 @@ def _state_to_dict(state: _State) -> dict[str, Any]:
                 "password_digest": cred.password_digest,
                 "verified": cred.verified,
                 "deleted": cred.deleted,
-                "otp_code": cred.otp_code,
-                "otp_expires_at": _iso(cred.otp_expires_at),
-                "otp_sent_at": _iso(cred.otp_sent_at),
-                "otp_resend_count": cred.otp_resend_count,
             }
             for subject, cred in state.by_subject.items()
         },
@@ -84,10 +80,6 @@ def _state_from_dict(payload: dict[str, Any]) -> _State:
             password_digest=str(row["password_digest"]),
             verified=bool(row.get("verified")),
             deleted=bool(row.get("deleted")),
-            otp_code=row.get("otp_code"),
-            otp_expires_at=_datetime(row.get("otp_expires_at")),
-            otp_sent_at=_datetime(row.get("otp_sent_at")),
-            otp_resend_count=int(row.get("otp_resend_count") or 0),
         )
     state.subject_by_email = {
         str(email): str(subject)
@@ -180,20 +172,6 @@ class PersistentFakeIdentityProvider(FakeIdentityProvider):
             self._persist()
             return result
 
-    def resend_otp(self, email: str):
-        with self._lock:
-            self._ensure_loaded()
-            result = super().resend_otp(email)
-            self._persist()
-            return result
-
-    def verify_otp(self, email: str, code: str):
-        with self._lock:
-            self._ensure_loaded()
-            result = super().verify_otp(email, code)
-            self._persist()
-            return result
-
     def sign_in(self, email: str, password: str, *, device_label: str = ""):
         with self._lock:
             self._ensure_loaded()
@@ -247,11 +225,6 @@ class PersistentFakeIdentityProvider(FakeIdentityProvider):
         with self._lock:
             self._ensure_loaded()
             return super().validate_session(session_token)
-
-    def last_otp_for(self, email: str) -> str | None:
-        with self._lock:
-            self._ensure_loaded()
-            return super().last_otp_for(email)
 
     def last_reset_link_for(self, email: str) -> str | None:
         with self._lock:

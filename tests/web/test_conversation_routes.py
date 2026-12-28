@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from fastapi.testclient import TestClient
 
-from .conftest import register_and_verify
+from .conftest import register_account
 
 
 def _create_conversation(client: TestClient, title: str = "Weeknight dinner") -> dict:
@@ -288,8 +288,8 @@ def test_dish_search_diet_relaxation_confirmation(authed_client):
 def test_cross_account_conversation_isolation(web_env):
     first = TestClient(web_env.app)
     second = TestClient(web_env.app)
-    register_and_verify(first, "owner@example.test")
-    register_and_verify(second, "intruder@example.test")
+    register_account(first, "owner@example.test")
+    register_account(second, "intruder@example.test")
 
     conv = _create_conversation(first, "Private meal plan")
     cid = conv["conversation_id"]

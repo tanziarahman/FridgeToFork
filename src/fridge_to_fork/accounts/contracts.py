@@ -1,4 +1,4 @@
-"""Account, verification, session, and authentication contracts."""
+"""Account, session, and authentication contracts."""
 
 from __future__ import annotations
 
@@ -23,15 +23,11 @@ class IdentityProviderError(AccountError):
 
 
 class IdentityValidationError(AccountError):
-    """Invalid email, password, OTP, or reset token."""
+    """Invalid email, password, or reset token."""
 
 
 class IdentityAuthenticationError(AccountError):
     """Invalid credentials or invalid/expired/revoked session."""
-
-
-class IdentityRateLimitError(AccountError):
-    """Bounded OTP resend or abuse throttle reached."""
 
 
 class AccountValidationError(AccountError):
@@ -44,15 +40,6 @@ class AccountAuthenticationError(AccountError):
 
 class UnsupportedOperationError(AccountError):
     pass
-
-
-class RegistrationResponse(BaseModel):
-    model_config = ConfigDict(frozen=True, extra="forbid")
-
-    verification_required: bool = True
-    message: str = (
-        "If this email can be registered, a verification code has been sent."
-    )
 
 
 class SessionResponse(BaseModel):
@@ -110,25 +97,14 @@ class VerifiedIdentity(BaseModel):
 class EmailDeliveryPort:
     """Delivery boundary owned by the fake identity provider in local demos."""
 
-    def send_otp(self, email: str, code: str) -> None:  # pragma: no cover - protocol
-        raise NotImplementedError
-
     def send_reset_link(self, email: str, reset_link: str) -> None:
         raise NotImplementedError  # pragma: no cover - protocol
 
 
 class FakeEmailDelivery(EmailDeliveryPort):
     def __init__(self) -> None:
-        self.otp_messages: list[tuple[str, str]] = []
         self.reset_messages: list[tuple[str, str]] = []
-        self.fail_next = False
         self.fail_reset_next = False
-
-    def send_otp(self, email: str, code: str) -> None:
-        if self.fail_next:
-            self.fail_next = False
-            raise IdentityProviderError("email delivery unavailable")
-        self.otp_messages.append((email, code))
 
     def send_reset_link(self, email: str, reset_link: str) -> None:
         if self.fail_reset_next:
@@ -138,15 +114,9 @@ class FakeEmailDelivery(EmailDeliveryPort):
 
 
 class IdentityPort:
-    """Managed-identity boundary. The application never stores passwords or OTPs."""
+    """Managed-identity boundary. The application never stores passwords."""
 
-    def register(self, email: str, password: str) -> RegistrationResponse:
-        raise NotImplementedError  # pragma: no cover - protocol
-
-    def resend_otp(self, email: str) -> RegistrationResponse:
-        raise NotImplementedError  # pragma: no cover - protocol
-
-    def verify_otp(self, email: str, code: str) -> IdentitySession:
+    def register(self, email: str, password: str) -> IdentitySession:
         raise NotImplementedError  # pragma: no cover - protocol
 
     def sign_in(

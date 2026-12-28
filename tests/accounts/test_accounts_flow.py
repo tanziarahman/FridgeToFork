@@ -13,7 +13,6 @@ from fridge_to_fork.accounts import (
     AccountValidationError,
     FakeIdentityProvider,
     IdentityAuthenticationError,
-    IdentityRateLimitError,
     IdentityValidationError,
     UnsupportedOperationError,
 )
@@ -32,63 +31,39 @@ class Clock:
         self.now = self.now + timedelta(**kwargs)
 
 
-def _verified_account(service: AccountService, provider: FakeIdentityProvider, email: str):
-    service.register(email, "secret-pass-1")
-    code = provider.last_otp_for(email)
-    assert code is not None
-    session = service.verify_registration(email, code)
-    return session
+def _registered_account(service: AccountService, email: str):
+    return service.register(email, "secret-pass-1")
 
 
-def test_unverified_account_cannot_sign_in_and_otp_failures_are_bounded(isolated_database_url):
+def test_registration_signs_in_immediately_and_rejects_duplicates(
+    isolated_database_url,
+):
     clock = Clock()
     provider = FakeIdentityProvider(clock=clock)
     service = AccountService(isolated_database_url, provider, clock=clock)
 
-    service.register("Chef@Example.test", "secret-pass-1")
-    assert provider.last_otp_for("chef@example.test") is not None
-    with pytest.raises(IdentityAuthenticationError):
-        service.sign_in("chef@example.test", "secret-pass-1")
     with pytest.raises(IdentityValidationError):
-        service.verify_registration("chef@example.test", "000000")
+        service.register("not-an-email", "secret-pass-1")
 
-    code = provider.last_otp_for("chef@example.test")
-    session = service.verify_registration("chef@example.test", code)
+    session = service.register("Chef@Example.test", "secret-pass-1")
     assert session.account_id.startswith("acct-")
+    assert session.email == "chef@example.test"
     assert service.authenticate(session.session_token).email == "chef@example.test"
 
     signed_in = service.sign_in("chef@example.test", "secret-pass-1")
     assert signed_in.account_id == session.account_id
     with pytest.raises(IdentityAuthenticationError):
         service.sign_in("chef@example.test", "wrong-pass-1")
-
-
-def test_otp_expiry_cooldown_and_resend_limit(isolated_database_url):
-    clock = Clock()
-    provider = FakeIdentityProvider(
-        clock=clock,
-        otp_resend_cooldown_seconds=30,
-        otp_max_resends=1,
-    )
-    service = AccountService(isolated_database_url, provider, clock=clock)
-    service.register("chef@example.test", "secret-pass-1")
-    with pytest.raises(IdentityRateLimitError):
-        service.resend_otp("chef@example.test")
-    clock.advance(seconds=31)
-    service.resend_otp("chef@example.test")
-    clock.advance(seconds=31)
-    with pytest.raises(IdentityRateLimitError):
-        service.resend_otp("chef@example.test")
-    clock.advance(minutes=20)
     with pytest.raises(IdentityValidationError):
-        service.verify_registration("chef@example.test", provider.last_otp_for("chef@example.test"))
+        service.register("chef@example.test", "another-pass-1")
+    assert service.sign_in("chef@example.test", "secret-pass-1").account_id == session.account_id
 
 
 def test_session_expiry_is_enforced_and_sign_in_issues_fresh_session(isolated_database_url):
     clock = Clock()
     provider = FakeIdentityProvider(clock=clock)
     service = AccountService(isolated_database_url, provider, clock=clock)
-    session = _verified_account(service, provider, "expiry@example.test")
+    session = _registered_account(service, "expiry@example.test")
     remaining = int((session.expires_at - clock.now).total_seconds())
     assert remaining > 1
 
@@ -106,7 +81,7 @@ def test_password_reset_is_single_use_and_revokes_sessions(isolated_database_url
     clock = Clock()
     provider = FakeIdentityProvider(clock=clock)
     service = AccountService(isolated_database_url, provider, clock=clock)
-    session = _verified_account(service, provider, "chef@example.test")
+    session = _registered_account(service, "chef@example.test")
     message = service.request_password_reset("missing@example.test")
     assert "If an account exists" in message.message
 
@@ -125,7 +100,7 @@ def test_password_reset_is_single_use_and_revokes_sessions(isolated_database_url
 def test_sign_out_change_password_and_email_change_unsupported(isolated_database_url):
     provider = FakeIdentityProvider()
     service = AccountService(isolated_database_url, provider)
-    session = _verified_account(service, provider, "chef@example.test")
+    session = _registered_account(service, "chef@example.test")
     with pytest.raises(IdentityAuthenticationError):
         service.change_password(session.session_token, "wrong-pass-1", "new-secret-pass")
     service.change_password(session.session_token, "secret-pass-1", "new-secret-pass", revoke_other_sessions=True)
@@ -140,8 +115,8 @@ def test_sign_out_change_password_and_email_change_unsupported(isolated_database
 def test_account_deletion_blocks_access_retries_provider_cleanup_and_preserves_restore(isolated_database_url):
     provider = FakeIdentityProvider()
     service = AccountService(isolated_database_url, provider)
-    session = _verified_account(service, provider, "chef@example.test")
-    other = _verified_account(service, provider, "other@example.test")
+    session = _registered_account(service, "chef@example.test")
+    other = _registered_account(service, "other@example.test")
     conversations = ConversationService(isolated_database_url)
     preferences = PreferenceService(isolated_database_url)
     owned_conversation = conversations.create(session.account_id, "Owned")

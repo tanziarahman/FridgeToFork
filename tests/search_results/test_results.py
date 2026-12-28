@@ -244,10 +244,7 @@ def test_results_service_groups_local_and_web_and_marks_unverified_web_separatel
 def search_context(isolated_database_url):
     provider = FakeIdentityProvider()
     accounts = AccountService(isolated_database_url, provider)
-    accounts.register("res@example.test", "secret-pass-1")
-    session = accounts.verify_registration(
-        "res@example.test", provider.last_otp_for("res@example.test")
-    )
+    session = accounts.register("res@example.test", "secret-pass-1")
     conversation = ConversationService(isolated_database_url).create(session.account_id)
     return session.account_id, conversation.conversation_id
 

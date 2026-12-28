@@ -128,25 +128,6 @@
             </p>
           </div>
 
-          <!-- Verify OTP -->
-          <div id="auth-view-otp" class="auth-view" hidden>
-            <button type="button" class="back-btn" data-auth-view="signup">← Back</button>
-            <h2>Check your inbox</h2>
-            <p class="auth-sub">Enter the 6-digit verification code for <strong id="otp-email-label"></strong>.</p>
-            <div id="otp-dev-hint" class="dev-hint" hidden></div>
-            <form id="otp-form" class="stack" novalidate>
-              <label class="field">
-                <span>Verification code</span>
-                <input id="otp-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" class="otp-input" required />
-              </label>
-              <button type="submit" class="primary-btn wide">Verify &amp; continue</button>
-            </form>
-            <p class="auth-switch">
-              Didn’t get a code?
-              <button type="button" class="link-btn" id="resend-otp-btn">Resend code</button>
-            </p>
-          </div>
-
           <!-- Forgot password -->
           <div id="auth-view-forgot" class="auth-view" hidden>
             <button type="button" class="back-btn" data-auth-view="signin">← Back to sign in</button>

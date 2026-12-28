@@ -11,9 +11,7 @@ from .contracts import (
     IdentityAuthenticationError,
     IdentityPort,
     IdentityProviderError,
-    IdentityRateLimitError,
     IdentityValidationError,
-    RegistrationResponse,
     SessionResponse,
     UnsupportedOperationError,
 )
@@ -35,9 +33,7 @@ __all__ = [
     "IdentityAuthenticationError",
     "IdentityPort",
     "IdentityProviderError",
-    "IdentityRateLimitError",
     "IdentityValidationError",
-    "RegistrationResponse",
     "SessionResponse",
     "UnsupportedOperationError",
 ]

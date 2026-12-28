@@ -14,7 +14,6 @@ from ..accounts.contracts import (
     AccountValidationError,
     IdentityAuthenticationError,
     IdentityProviderError,
-    IdentityRateLimitError,
     IdentityValidationError,
     SessionResponse,
     UnsupportedOperationError,
@@ -91,8 +90,6 @@ def raise_account_http(exc: Exception) -> None:
         exc, (AccountAuthenticationError, IdentityAuthenticationError)
     ):
         raise HTTPException(status_code=401, detail=str(exc)) from exc
-    if isinstance(exc, IdentityRateLimitError):
-        raise HTTPException(status_code=429, detail=str(exc)) from exc
     if isinstance(exc, (AccountStorageError, IdentityProviderError, AccountError)):
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     raise exc
@@ -107,13 +104,6 @@ def require_owned_conversation(
         raise HTTPException(status_code=404, detail="Conversation not found.") from exc
     except ConversationStorageError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
-
-
-def dev_otp(services: WebServices, email: str) -> str | None:
-    if not services.dev_inbox_enabled:
-        return None
-    helper = getattr(services.identity, "last_otp_for", None)
-    return helper(email) if callable(helper) else None
 
 
 def dev_reset_token(services: WebServices, email: str) -> str | None:

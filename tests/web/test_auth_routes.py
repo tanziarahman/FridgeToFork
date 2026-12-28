@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 from fridge_to_fork.config import Settings
 from fridge_to_fork.main import create_app
 
-from .conftest import register_and_verify
+from .conftest import register_account
 
 
 def test_frontend_index_and_static_assets_are_served(web_env):
@@ -27,6 +27,15 @@ def test_frontend_index_and_static_assets_are_served(web_env):
     assert script.status_code == 200
     assert "javascript" in script.headers["content-type"]
     assert "sendMessageFromComposer" in script.text
+    assert "isValidEmail" in script.text
+    assert 'id="auth-view-otp"' not in html
+    assert "otp-code" not in html
+    assert "resend-otp-btn" not in html
+    assert "/api/auth/verify" not in script.text
+    assert "/api/auth/resend-otp" not in script.text
+    assert "dev_otp" not in script.text
+    assert "tokenInput.value = data.dev_reset_token" not in script.text
+    assert "(pre-filled)" not in script.text
 
     styles = client.get("/static/styles.css")
     assert styles.status_code == 200
@@ -50,7 +59,7 @@ def test_meta_reports_seeded_catalogue_ready(web_env):
     assert status_response.json()["seed"]["state"] == "ready"
 
 
-def test_register_verify_cookie_session_and_sign_out(web_env):
+def test_register_cookie_session_and_sign_out(web_env):
     client = web_env.client
     assert client.get("/api/auth/me").status_code == 401
     assert client.get("/api/conversations").status_code == 401
@@ -61,24 +70,21 @@ def test_register_verify_cookie_session_and_sign_out(web_env):
     )
     assert registered.status_code == 200
     body = registered.json()
-    assert body["verification_required"] is True
-    assert len(body["dev_otp"]) == 6
-
-    wrong = client.post(
-        "/api/auth/verify",
-        json={"email": "new.chef@example.test", "code": "000000"},
-    )
-    assert wrong.status_code == 400
-
-    verified = client.post(
-        "/api/auth/verify",
-        json={"email": "new.chef@example.test", "code": body["dev_otp"]},
-    )
-    assert verified.status_code == 200
-    account = verified.json()["account"]
+    assert "verification_required" not in body
+    assert "dev_otp" not in body
+    account = body["account"]
     assert account["email"] == "new.chef@example.test"
     assert "ftf_session" in client.cookies
-    assert "HttpOnly" in verified.headers.get("set-cookie", "")
+    assert "HttpOnly" in registered.headers.get("set-cookie", "")
+
+    assert client.post(
+        "/api/auth/verify",
+        json={"email": "new.chef@example.test", "code": "000000"},
+    ).status_code == 404
+    assert client.post(
+        "/api/auth/resend-otp",
+        json={"email": "new.chef@example.test"},
+    ).status_code == 404
 
     me = client.get("/api/auth/me")
     assert me.status_code == 200
@@ -102,9 +108,39 @@ def test_register_verify_cookie_session_and_sign_out(web_env):
     assert bad_sign_in.status_code == 401
 
 
+def test_register_rejects_invalid_email_and_duplicate_accounts(web_env):
+    client = web_env.client
+    for email in ("not-an-email", "chef@", "chef@example", "@example.com"):
+        response = client.post(
+            "/api/auth/register",
+            json={"email": email, "password": "secret-pass-1"},
+        )
+        assert response.status_code == 400
+        assert "dev_otp" not in response.json()
+        assert "valid email" in response.json()["detail"].lower()
+
+    first = client.post(
+        "/api/auth/register",
+        json={"email": "dupe@example.test", "password": "secret-pass-1"},
+    )
+    assert first.status_code == 200
+    duplicate = client.post(
+        "/api/auth/register",
+        json={"email": "DUPE@example.test", "password": "another-pass-1"},
+    )
+    assert duplicate.status_code == 400
+    assert "already exists" in duplicate.json()["detail"].lower()
+    client.post("/api/auth/sign-out")
+    original_login = client.post(
+        "/api/auth/sign-in",
+        json={"email": "dupe@example.test", "password": "secret-pass-1"},
+    )
+    assert original_login.status_code == 200
+
+
 def test_password_reset_and_change_password_flows(web_env):
     client = web_env.client
-    register_and_verify(client, "reset@example.test")
+    register_account(client, "reset@example.test")
     client.post("/api/auth/sign-out")
 
     requested = client.post(
@@ -162,7 +198,7 @@ def test_password_reset_and_change_password_flows(web_env):
 
 def test_account_deletion_requires_confirmation_and_clears_session(web_env):
     client = web_env.client
-    account = register_and_verify(client, "delete@example.test")
+    account = register_account(client, "delete@example.test")
 
     unconfirmed = client.post(
         "/api/auth/account/delete", json={"confirm": False}

@@ -18,17 +18,16 @@ def test_persistent_fake_identity_survives_new_provider_instances(
     isolated_database_url,
 ):
     first = PersistentFakeIdentityProvider(isolated_database_url)
-    first.register("Persist@Example.Test", "secret-pass-1")
-    code = first.last_otp_for("persist@example.test")
-    assert code is not None and len(code) == 6
+    session = first.register("Persist@Example.Test", "secret-pass-1")
+    assert session.email == "persist@example.test"
 
     second = PersistentFakeIdentityProvider(isolated_database_url)
-    assert second.last_otp_for("persist@example.test") == code
-    session = second.verify_otp("persist@example.test", code)
+    verified = second.validate_session(session.session_token)
+    assert verified.email == "persist@example.test"
 
     third = PersistentFakeIdentityProvider(isolated_database_url)
-    verified = third.validate_session(session.session_token)
-    assert verified.email == "persist@example.test"
+    signed_in = third.sign_in("persist@example.test", "secret-pass-1")
+    third.validate_session(signed_in.session_token)
 
     signed_in = third.sign_in("persist@example.test", "secret-pass-1")
     third.change_password(

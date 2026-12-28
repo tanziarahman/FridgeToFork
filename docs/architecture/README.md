@@ -8,9 +8,15 @@
   approved stack and Phase 5 Docker walking skeleton (Python 3.12, FastAPI,
   PostgreSQL 16, pytest); `make up` and `make test` verified.
 - `01-accounts-and-access/` — Feature 1 services implemented for accounts,
-  registration/OTP verification, sessions, private conversations/messages,
-  conversation deletion, and account-owned data handling; tests under
-  `tests/accounts/` and `tests/conversations/`.
+  email/password registration with immediate sign-in (email OTP verification
+  removed by owner decision on 2026-12-28), sessions, private
+  conversations/messages, conversation deletion, and account-owned data
+  handling; tests under `tests/accounts/` and `tests/conversations/`.
+- Browser frontend served by FastAPI at `/` from `src/fridge_to_fork/web/static/`
+  with same-origin `/api/...` auth, conversation, preference, result, recipe,
+  export, and deletion wiring; `PersistentFakeIdentityProvider` keeps demo
+  identities in PostgreSQL, and `demo_seed.py` seeds the local catalogue.
+  Tests under `tests/web/`.
 - `02-start-a-recipe-search/` — Feature 2 typed ingredient/dish search start,
   cuisine validation, idempotent submission and handoff; tests under
   `tests/search_start/`.
@@ -41,10 +47,10 @@
   `10-agent-and-tools/3-decisions/03-implementation-gate-record.md`; scenario
   evidence is in `10-agent-and-tools/5-results/guardrail-scenario-evidence.md`.
   Tests under `tests/agent_tools/`.
-- Full Docker suite verified on 2026-12-24: `make test` → **145 passed**.
-  Implemented scope is the backend/service layer in the modular monolith;
-  no browser UI exists yet, so browser journeys were not run and are recorded
-  honestly in the Feature 10 evidence. Fakes remain the default for the
+- Full Docker suite verified on 2026-12-28: `make test` → **169 passed**.
+  The modular monolith includes the FastAPI-served browser frontend and live
+  Docker smoke checks for auth, chat modes, preferences, relaxation, recipe
+  details, export, and account deletion. Fakes remain the default for the
   non-production demo; no live provider keys are required.
 
 ## Planning / Next

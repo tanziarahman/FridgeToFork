@@ -83,6 +83,11 @@
     return typeof value === "string" && /^https:\/\//i.test(value) ? value : null;
   }
 
+  function isValidEmail(value) {
+    const email = String(value || "").trim();
+    return email.length > 0 && email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
   function makeIdempotencyKey() {
     if (window.crypto && typeof window.crypto.randomUUID === "function") {
       return window.crypto.randomUUID();
@@ -208,7 +213,6 @@
   const AUTH_VIEW_IDS = {
     signin: "auth-view-signin",
     signup: "auth-view-signup",
-    otp: "auth-view-otp",
     forgot: "auth-view-forgot",
     reset: "auth-view-reset",
   };
@@ -269,6 +273,11 @@
         showFormError(signinForm, "Enter your email and password.");
         return;
       }
+      if (!isValidEmail(email)) {
+        showFormError(signinForm, "Enter a valid email address.");
+        $("#signin-email").classList.add("input-error");
+        return;
+      }
       const button = $('button[type="submit"]', signinForm);
       setButtonBusy(button, true, "", "Signing in…");
       try {
@@ -294,6 +303,11 @@
         showFormError(signupForm, "Enter your email address.");
         return;
       }
+      if (!isValidEmail(email)) {
+        showFormError(signupForm, "Enter a valid email address.");
+        $("#signup-email").classList.add("input-error");
+        return;
+      }
       if (password.length < 8) {
         showFormError(signupForm, "Password must be at least 8 characters.");
         return;
@@ -307,72 +321,15 @@
       setButtonBusy(button, true, "", "Creating account…");
       try {
         const data = await api("/api/auth/register", { method: "POST", body: { email, password } });
-        state.authEmail = email;
-        $("#otp-email-label").textContent = email;
-        $("#otp-code").value = "";
-        const hint = $("#otp-dev-hint");
-        if (data.dev_otp) {
-          $("#otp-code").value = data.dev_otp;
-          hint.hidden = false;
-          hint.innerHTML = `Local demo inbox · your verification code is <strong>${escapeHtml(data.dev_otp)}</strong> (pre-filled).`;
-        } else {
-          hint.hidden = true;
-          hint.innerHTML = "";
-        }
+        state.authEmail = data.account.email;
         $("#signup-password").value = "";
         $("#signup-confirm").value = "";
-        showAuthView("otp");
-        toast(data.message || "Verification code sent.", "info");
+        toast("Welcome to FridgeToFork.", "success", 2600);
+        await enterApp(data.account);
       } catch (error) {
         showFormError(signupForm, error.message);
       } finally {
         setButtonBusy(button, false, "Create account", "");
-      }
-    });
-
-    const otpForm = $("#otp-form");
-    otpForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      clearFormError(otpForm);
-      const email = state.authEmail || $("#otp-email-label").textContent;
-      const code = $("#otp-code").value.trim();
-      if (!email || !code) {
-        showFormError(otpForm, "Enter the verification code from your email.");
-        return;
-      }
-      const button = $('button[type="submit"]', otpForm);
-      setButtonBusy(button, true, "", "Verifying…");
-      try {
-        const data = await api("/api/auth/verify", { method: "POST", body: { email, code } });
-        $("#otp-code").value = "";
-        toast("Email verified — welcome to FridgeToFork.", "success", 3000);
-        await enterApp(data.account);
-      } catch (error) {
-        showFormError(otpForm, error.message);
-      } finally {
-        setButtonBusy(button, false, "Verify & continue", "");
-      }
-    });
-
-    $("#resend-otp-btn").addEventListener("click", async (event) => {
-      const button = event.currentTarget;
-      clearFormError(otpForm);
-      const email = state.authEmail || $("#otp-email-label").textContent;
-      if (!email) return;
-      button.disabled = true;
-      try {
-        const data = await api("/api/auth/resend-otp", { method: "POST", body: { email } });
-        const hint = $("#otp-dev-hint");
-        if (data.dev_otp) {
-          $("#otp-code").value = data.dev_otp;
-          hint.hidden = false;
-          hint.innerHTML = `Local demo inbox · new verification code is <strong>${escapeHtml(data.dev_otp)}</strong> (pre-filled).`;
-        }
-        toast(data.message || "If the account is pending, a new code has been sent.", "info");
-      } catch (error) {
-        showFormError(otpForm, error.message);
-      } finally {
-        button.disabled = false;
       }
     });
 
@@ -385,6 +342,11 @@
         showFormError(forgotForm, "Enter your email address.");
         return;
       }
+      if (!isValidEmail(email)) {
+        showFormError(forgotForm, "Enter a valid email address.");
+        $("#forgot-email").classList.add("input-error");
+        return;
+      }
       const button = $('button[type="submit"]', forgotForm);
       setButtonBusy(button, true, "", "Sending…");
       try {
@@ -394,10 +356,10 @@
         const tokenInput = $("#reset-token");
         const resetSub = $("#reset-sub");
         if (data.dev_reset_token) {
-          tokenInput.value = data.dev_reset_token;
+          tokenInput.value = "";
           devHint.hidden = false;
-          devHint.innerHTML = `Local demo inbox · reset token <strong>${escapeHtml(data.dev_reset_token)}</strong> (pre-filled).`;
-          resetSub.textContent = "Your demo reset token has been filled in. Choose a new password.";
+          devHint.innerHTML = `Local demo inbox · reset token <strong>${escapeHtml(data.dev_reset_token)}</strong>. Paste it below and choose a new password.`;
+          resetSub.textContent = "Use the demo reset token shown above and choose a new password.";
         } else {
           tokenInput.value = "";
           devHint.hidden = true;

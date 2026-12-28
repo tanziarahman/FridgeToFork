@@ -1,5 +1,10 @@
 # Slice 2 — Registration and OTP
 
+> **Owner update (2026-12-28):** Email OTP verification was removed at the
+> owner's request. Registration now activates the account and signs the user in
+> immediately; verification codes are never generated, delivered, or verified.
+> The OTP details below are retained as historical planning context.
+
 **Risk:** High — creates account identity and controls when an account becomes
 usable.
 

@@ -1,22 +1,22 @@
 # Graph Report - FridgeToFork  (2026-12-28)
 
 ## Corpus Check
-- 458 files · ~371,812 words
+- 458 files · ~371,061 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 15 file(s) not represented in the graph (top: (none) 5, .csv 5, .ipynb 3)
 
 ## Summary
-- 5150 nodes · 9407 edges · 381 communities (340 shown, 41 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 543 edges (avg confidence: 0.91)
+- 5132 nodes · 9327 edges · 374 communities (336 shown, 38 thin omitted)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 548 edges (avg confidence: 0.91)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `85e743e7`
+- Built from commit: `5a47023f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- IngredientRole
+- CatalogResponse
 - usda_nutrition.py
 - server.cjs
 - FrameworkAdapter
@@ -62,7 +62,7 @@
 - 07-recipe-details/2-design/README.md
 - 09-essential-and-optional-ingredients/2-design/README.md
 - Feature 5 Independent Design Review
-- 10-agent-and-tools/2-design/README.md
+- 10-agent-and-tools/3-decisions/01-planner-decisions.md
 - Council
 - React Testing
 - 03-recipe-preferences/2-design/README.md
@@ -71,7 +71,7 @@
 - Architecture Decision Records
 - Codebase Onboarding
 - Senior Architect
-- models.py
+- typing
 - 03-recipe-preferences/4-build/00-roadmap.md
 - Deep Research
 - CI/CD Integration Guide
@@ -92,7 +92,7 @@
 - 04-search-by-ingredients/2-design/README.md
 - 07-recipe-details/4-build/00-roadmap.md
 - routes_conversations.py
-- 10-agent-and-tools/4-build/00-roadmap.md
+- 10-agent-and-tools/README.md
 - Database Reviewer
 - Test-Driven Development Workflow
 - Writing Plans
@@ -109,7 +109,7 @@
 - Implementation Roadmap
 - Feature 2 — Start a Recipe Search: Build Roadmap
 - Feature 3 — Recipe Preferences Build Roadmap
-- 04-search-by-ingredients/3-decisions/01-owner-decisions.md
+- routes_auth.py
 - 04-search-by-ingredients/4-build/00-roadmap.md
 - Feature 5 — Search by Dish Name: Build Roadmap
 - Feature 7 — Design Review
@@ -125,7 +125,7 @@
 - helper.js
 - Testing strategy
 - Domain Model
-- outcomes.py
+- psycopg
 - Feature 4: Search by Ingredients — Discovery Notes
 - Feature 5: Search by Dish Name — Discovery Notes
 - 06-search-results/2-design/README.md
@@ -198,7 +198,7 @@
 - System Architecture
 - Domain Model
 - Testing Strategy
-- test_registry.py
+- ToolResult
 - Karpathy Guidelines
 - Accounts and Access — Architecture Options and Decision
 - Accounts and Access — Domain Model
@@ -214,7 +214,7 @@
 - Slice 7 — Permanently Delete an Account
 - agents/code-reviewer.md
 - Guardrails and Security
-- run_role_classification
+- inputs.py
 - Boundary Workflows
 - Docker Runtime and Container Plan
 - Slice 2 — Preference Capture and Conversation State
@@ -243,7 +243,7 @@
 - Options and Recommendation
 - Component Interactions and Workflows
 - Slice 1 — Reuse Runtime and Register Feature 8
-- Slice 2 — Import Snapshot and Show Quality Report
+- resolve_ingredient_search
 - Slice 3 — Local Dish Search and Recipe Detail
 - .write
 - Slice 5 — Nutrition Display and Search
@@ -258,33 +258,33 @@
 - Slice 4 — Search and Detail Consumption
 - Slice 5 — Live Provider and Cache Reuse
 - Vision and Goals
-- Guardrails and Security
+- Boundary Workflows
 - Reliability and Scalability
 - Slice 1 — Reuse Shared Runtime
-- Slice 2 — Tool Registry and Deterministic Dispatch
+- 10-agent-and-tools/4-build/00-roadmap.md
 - Slice 3 — Model Interpretation and Phrasing
 - Slice 4 — Two-Chain Wiring to Real Tools
-- Slice 5 — Guardrail Scenarios
+- Technical Decisions and Reasoning
 - Parametrization
 - Best Practices
 - Features
 - Supported Frameworks
 - Test Quality Principles
 - Red-Green-Refactor Cycle
-- inputs.py
+- Open Decisions
 - Testing Patterns
 - Workflow
-- 04-search-by-ingredients/2-design/README.md
+- 04-search-by-ingredients/3-decisions/01-owner-decisions.md
 - Testing Strategy
-- 04-search-by-ingredients/4-build/00-roadmap.md
+- Slice 1 — Catalogue Query Contract
 - Domain Model
 - Boundary Workflows
 - search_start/service.py
 - Guardrails and Security
 - Guardrails and Reliability
-- 08-recipe-data-preparation/2-design/README.md
+- Docker Runtime and Container Plan
 - Boundary Workflows
-- Architecture
+- Recipe Data Preparation — Design
 - interface
 - Testing Async Code
 - Common Patterns
@@ -303,7 +303,7 @@
 - Property-Based Testing
 - Mocking External Services
 - AgentToolAdapters
-- Domain Model
+- test_results.py
 - search_results/service.py
 - 08-recipe-data-preparation/4-build/00-roadmap.md
 - ingredient_search/contracts.py
@@ -319,22 +319,22 @@
 - Examples
 - Test Coverage Verification
 - Feature 4: Search by Ingredients
+- adapters.py
 - builder-check-prompt.md
 - 01-create-test-db.sh
-- agent_tools/service.py
+- AgentService
 - 04-search-by-ingredients/5-results/README.md
 - 06-search-results/5-results/README.md
 - 07-recipe-details/5-results/README.md
 - 09-essential-and-optional-ingredients/5-results/README.md
-- enrichment.py
+- Implementation Roadmap
 - config.py
-- Feature8CatalogPort
 - fake_tool_implementations
 - ensure_app_schema
 - SearchExecutionResult
 - Code Review Reception
 - Review Priorities
-- psycopg
+- enrichment.py
 - test_details.py
 - ingredient_catalog.py
 - test_guardrail_scenarios.py
@@ -347,7 +347,7 @@
 - pytest
 - LayerViolationDetector
 - Hunt Targets
-- typing
+- test_conversation_routes.py
 - Open decisions
 - Feature 5 Owner Decisions
 - Runtime and operations
@@ -355,62 +355,57 @@
 - terraform_scaffolder.py
 - Reliability reviewer
 - web/conftest.py
-- Boundary Workflows
+- 10-agent-and-tools/2-design/README.md
 - Start a Recipe Search — Design
 - Implementation Roadmap
 - Search by Dish Name — Design
 - demo_seed.py
-- classifier.py
 - list_eligible_cuisines
-- FakeIdentityProvider
 - PersistentFakeIdentityProvider
 - Open Decisions Summary
 - Essential and Optional Ingredients — Design
-- IdentityPort
+- Domain Model
 - code-review.md
 - python-review.md
-- identity.py
+- FakeIdentityProvider
 - local_model.py
 - load_settings
-- IdentityProviderError
+- Slice 3 — Unknown Input and No-Match Outcomes
 - reporting.py
-- detail_read.py
-- Feature 10 — Design Review
-- RelatedTools
-- Implementation Roadmap
+- Guardrails and Reliability
 
 ## God Nodes (most connected - your core abstractions)
 1. `ToolResult` - 46 edges
 2. `CatalogResponse` - 43 edges
 3. `ensure_schema()` - 43 edges
-4. `FakeIdentityProvider` - 42 edges
-5. `ensure_app_schema()` - 41 edges
-6. `RequestEnvelope` - 39 edges
-7. `SearchExecutionResult` - 37 edges
-8. `SnapshotStorageError` - 37 edges
-9. `AccountService` - 36 edges
-10. `AgentService` - 35 edges
+4. `ensure_app_schema()` - 41 edges
+5. `RequestEnvelope` - 39 edges
+6. `SearchExecutionResult` - 37 edges
+7. `SnapshotStorageError` - 37 edges
+8. `AgentService` - 35 edges
+9. `FakeIdentityProvider` - 33 edges
+10. `AccountService` - 32 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Search/workflow tests` --references--> `CatalogResponse`  [INFERRED]
   docs/architecture/08-recipe-data-preparation/2-design/07-testing-and-roadmap.md → src/fridge_to_fork/ingredient_search/contracts.py
-- `Behavior` --references--> `CatalogResponse`  [INFERRED]
-  docs/architecture/08-recipe-data-preparation/4-build/02-slice-import-and-quality-report.md → src/fridge_to_fork/ingredient_search/contracts.py
 - `Done checklist` --references--> `CatalogResponse`  [INFERRED]
   docs/architecture/08-recipe-data-preparation/4-build/04-slice-main-ingredient-search.md → src/fridge_to_fork/ingredient_search/contracts.py
 - `Logical components` --references--> `IngredientRole`  [INFERRED]
   docs/architecture/09-essential-and-optional-ingredients/2-design/02-system-architecture.md → src/fridge_to_fork/ingredient_search/contracts.py
+- ``IngredientRole` (saved label)` --references--> `IngredientRole`  [INFERRED]
+  docs/architecture/09-essential-and-optional-ingredients/2-design/03-domain-model.md → src/fridge_to_fork/ingredient_search/contracts.py
 - `Behavior` --references--> `IngredientRole`  [INFERRED]
   docs/architecture/09-essential-and-optional-ingredients/4-build/02-slice-offline-classification-run.md → src/fridge_to_fork/ingredient_search/contracts.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (381 total, 41 thin omitted)
+## Communities (374 total, 38 thin omitted)
 
-### Community 0 - "IngredientRole"
-Cohesion: 0.13
-Nodes (26): Cache key, Canonical vocabulary, Classifier input/output, Confidence gate (planner defaults, F9-D04), Domain Model, `IngredientRole` (saved label), Invariants, IngredientCatalog (+18 more)
+### Community 0 - "CatalogResponse"
+Cohesion: 0.10
+Nodes (40): Behavior, Done checklist, Files it may touch, Implementation notes, Slice 2 — Import Snapshot and Show Quality Report, Tests — errors first, _ingredient_terminal(), _terminal_reason() (+32 more)
 
 ### Community 1 - "usda_nutrition.py"
 Cohesion: 0.05
@@ -564,9 +559,9 @@ Nodes (4): Feature 9 Discovery, Docker Runtime and Container Plan, Feature 9 Bui
 Cohesion: 0.11
 Nodes (18): COST-1 — Medium: Cache was not checked before provider calls, COST-2 — Medium: Local search could pay for unnecessary model parsing, COST-3 — Medium: No shared provider-wide cost/admission cap, COST-4 — Low: Usage could not be tied to spend, Cost reviewer, Feature 5 Independent Design Review, Open items at this planning checkpoint, REL-1 — Medium: Provider timeout could cause duplicate billable work (+10 more)
 
-### Community 46 - "10-agent-and-tools/2-design/README.md"
-Cohesion: 0.12
-Nodes (12): Feature 10 Discovery, Docker Runtime and Container Plan, Decisions taken by the planner, Open Decisions Summary, Short open-items list, Still dependent on other features, Agent and Tool Responsibilities — Design, Approval gate (+4 more)
+### Community 46 - "10-agent-and-tools/3-decisions/01-planner-decisions.md"
+Cohesion: 0.20
+Nodes (8): Cost reviewer (self-review), Feature 10 — Design Review, Reliability reviewer (self-review), Security reviewer (self-review), Short open-items list, Simplicity reviewer (self-review), Summary, Feature 10 Decisions
 
 ### Community 47 - "Council"
 Cohesion: 0.12
@@ -600,9 +595,9 @@ Nodes (15): Anti-Patterns to Avoid, Best Practices, Codebase Onboarding, Example
 Cohesion: 0.12
 Nodes (15): 1. Architecture Diagram Generator, 2. Dependency Analyzer, 3. Project Architect, Architecture Pattern Selection Workflow, Common Commands, Database Selection Workflow, Decision Workflows, Getting Help (+7 more)
 
-### Community 55 - "models.py"
-Cohesion: 0.16
-Nodes (17): parse_positive_servings(), build_mapping_review(), build_unit_outliers(), ActiveSnapshotRecord, DuplicateTitle, HighImpactMapping, ImportManifest, ImportRequest (+9 more)
+### Community 55 - "typing"
+Cohesion: 0.14
+Nodes (18): parse_positive_servings(), ActiveSnapshotRecord, DuplicateTitle, ImportManifest, ImportRequest, ImportRunRecord, ImportRunStatus, ImportSummary (+10 more)
 
 ### Community 56 - "03-recipe-preferences/4-build/00-roadmap.md"
 Cohesion: 0.13
@@ -673,20 +668,20 @@ Cohesion: 0.12
 Nodes (13): 1. Select and confirm a path, 2. Submit a structured request, Boundary Workflows, Failure cases, Duplicate and retry behavior, Failure recovery, Reliability and Scalability, Reliability behavior (+5 more)
 
 ### Community 73 - "04-search-by-ingredients/2-design/README.md"
-Cohesion: 0.29
-Nodes (6): Context, Decision, Option A — Feature 4 owns comparison and ranking (selected), Option B — Feature 8 owns all ingredient matching and ranking, Option C — Feature 4 owns normalization and role classification, Options and Decision
+Cohesion: 0.15
+Nodes (10): Context, Decision, Option A — Feature 4 owns comparison and ranking (selected), Option B — Feature 8 owns all ingredient matching and ranking, Option C — Feature 4 owns normalization and role classification, Options and Decision, Docker Runtime, Read in order (+2 more)
 
 ### Community 74 - "07-recipe-details/4-build/00-roadmap.md"
 Cohesion: 0.15
 Nodes (9): Dependencies, Implementation Roadmap, Proposed phases, Behavior, Done checklist, Files it may touch, Slice 4 — Web Recipe Detail, Tests — errors first (+1 more)
 
 ### Community 75 - "routes_conversations.py"
-Cohesion: 0.08
-Nodes (63): AccountContext, catalogue_status(), WebServices, attach_session_cookie(), clear_session_cookie(), dev_otp(), dev_reset_token(), dump() (+55 more)
+Cohesion: 0.17
+Nodes (28): AccountContext, WebServices, dev_reset_token(), dump(), get_services(), require_owned_conversation(), confirm_relaxation(), create_conversation() (+20 more)
 
-### Community 76 - "10-agent-and-tools/4-build/00-roadmap.md"
-Cohesion: 0.14
-Nodes (9): Dependencies, Implementation Roadmap, Proposed phases, Feature 10 Build Plan, Browser journeys, Commands and results, Feature 10 Guardrail Scenario Evidence, Feature 10 Results (+1 more)
+### Community 76 - "10-agent-and-tools/README.md"
+Cohesion: 0.17
+Nodes (9): Design-change note (Slice 5), Feature 10 Implementation Gate Record, Gate 2 — Context and envelope (before Slice 3): closed, Gate 3 — Demo providers (before Slice 5): closed, Browser journeys, Commands and results, Feature 10 Guardrail Scenario Evidence, Feature 10 Results (+1 more)
 
 ### Community 77 - "Database Reviewer"
 Cohesion: 0.15
@@ -752,13 +747,13 @@ Nodes (10): Approval gate, Decision gates, Feature 2 — Start a Recipe Search: 
 Cohesion: 0.20
 Nodes (10): Approval gate, Decision gates, Feature 3 — Recipe Preferences Build Roadmap, Global constraints, Open items at this planning checkpoint, Parallelism, Review focus, Shared file-path contract (+2 more)
 
-### Community 93 - "04-search-by-ingredients/3-decisions/01-owner-decisions.md"
-Cohesion: 0.18
-Nodes (8): Approval, Open Decisions, Product and operational details, Design and plan approval, Feature 4 Owner Decisions, Implementation default — Stable ranking tie-break, Open items at this planning checkpoint, Feature 4 Decisions
+### Community 93 - "routes_auth.py"
+Cohesion: 0.12
+Nodes (30): attach_session_cookie(), clear_session_cookie(), raise_account_http(), session_token_and_account(), change_password(), confirm_password_reset(), delete_account(), me() (+22 more)
 
 ### Community 94 - "04-search-by-ingredients/4-build/00-roadmap.md"
-Cohesion: 0.33
-Nodes (5): Behavior, Done, Files, Slice 4 — Feature 1/2/6 Search-Flow Integration, Tests — errors first
+Cohesion: 0.20
+Nodes (6): Behavior, Done, Files, Slice 4 — Feature 1/2/6 Search-Flow Integration, Tests — errors first, Feature 4 Build Plan
 
 ### Community 95 - "Feature 5 — Search by Dish Name: Build Roadmap"
 Cohesion: 0.20
@@ -816,9 +811,9 @@ Nodes (6): Database integration tests, End-to-end tests in Docker, External API 
 Cohesion: 0.22
 Nodes (8): Concepts, Domain Model, Invariants, Search path, Search-start request, Submission metadata, UI state and persistence, Validation and normalization
 
-### Community 109 - "outcomes.py"
-Cohesion: 0.30
-Nodes (9): RoleAssignment, make_candidate(), make_catalog_response(), test_mixed_input_searches_recognized_terms_and_keeps_unknown_terms(), test_no_recognized_ingredients_requests_correction_not_no_match(), test_stale_cuisine_requests_refresh_without_changing_user_input(), test_success_without_reliable_or_uncertain_matches_is_no_match(), test_unavailable_catalogue_is_not_presented_as_no_match() (+1 more)
+### Community 109 - "psycopg"
+Cohesion: 0.15
+Nodes (16): DetailIngredientLine, get_local_recipe_detail(), LocalRecipeDetailRecord, _opt_positive_int(), split_instruction_steps(), SnapshotPromotionError, SnapshotStorageError, SnapshotRecord (+8 more)
 
 ### Community 110 - "Feature 4: Search by Ingredients — Discovery Notes"
 Cohesion: 0.22
@@ -837,8 +832,8 @@ Cohesion: 0.22
 Nodes (9): F7-D01 — Ownership of recipe details, F7-D02 — Detail layout by search path, F7-D03 — Nutrition and missing-field display, F7-D04 — Ingredient substitutions, F7-D05 — Related articles and videos, F7-D06 — Images, F7-D07 — Web recipe details, F7-D08 — Non-production scope (+1 more)
 
 ### Community 114 - "Status"
-Cohesion: 0.22
-Nodes (9): F10-D01 — Placement and framework commitment, F10-D02 — Tool registry, F10-D03 — Model boundary, F10-D04 — Deterministic chains and reruns, F10-D05 — Context and untrusted content, F10-D06 — Error taxonomy and budgets, F10-D07 — Fake-first execution, F10-D08 — Superseded behaviours (+1 more)
+Cohesion: 0.12
+Nodes (14): Decisions taken by the planner, Open Decisions Summary, Short open-items list, Still dependent on other features, F10-D01 — Placement and framework commitment, F10-D02 — Tool registry, F10-D03 — Model boundary, F10-D04 — Deterministic chains and reruns (+6 more)
 
 ### Community 115 - "Python Testing Patterns"
 Cohesion: 0.25
@@ -853,8 +848,8 @@ Cohesion: 0.25
 Nodes (8): Mock Class Instances, Mock Property, Mocking and Patching, Mocking Context Managers, Mocking Exceptions, Mocking Functions, Mocking Return Values, Using Autospec
 
 ### Community 118 - "matching.py"
-Cohesion: 0.29
-Nodes (17): CatalogCandidate, _compare_candidate(), rank_candidates(), RankedIngredientCandidate, _ranking_key(), make_candidate(), make_response(), make_role() (+9 more)
+Cohesion: 0.44
+Nodes (13): rank_candidates(), make_candidate(), make_response(), make_role(), test_equal_ingredient_fit_uses_source_identity_as_stable_tie_break(), test_full_matches_rank_before_partial_matches(), test_matching_requires_successful_catalog_response(), test_optional_ingredients_are_neither_required_nor_missing() (+5 more)
 
 ### Community 119 - "Basic Usage"
 Cohesion: 0.25
@@ -918,14 +913,14 @@ Nodes (7): A. Feature 7 is the detail flow; Feature 8 supplies the record — se
 
 ### Community 134 - "System Architecture"
 Cohesion: 0.25
-Nodes (7): Container/context view, Data-preparation flow, Integration boundary, Query and fallback flow, Scope and boundaries, Snapshot and enrichment boundary, System Architecture
+Nodes (8): Container/context view, Data-preparation flow, Integration boundary, Logical components, Query and fallback flow, Scope and boundaries, Snapshot and enrichment boundary, System Architecture
 
 ### Community 135 - "Testing strategy"
 Cohesion: 0.25
 Nodes (7): Data-contract and integration tests, Development roadmap (proposal), Docker/browser E2E, Search/workflow tests, Testing strategy, Testing Strategy and Development Roadmap, Unit tests
 
 ### Community 136 - "Feature 8 — Independent Design Review"
-Cohesion: 0.29
+Cohesion: 0.25
 Nodes (7): Cost reviewer, Feature 8 — Independent Design Review, Reliability reviewer, Remaining approval gates, Security reviewer, Simplicity reviewer, Summary
 
 ### Community 137 - "Recipe Data Preparation Implementation Plan"
@@ -949,12 +944,12 @@ Cohesion: 0.52
 Nodes (6): command_has_server_id(), command_line_for_pid(), is_brainstorm_server(), mark_stopped(), read_expected_server_id(), stop-server.sh script
 
 ### Community 142 - "AgentService"
-Cohesion: 0.10
-Nodes (12): ConversationNotFoundError, DietPreference, NutritionGoal, merge_preferences(), PreferenceError, PreferenceField, PreferenceRevisionConflict, PreferenceService (+4 more)
+Cohesion: 0.12
+Nodes (11): DietPreference, merge_preferences(), PreferenceError, PreferenceField, PreferenceRevisionConflict, PreferenceService, PreferenceState, PreferenceStorageError (+3 more)
 
 ### Community 143 - "validation.py"
-Cohesion: 0.24
-Nodes (15): clean_text(), normalise_text(), optional_decimal(), optional_float(), parse_int(), parse_gram_lines(), parse_nutrient_mappings(), ParsedTable (+7 more)
+Cohesion: 0.17
+Nodes (26): clean_text(), evidence_finding(), normalise_text(), optional_decimal(), optional_float(), parse_int(), build_mapping_review(), build_unit_outliers() (+18 more)
 
 ### Community 144 - "Usage Examples"
 Cohesion: 0.29
@@ -1086,15 +1081,15 @@ Nodes (6): Boundary and container view, Failure behavior, Logical components, Sc
 
 ### Community 176 - "conversations/service.py"
 Cohesion: 0.13
-Nodes (8): ConversationError, ConversationService, ConversationStorageError, ConversationValidationError, ConversationView, DeleteConversationResult, MessageRole, MessageView
+Nodes (10): ensure_app_schema(), ConversationError, ConversationNotFoundError, ConversationService, ConversationStorageError, ConversationValidationError, ConversationView, DeleteConversationResult (+2 more)
 
 ### Community 177 - "Testing Strategy"
 Cohesion: 0.29
 Nodes (6): Browser journeys, Component/integration tests, Contract tests, Highest-risk cases, Testing Strategy, Unit tests
 
 ### Community 178 - "Feature 10: Agent and Tool Responsibilities — Discovery Notes"
-Cohesion: 0.29
-Nodes (7): Already settled by earlier features (not re-decided here), Behavior (from the feature inventory §10 and overview), Feature 10: Agent and Tool Responsibilities — Discovery Notes, Feature ownership and dependencies, Goal, Inventory §11 open questions — where each one landed, Planner decisions for this discovery
+Cohesion: 0.20
+Nodes (8): Already settled by earlier features (not re-decided here), Behavior (from the feature inventory §10 and overview), Feature 10: Agent and Tool Responsibilities — Discovery Notes, Feature ownership and dependencies, Goal, Inventory §11 open questions — where each one landed, Planner decisions for this discovery, Feature 10 Discovery
 
 ### Community 179 - "System Architecture"
 Cohesion: 0.29
@@ -1108,9 +1103,9 @@ Nodes (6): Domain Model, Invariants, Model boundary, Structured intent, `ToolCal
 Cohesion: 0.29
 Nodes (6): Browser journeys, Component/integration tests, Contract tests, Highest-risk cases, Testing Strategy, Unit tests
 
-### Community 182 - "test_registry.py"
-Cohesion: 0.18
-Nodes (11): _allow_all(), _envelope(), test_all_nine_tools_dispatch_with_fixtures_and_non_success_carries_no_data(), test_foreign_or_missing_conversation_rejected_before_validation_and_dispatch(), test_implementation_exception_maps_to_bounded_failure_not_success(), test_registry_rejects_non_serializable_success_payload(), test_registry_rejects_oversized_malformed_or_mismatched_tool_results(), test_registry_without_authorization_callback_fails_closed() (+3 more)
+### Community 182 - "ToolResult"
+Cohesion: 0.24
+Nodes (5): AgentToolAdapters, _short_id(), _tool_result(), RequestEnvelope, ToolResult
 
 ### Community 183 - "Karpathy Guidelines"
 Cohesion: 0.33
@@ -1172,9 +1167,9 @@ Nodes (19): Approval Criteria, Best Practices (LOW), Code Quality (HIGH), Common
 Cohesion: 0.33
 Nodes (5): Abuse and safe failure, Agent and data boundaries, Guardrails and Security, Identity and privacy, Input handling
 
-### Community 199 - "run_role_classification"
-Cohesion: 0.15
-Nodes (18): FakeRoleClassifier, ClassificationRunRequest, dry_run_role_classification(), load_recipe_roles(), run_role_classification(), empty_agent_env(), seed_catalogue(), seeded_agent_env() (+10 more)
+### Community 199 - "inputs.py"
+Cohesion: 0.19
+Nodes (6): input_path_map(), parse_csv_blob(), read_input_blobs(), BundleExpectation, BundlePaths, Severity
 
 ### Community 200 - "Boundary Workflows"
 Cohesion: 0.33
@@ -1214,7 +1209,7 @@ Nodes (6): Approval gate, Feature 4 — Search by Ingredients Build Roadmap, Gat
 
 ### Community 209 - "app.js"
 Cohesion: 0.10
-Nodes (74): api(), applyInteractionResponse(), applyMeta(), applyPreferences(), applySeed(), assistantMessageHtml(), autoResizeInput(), bindAppEvents() (+66 more)
+Nodes (75): api(), applyInteractionResponse(), applyMeta(), applyPreferences(), applySeed(), assistantMessageHtml(), autoResizeInput(), bindAppEvents() (+67 more)
 
 ### Community 210 - "Slice 2 — Ingredient Comparison and Ranking"
 Cohesion: 0.33
@@ -1237,8 +1232,8 @@ Cohesion: 0.33
 Nodes (5): Approval gate, Decision gates, Implementation Roadmap, Open items at this planning checkpoint, Proposed vertical slices
 
 ### Community 215 - "roles.py"
-Cohesion: 0.13
-Nodes (25): ClassificationMethod, ClassificationRunSummary, compute_role_cache_key(), DryRunSummary, EvaluatedIngredientLabel, normalize_for_cache(), ReviewDecision, ReviewDecisionAction (+17 more)
+Cohesion: 0.07
+Nodes (50): _classify_snapshot(), ClassifierProviderError, FakeRoleClassifier, LiveClassifierConfig, LiveClassifierConfigurationError, LiveHttpRoleClassifier, RoleClassifierPort, validate_live_classifier_config() (+42 more)
 
 ### Community 216 - "Feature 7: Recipe Details and Related Content — Discovery Notes"
 Cohesion: 0.33
@@ -1281,24 +1276,24 @@ Cohesion: 0.33
 Nodes (5): Context, Option A — Reviewed snapshot only, Option B — Reviewed snapshot plus background enrichment (recommended), Options and Recommendation, Recommendation and decision
 
 ### Community 226 - "Component Interactions and Workflows"
-Cohesion: 0.29
+Cohesion: 0.33
 Nodes (6): 1. Prepare and promote a local data snapshot, 2. Search a local dataset, 3. Missing nutrition: background enrichment, 4. Web fallback and caching, Component Interactions and Workflows, Failure behavior
 
 ### Community 227 - "Slice 1 — Reuse Runtime and Register Feature 8"
 Cohesion: 0.33
 Nodes (5): Behavior, Done checklist, Files it may touch, Slice 1 — Add Feature 8 Package to Shared App, Tests — errors first
 
-### Community 228 - "Slice 2 — Import Snapshot and Show Quality Report"
+### Community 228 - "resolve_ingredient_search"
 Cohesion: 0.29
-Nodes (6): Behavior, Done checklist, Files it may touch, Implementation notes, Slice 2 — Import Snapshot and Show Quality Report, Tests — errors first
+Nodes (11): RoleAssignment, resolve_ingredient_search(), make_candidate(), make_catalog_response(), test_mixed_input_searches_recognized_terms_and_keeps_unknown_terms(), test_no_match_reason_maps_to_the_correct_user_action(), test_no_recognized_ingredients_requests_correction_not_no_match(), test_stale_cuisine_requests_refresh_without_changing_user_input() (+3 more)
 
 ### Community 229 - "Slice 3 — Local Dish Search and Recipe Detail"
 Cohesion: 0.33
 Nodes (5): Behavior, Done checklist, Files it may touch, Slice 3 — Local Dish Search and Recipe Detail, Tests — errors first
 
 ### Community 230 - ".write"
-Cohesion: 0.10
-Nodes (26): stage_import(), BundleExpectation, StageImportResult, bundle_builder(), BundleBuilder, cache_from_rows(), _csv(), default_nutrient_rows() (+18 more)
+Cohesion: 0.12
+Nodes (24): stage_import(), bundle_builder(), BundleBuilder, cache_from_rows(), _csv(), default_nutrient_rows(), isolated_database_url(), _nutrient_row() (+16 more)
 
 ### Community 231 - "Slice 5 — Nutrition Display and Search"
 Cohesion: 0.33
@@ -1348,9 +1343,9 @@ Nodes (5): Behavior, Done checklist, Files it may touch, Slice 5 — Live Provid
 Cohesion: 0.33
 Nodes (5): Anti-goals, Goals, Non-goals, Vision, Vision and Goals
 
-### Community 243 - "Guardrails and Security"
+### Community 243 - "Boundary Workflows"
 Cohesion: 0.33
-Nodes (5): Guardrails and Security, Honest failure display, Model boundary, Prompt and context safety, Tool execution safety
+Nodes (5): 1. Ingredient chain (typed or free-form), 2. Dish chain with the single web-fallback trigger, 3. Detail, comparison, and related content, 4. Preference change rerun, Boundary Workflows
 
 ### Community 244 - "Reliability and Scalability"
 Cohesion: 0.33
@@ -1360,9 +1355,9 @@ Nodes (5): Consistency, Failure behavior, Operational signals, Reliability and S
 Cohesion: 0.33
 Nodes (5): Behavior, Done checklist, Files it may touch, Slice 1 — Reuse Shared Runtime, Tests — errors first
 
-### Community 246 - "Slice 2 — Tool Registry and Deterministic Dispatch"
-Cohesion: 0.33
-Nodes (5): Behavior, Done checklist, Files it may touch, Slice 2 — Tool Registry and Deterministic Dispatch, Tests — errors first
+### Community 246 - "10-agent-and-tools/4-build/00-roadmap.md"
+Cohesion: 0.13
+Nodes (11): Behavior, Done checklist, Files it may touch, Slice 2 — Tool Registry and Deterministic Dispatch, Tests — errors first, Behavior, Done checklist, Files it may touch (+3 more)
 
 ### Community 247 - "Slice 3 — Model Interpretation and Phrasing"
 Cohesion: 0.33
@@ -1372,9 +1367,9 @@ Nodes (5): Behavior, Done checklist, Files it may touch, Slice 3 — Model Inter
 Cohesion: 0.33
 Nodes (5): Behavior, Done checklist, Files it may touch, Slice 4 — Two-Chain Wiring to Real Tools, Tests — errors first
 
-### Community 249 - "Slice 5 — Guardrail Scenarios"
-Cohesion: 0.33
-Nodes (5): Behavior, Done checklist, Files it may touch, Slice 5 — Guardrail Scenarios, Tests — errors first
+### Community 249 - "Technical Decisions and Reasoning"
+Cohesion: 0.50
+Nodes (3): Proposed enrichment lifecycle, Proposed snapshot promotion policy, Technical Decisions and Reasoning
 
 ### Community 250 - "Parametrization"
 Cohesion: 0.40
@@ -1400,9 +1395,9 @@ Nodes (5): Clarity, Determinism, Independence, Speed, Test Quality Principles
 Cohesion: 0.40
 Nodes (5): Cycle Discipline, GREEN Phase, Red-Green-Refactor Cycle, RED Phase, REFACTOR Phase
 
-### Community 257 - "inputs.py"
-Cohesion: 0.22
-Nodes (13): evidence_finding(), input_path_map(), parse_cache_blob(), parse_csv_blob(), read_input_blobs(), BundlePaths, ImportSummary, QualityFinding (+5 more)
+### Community 257 - "Open Decisions"
+Cohesion: 0.50
+Nodes (4): Data acceptance and operations, Open Decisions, Proposed defaults for review, Stack and provider decisions
 
 ### Community 258 - "Testing Patterns"
 Cohesion: 0.40
@@ -1412,17 +1407,17 @@ Nodes (5): API Integration Test Pattern, Bun Native Test Pattern (`bun:test`), E
 Cohesion: 0.40
 Nodes (4): Failure handling, Ingredient search, No-match handling, Workflow
 
-### Community 260 - "04-search-by-ingredients/2-design/README.md"
+### Community 260 - "04-search-by-ingredients/3-decisions/01-owner-decisions.md"
 Cohesion: 0.18
-Nodes (8): Data correctness, Guardrails and Reliability, Runtime behavior, User control, Docker Runtime, Read in order, Responsibility split, Search by Ingredients — Design
+Nodes (8): Approval, Open Decisions, Product and operational details, Design and plan approval, Feature 4 Owner Decisions, Implementation default — Stable ranking tie-break, Open items at this planning checkpoint, Feature 4 Decisions
 
 ### Community 261 - "Testing Strategy"
 Cohesion: 0.40
 Nodes (4): Boundary and integration tests, Docker and browser verification, Testing Strategy, Unit tests
 
-### Community 262 - "04-search-by-ingredients/4-build/00-roadmap.md"
-Cohesion: 0.13
-Nodes (11): Behavior, Done, Files, Slice 1 — Catalogue Query Contract, Tests — errors first, Behavior, Done, Files (+3 more)
+### Community 262 - "Slice 1 — Catalogue Query Contract"
+Cohesion: 0.40
+Nodes (5): Behavior, Done, Files, Slice 1 — Catalogue Query Contract, Tests — errors first
 
 ### Community 263 - "Domain Model"
 Cohesion: 0.40
@@ -1433,28 +1428,28 @@ Cohesion: 0.40
 Nodes (5): 1. Local-first dish search, 2. Web fallback after no plausible local result, Boundary Workflows, Failure behavior, Stored data
 
 ### Community 265 - "search_start/service.py"
-Cohesion: 0.09
-Nodes (21): _dish_terminal(), CuisineSelectionResult, CuisineValidationStatus, IngredientSearchStartRequest, parse_typed_search_request(), PreferenceView, RelaxationConfirmation, RelaxationOption (+13 more)
+Cohesion: 0.08
+Nodes (32): IntentKind, _bounded_validation_message(), _contains_link(), decision_to_request(), parse_intent_proposal(), detail_detail_path(), _dish_terminal(), _ingredient_terminal() (+24 more)
 
 ### Community 266 - "Guardrails and Security"
 Cohesion: 0.40
 Nodes (4): Abuse and privacy, Data and access, Display integrity, Guardrails and Security
 
 ### Community 267 - "Guardrails and Reliability"
-Cohesion: 0.33
+Cohesion: 0.40
 Nodes (5): Data-quality guardrails, External data and prompt safety, Failure matrix, Guardrails and Reliability, Reliability strategy
 
-### Community 268 - "08-recipe-data-preparation/2-design/README.md"
-Cohesion: 0.14
-Nodes (10): Proposed enrichment lifecycle, Proposed snapshot promotion policy, Technical Decisions and Reasoning, Docker Runtime and Container Plan, External services (not Docker containers), Network and storage rules, Proposed local containers, Confirmed product direction (+2 more)
+### Community 268 - "Docker Runtime and Container Plan"
+Cohesion: 0.40
+Nodes (4): Docker Runtime and Container Plan, External services (not Docker containers), Network and storage rules, Proposed local containers
 
 ### Community 269 - "Boundary Workflows"
 Cohesion: 0.40
 Nodes (5): 1. Offline classification run, 2. Operator review of uncertain labels, 3. Read labels at search or detail time (no classification), 4. Stored data and failures, Boundary Workflows
 
-### Community 270 - "Architecture"
-Cohesion: 0.50
-Nodes (3): Architecture, Done, Planning / Next
+### Community 270 - "Recipe Data Preparation — Design"
+Cohesion: 0.67
+Nodes (3): Confirmed product direction, Read in order, Recipe Data Preparation — Design
 
 ### Community 271 - "interface"
 Cohesion: 0.50
@@ -1525,32 +1520,32 @@ Cohesion: 0.50
 Nodes (4): Mocking External Services, OpenAI Mock, Redis Mock, Supabase Mock
 
 ### Community 288 - "AgentToolAdapters"
-Cohesion: 0.10
-Nodes (15): Gate 1 — Tool contracts (before Slice 2): closed, AgentToolAdapters, _short_id(), _tool_result(), RequestEnvelope, RevisionRef, ToolCall, ToolName (+7 more)
+Cohesion: 0.12
+Nodes (10): Gate 1 — Tool contracts (before Slice 2): closed, RevisionRef, ToolCall, ToolName, FakeToolImplementation, _fixture_data(), _revision_from_envelope(), ToolImplementation (+2 more)
 
-### Community 289 - "Domain Model"
-Cohesion: 0.40
-Nodes (4): Domain Model, Feature 4 result, Outcomes and invariants, Request
+### Community 289 - "test_results.py"
+Cohesion: 0.12
+Nodes (11): LocalDishSearchResponse, test_owning_feature_failures_map_to_distinct_taxonomy_not_empty_success(), test_dish_preference_miss_creates_confirmable_calorie_relaxation(), dish_searcher(), _dish(), _nutrition(), search_context(), test_card_validation_rejects_bad_web_and_labels_missing_or_estimated_calories() (+3 more)
 
 ### Community 290 - "search_results/service.py"
-Cohesion: 0.09
-Nodes (17): PreferenceValueStatus, calories_display(), CaloriesDisplay, CardSource, _dedupe_and_sort(), is_pending_result(), ResultCard, ResultCursorError (+9 more)
+Cohesion: 0.10
+Nodes (15): calories_display(), CaloriesDisplay, CardSource, _dedupe_and_sort(), is_pending_result(), ResultCard, ResultCursorError, ResultPageView (+7 more)
 
 ### Community 291 - "08-recipe-data-preparation/4-build/00-roadmap.md"
-Cohesion: 0.20
-Nodes (7): Domain Model, Entity responsibilities, Invariants, Data acceptance and operations, Open Decisions, Proposed defaults for review, Stack and provider decisions
+Cohesion: 0.27
+Nodes (3): Domain Model, Entity responsibilities, Invariants
 
 ### Community 292 - "ingredient_search/contracts.py"
-Cohesion: 0.09
-Nodes (33): PreferenceCriteria, PreferenceEvidence, _build_dish_candidate(), DishMatchTier, DishSearchStatus, find_similar_local_dishes(), LocalDishCandidate, _normalize_title() (+25 more)
+Cohesion: 0.10
+Nodes (31): NutritionGoal, PreferenceCriteria, _build_dish_candidate(), DishMatchTier, DishSearchStatus, find_similar_local_dishes(), LocalDishCandidate, _normalize_title() (+23 more)
 
 ### Community 293 - "recipes/service.py"
-Cohesion: 0.10
+Cohesion: 0.11
 Nodes (20): SubstitutionSuggestion, suggest_ingredient_substitute(), build_local_comparison(), collect_related_content(), fetch(), DetailStorageError, DetailUnavailableError, DetailValidationError (+12 more)
 
 ### Community 294 - "web_recipes.py"
-Cohesion: 0.08
-Nodes (31): _check_public_ip(), compute_web_cache_key(), _default_dns_resolver(), get_cached_web_recipe_by_key(), lookup_permitted_web_cache(), normalize_web_query_key(), process_and_store_web_candidate(), RawWebRecipeCandidate (+23 more)
+Cohesion: 0.09
+Nodes (27): _check_public_ip(), compute_web_cache_key(), _default_dns_resolver(), get_cached_web_recipe_by_key(), lookup_permitted_web_cache(), normalize_web_query_key(), process_and_store_web_candidate(), RawWebRecipeCandidate (+19 more)
 
 ### Community 296 - "pytest Fundamentals"
 Cohesion: 0.67
@@ -1584,33 +1579,33 @@ Nodes (3): Coverage Analysis — Sample P0/P1/P2 Output, Examples, Test Generati
 Cohesion: 0.67
 Nodes (3): Coverage Thresholds, Run Coverage Report, Test Coverage Verification
 
-### Community 312 - "agent_tools/service.py"
-Cohesion: 0.08
-Nodes (36): _ingredient_names(), _terminal_to_tool_status(), WebRecipeSearchPort, AgentReply, CompareIngredientsArgs, FindArticlesArgs, FindByDishArgs, FindByIngredientsArgs (+28 more)
-
-### Community 317 - "enrichment.py"
+### Community 305 - "adapters.py"
 Cohesion: 0.11
-Nodes (21): approve_enrichment_candidate(), claim_enrichment_job(), complete_leased_job(), dry_run_enrichment_volume(), enqueue_missing_nutrition_jobs(), EnrichmentDryRun, EnrichmentJobRecord, EnrichmentJobStatus (+13 more)
+Nodes (19): _ingredient_names(), _terminal_to_tool_status(), WebRecipeSearchPort, CompareIngredientsArgs, FindArticlesArgs, FindByDishArgs, FindByIngredientsArgs, FindRecipeWebArgs (+11 more)
+
+### Community 312 - "AgentService"
+Cohesion: 0.11
+Nodes (8): AgentReply, ReplyStatus, deterministic_summary(), failure_summary(), render_links(), sanitize_explanation(), AgentService, failure_summary_from_result()
+
+### Community 317 - "Implementation Roadmap"
+Cohesion: 0.67
+Nodes (3): Dependencies, Implementation Roadmap, Proposed phases
 
 ### Community 325 - "config.py"
 Cohesion: 0.13
 Nodes (8): Settings, check_database(), create_app(), readiness(), build_services(), test_liveness_and_readiness_succeed_with_healthy_database(), test_readiness_is_unavailable_when_database_is_unreachable(), test_development_meta_hides_dev_inbox_fields_when_production()
 
-### Community 326 - "Feature8CatalogPort"
-Cohesion: 0.33
-Nodes (5): Behavior, Done checklist, Files it may touch, Slice 4 — Feature 4 Catalogue Provider, Tests — errors first
-
 ### Community 327 - "fake_tool_implementations"
-Cohesion: 0.11
-Nodes (11): fake_tool_implementations(), RecordingLLM, test_ambiguous_intent_asks_clarification_with_zero_dispatches(), test_failure_explanation_cannot_claim_success(), test_invented_link_ranking_and_nutrition_never_reach_reply(), test_malformed_or_unknown_field_intent_is_validation_error_with_zero_dispatches(), test_model_provider_outage_is_distinct_failure_with_zero_dispatches(), test_phrasing_failure_keeps_tool_backed_results() (+3 more)
+Cohesion: 0.08
+Nodes (22): fake_tool_implementations(), RecordingLLM, test_ambiguous_intent_asks_clarification_with_zero_dispatches(), test_failure_explanation_cannot_claim_success(), test_invented_link_ranking_and_nutrition_never_reach_reply(), test_malformed_or_unknown_field_intent_is_validation_error_with_zero_dispatches(), test_model_provider_outage_is_distinct_failure_with_zero_dispatches(), test_phrasing_failure_keeps_tool_backed_results() (+14 more)
 
 ### Community 328 - "ensure_app_schema"
-Cohesion: 0.15
-Nodes (13): AccountAuthenticationError, AccountError, AccountStatus, AccountValidationError, DeletionResult, GenericMessageResponse, IdentityRateLimitError, SessionResponse (+5 more)
+Cohesion: 0.11
+Nodes (14): AccountAuthenticationError, AccountError, AccountStatus, AccountValidationError, DeletionResult, GenericMessageResponse, IdentityAuthenticationError, IdentityPort (+6 more)
 
 ### Community 329 - "SearchExecutionResult"
-Cohesion: 0.08
-Nodes (9): AgentService, _ingredient_terminal(), PreferenceState, LocalDishSearchResponse, RecipeNameSearchStartRequest, SearchDispatchError, SearchExecutionResult, SearchApplication (+1 more)
+Cohesion: 0.12
+Nodes (5): _result_reason(), SearchDispatchError, SearchExecutionResult, SearchApplication, WebRecipeFallbackPort
 
 ### Community 330 - "Code Review Reception"
 Cohesion: 0.12
@@ -1620,29 +1615,25 @@ Nodes (16): Acknowledging Correct Feedback, Code Review Reception, Common Mistak
 Cohesion: 0.13
 Nodes (14): Approval Criteria, CRITICAL — Error Handling, CRITICAL — Security, Diagnostic Commands, Framework Checks, HIGH — Code Quality, HIGH — Concurrency, HIGH — Pythonic Patterns (+6 more)
 
-### Community 333 - "psycopg"
-Cohesion: 0.17
-Nodes (16): SnapshotPromotionError, SnapshotStorageError, ImportRunRecord, SnapshotRecord, SnapshotReviewStatus, approve_ingredient_mapping(), load_snapshot_roles_by_recipe(), ensure_schema() (+8 more)
+### Community 333 - "enrichment.py"
+Cohesion: 0.11
+Nodes (21): approve_enrichment_candidate(), claim_enrichment_job(), complete_leased_job(), dry_run_enrichment_volume(), enqueue_missing_nutrition_jobs(), EnrichmentDryRun, EnrichmentJobRecord, EnrichmentJobStatus (+13 more)
 
 ### Community 334 - "test_details.py"
-Cohesion: 0.15
-Nodes (12): IngredientResolution, account_context(), _catalog_response(), FakeCatalog, FixedClock, _seed(), _submit_ingredient_search(), test_dish_path_detail_is_plain_and_unavailable_fields_never_zero() (+4 more)
+Cohesion: 0.09
+Nodes (16): IngredientResolution, empty_agent_env(), account_context(), _catalog_response(), FakeCatalog, FixedClock, _raw_web_candidate(), _seed() (+8 more)
 
 ### Community 335 - "ingredient_catalog.py"
-Cohesion: 0.15
-Nodes (8): Logical components, IngredientCatalogQuery, SnapshotIngredientCatalogProvider, _prepare_promoted_snapshot(), test_database_unavailable_returns_unavailable_not_no_match(), test_recognized_vs_unrecognized_and_unapproved_roles_stay_uncertain(), test_stale_cuisine_snapshot_and_low_count_cuisine_cutoff(), test_strict_preferences_and_cuisine_no_match_stay_distinct()
+Cohesion: 0.07
+Nodes (19): Domain Model, Feature 4 result, Feature 8 catalogue response, Outcomes and invariants, Request, Cross-feature contracts, Behavior, Done checklist (+11 more)
 
 ### Community 336 - "test_guardrail_scenarios.py"
-Cohesion: 0.11
-Nodes (13): Scenario coverage, test_stale_superseded_revision_is_discarded_and_rapid_edits_converge(), _candidate(), CountingWeb, RaisingRelated, test_malformed_successful_detail_payload_fails_closed(), test_malformed_web_candidate_payload_is_validation_error_not_raw_render(), test_oversized_or_malformed_tool_output_is_rejected_and_never_rendered_raw() (+5 more)
+Cohesion: 0.13
+Nodes (12): Scenario coverage, _candidate(), CountingWeb, RaisingRelated, test_malformed_successful_detail_payload_fails_closed(), test_malformed_web_candidate_payload_is_validation_error_not_raw_render(), test_oversized_or_malformed_tool_output_is_rejected_and_never_rendered_raw(), test_prompt_injection_in_web_tool_payload_cannot_change_intent_tools_or_facts() (+4 more)
 
 ### Community 337 - "test_chains_integration.py"
-Cohesion: 0.11
-Nodes (8): CountingWeb, test_dish_local_hit_and_preference_only_no_match_never_call_web(), test_genuine_local_miss_calls_web_once_and_detail_works_from_web(), test_owning_feature_failures_map_to_distinct_taxonomy_not_empty_success(), test_web_provider_failure_and_invalid_extraction_are_distinct(), _web_candidate(), test_dish_preference_miss_creates_confirmable_calorie_relaxation(), dish_searcher()
-
-### Community 338 - "FakeLLM"
-Cohesion: 0.13
-Nodes (6): Design-change note (Slice 5), Feature 10 Implementation Gate Record, Gate 2 — Context and envelope (before Slice 3): closed, Gate 3 — Demo providers (before Slice 5): closed, FakeLLM, ModelAdapter
+Cohesion: 0.07
+Nodes (17): CountingWeb, RelatedTools, test_dish_local_hit_and_preference_only_no_match_never_call_web(), test_genuine_local_miss_calls_web_once_and_detail_works_from_web(), test_ingredient_chain_end_to_end_with_saved_labels_comparison_substitute_related(), test_stale_superseded_revision_is_discarded_and_rapid_edits_converge(), test_web_provider_failure_and_invalid_extraction_are_distinct(), _web_candidate() (+9 more)
 
 ### Community 339 - "Review Priorities"
 Cohesion: 0.13
@@ -1657,16 +1648,16 @@ Cohesion: 0.14
 Nodes (12): Assessment, Code Reviewer Prompt Template, Important, Issues, Minor, Recommendations, Strengths, Common Rationalizations (+4 more)
 
 ### Community 343 - "pytest"
-Cohesion: 0.10
-Nodes (21): Clock, test_account_deletion_blocks_access_retries_provider_cleanup_and_preserves_restore(), test_otp_expiry_cooldown_and_resend_limit(), test_password_reset_is_single_use_and_revokes_sessions(), test_session_expiry_is_enforced_and_sign_in_issues_fresh_session(), test_sign_out_change_password_and_email_change_unsupported(), test_unverified_account_cannot_sign_in_and_otp_failures_are_bounded(), _verified_account() (+13 more)
+Cohesion: 0.15
+Nodes (13): Clock, _registered_account(), test_account_deletion_blocks_access_retries_provider_cleanup_and_preserves_restore(), test_password_reset_is_single_use_and_revokes_sessions(), test_registration_signs_in_immediately_and_rejects_duplicates(), test_session_expiry_is_enforced_and_sign_in_issues_fresh_session(), test_sign_out_change_password_and_email_change_unsupported(), _account() (+5 more)
 
 ### Community 345 - "Hunt Targets"
 Cohesion: 0.20
 Nodes (9): 1. Empty Catch Blocks, 2. Inadequate Logging, 3. Dangerous Fallbacks, 4. Error Propagation Issues, 5. Missing Error Handling, Hunt Targets, Output Format, Prompt Defense Baseline (+1 more)
 
-### Community 346 - "typing"
-Cohesion: 0.14
-Nodes (13): Feature 8 catalogue response, Cross-feature contracts, _ingredient_terminal(), _terminal_reason(), Feature8CatalogPort, CatalogReason, CatalogResponse, IngredientSearchAction (+5 more)
+### Community 346 - "test_conversation_routes.py"
+Cohesion: 0.36
+Nodes (6): _create_conversation(), test_conversation_lifecycle_history_restore_and_export(), test_cross_account_conversation_isolation(), test_dish_search_diet_relaxation_confirmation(), test_preferences_rerun_and_relaxation_confirm_and_decline(), test_typed_ingredients_dish_recipe_detail_and_substitution()
 
 ### Community 347 - "Open decisions"
 Cohesion: 0.22
@@ -1689,12 +1680,12 @@ Cohesion: 0.29
 Nodes (7): REL-1 — High: Access policy conflict, REL-2 — High: Search handoff and persistence can diverge, REL-3 — High: Timeout outcome is ambiguous, REL-4 — Medium: Progress appeared too late, REL-5 — Medium: Cuisine option could go stale, REL-6 — Low: Draft recovery after reload was unspecified, Reliability reviewer
 
 ### Community 353 - "web/conftest.py"
-Cohesion: 0.11
-Nodes (12): _as_postgres_url(), authed_client(), register_and_verify(), web_env(), test_account_deletion_requires_confirmation_and_clears_session(), test_password_reset_and_change_password_flows(), _create_conversation(), test_conversation_lifecycle_history_restore_and_export() (+4 more)
+Cohesion: 0.15
+Nodes (6): _as_postgres_url(), authed_client(), register_account(), web_env(), test_account_deletion_requires_confirmation_and_clears_session(), test_password_reset_and_change_password_flows()
 
-### Community 354 - "Boundary Workflows"
-Cohesion: 0.33
-Nodes (5): 1. Ingredient chain (typed or free-form), 2. Dish chain with the single web-fallback trigger, 3. Detail, comparison, and related content, 4. Preference change rerun, Boundary Workflows
+### Community 354 - "10-agent-and-tools/2-design/README.md"
+Cohesion: 0.12
+Nodes (13): Guardrails and Security, Honest failure display, Model boundary, Prompt and context safety, Tool execution safety, Dependencies, Implementation Roadmap, Proposed phases (+5 more)
 
 ### Community 355 - "Start a Recipe Search — Design"
 Cohesion: 0.50
@@ -1709,20 +1700,16 @@ Cohesion: 0.50
 Nodes (4): Open items at this planning checkpoint, Read in order, Scope, Search by Dish Name — Design
 
 ### Community 358 - "demo_seed.py"
-Cohesion: 0.15
-Nodes (11): _build_normalised_bundle(), _classify_snapshot(), DemoSeedError, ensure_demo_catalogue(), _ensure_tables(), _find_recipe_data(), main(), _read_csv() (+3 more)
-
-### Community 360 - "classifier.py"
 Cohesion: 0.14
-Nodes (9): ClassifierProviderError, LiveClassifierConfig, LiveClassifierConfigurationError, LiveHttpRoleClassifier, RoleClassifierPort, validate_live_classifier_config(), ClassifierInput, DraftIngredientLabel (+1 more)
+Nodes (11): _build_normalised_bundle(), catalogue_status(), DemoSeedError, ensure_demo_catalogue(), _ensure_tables(), _find_recipe_data(), main(), _read_csv() (+3 more)
 
 ### Community 361 - "list_eligible_cuisines"
 Cohesion: 0.53
 Nodes (4): CuisineOption, CuisineOptionsResponse, list_eligible_cuisines(), test_cuisine_validation_and_stale_selection()
 
-### Community 362 - "FakeIdentityProvider"
-Cohesion: 0.15
-Nodes (5): IdentityAuthenticationError, IdentityValidationError, FakeIdentityProvider, _account(), actors()
+### Community 363 - "PersistentFakeIdentityProvider"
+Cohesion: 0.19
+Nodes (5): Architecture, Done, Planning / Next, PersistentFakeIdentityProvider, test_persistent_fake_identity_survives_new_provider_instances()
 
 ### Community 364 - "Open Decisions Summary"
 Cohesion: 0.50
@@ -1732,61 +1719,53 @@ Nodes (4): Decisions taken by the planner, Open Decisions Summary, Short open-it
 Cohesion: 0.50
 Nodes (4): Approval gate, Essential and Optional Ingredients — Design, Read in order, Scope summary
 
-### Community 367 - "IdentityPort"
-Cohesion: 0.14
-Nodes (5): IdentityPort, IdentitySession, RegistrationFieldLimits, RegistrationResponse, VerifiedIdentity
+### Community 366 - "Domain Model"
+Cohesion: 0.29
+Nodes (7): Cache key, Canonical vocabulary, Classifier input/output, Confidence gate (planner defaults, F9-D04), Domain Model, `IngredientRole` (saved label), Invariants
 
-### Community 370 - "identity.py"
-Cohesion: 0.22
-Nodes (8): _Credential, _ProviderSession, _ResetLink, _State, _datetime(), _iso(), _state_from_dict(), _state_to_dict()
+### Community 370 - "FakeIdentityProvider"
+Cohesion: 0.10
+Nodes (15): EmailDeliveryPort, FakeEmailDelivery, IdentitySession, IdentityValidationError, RegistrationFieldLimits, VerifiedIdentity, _Credential, FakeIdentityProvider (+7 more)
 
 ### Community 371 - "local_model.py"
-Cohesion: 0.23
+Cohesion: 0.19
 Nodes (6): _clean(), LocalIntentModel, _normalise_dish(), _normalise_ingredients(), _strip_prefix(), test_local_intent_model_parses_ingredients_dishes_and_clarifications()
 
 ### Community 372 - "load_settings"
 Cohesion: 0.31
 Nodes (7): ConfigurationError, load_settings(), test_recipe_data_package_imports_without_usda_credentials(), clear_config_env(), test_invalid_database_url_fails_without_leaking_secret(), test_missing_required_configuration_names_fields_without_values(), test_test_environment_rejects_non_test_database()
 
-### Community 373 - "IdentityProviderError"
-Cohesion: 0.18
-Nodes (3): EmailDeliveryPort, FakeEmailDelivery, IdentityProviderError
+### Community 373 - "Slice 3 — Unknown Input and No-Match Outcomes"
+Cohesion: 0.33
+Nodes (5): Behavior, Done, Files, Slice 3 — Unknown Input and No-Match Outcomes, Tests — errors first
 
 ### Community 374 - "reporting.py"
-Cohesion: 0.33
+Cohesion: 0.30
 Nodes (6): QualityReport, _bullets(), render_markdown(), _sha256_bytes(), write_reports(), _write_text_atomic()
 
-### Community 375 - "detail_read.py"
-Cohesion: 0.43
-Nodes (5): DetailIngredientLine, get_local_recipe_detail(), LocalRecipeDetailRecord, _opt_positive_int(), split_instruction_steps()
-
-### Community 376 - "Feature 10 — Design Review"
-Cohesion: 0.29
-Nodes (7): Cost reviewer (self-review), Feature 10 — Design Review, Reliability reviewer (self-review), Security reviewer (self-review), Short open-items list, Simplicity reviewer (self-review), Summary
-
-### Community 378 - "Implementation Roadmap"
-Cohesion: 0.67
-Nodes (3): Dependencies, Implementation Roadmap, Proposed phases
+### Community 375 - "Guardrails and Reliability"
+Cohesion: 0.40
+Nodes (4): Data correctness, Guardrails and Reliability, Runtime behavior, User control
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `RFC-6455`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2713 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **41 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2714 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **38 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `IngredientRole` connect `IngredientRole` to `recipes/service.py`, `classifier.py`, `Slice 2 — Offline Classification Run`, `System Architecture`, `matching.py`, `roles.py`, `typing`, `detail_read.py`?**
+- **Why does `IngredientRole` connect `CatalogResponse` to `recipes/service.py`, `psycopg`, `Slice 2 — Offline Classification Run`, `Domain Model`, `System Architecture`, `matching.py`, `roles.py`?**
   _High betweenness centrality (0.031) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `ToolResult` (e.g. with `FakeToolImplementation` and `deterministic_summary()`) actually correct?**
   _`ToolResult` has 6 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-6455` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `IngredientRole` be split into smaller, more focused modules?**
-  _Cohesion score 0.12643678160919541 - nodes in this community are weakly interconnected._
-- **Why does `Domain Model` connect `IngredientRole` to `09-essential-and-optional-ingredients/2-design/README.md`?**
-  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+- **Should `CatalogResponse` be split into smaller, more focused modules?**
+  _Cohesion score 0.09503843466107617 - nodes in this community are weakly interconnected._
+- **Why does `Feature 10 Implementation Gate Record` connect `10-agent-and-tools/README.md` to `AgentToolAdapters`?**
+  _High betweenness centrality (0.028) - this node is a cross-community bridge._
 - **Should `usda_nutrition.py` be split into smaller, more focused modules?**
   _Cohesion score 0.0528169014084507 - nodes in this community are weakly interconnected._
-- **Why does `Feature 10 Implementation Gate Record` connect `FakeLLM` to `AgentToolAdapters`, `10-agent-and-tools/4-build/00-roadmap.md`?**
-  _High betweenness centrality (0.021) - this node is a cross-community bridge._
+- **Why does `Gate 1 — Tool contracts (before Slice 2): closed` connect `AgentToolAdapters` to `adapters.py`, `10-agent-and-tools/README.md`, `ToolResult`?**
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._

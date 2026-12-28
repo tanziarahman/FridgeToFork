@@ -21,9 +21,7 @@ from .contracts import (
     IdentityAuthenticationError,
     IdentityPort,
     IdentityProviderError,
-    IdentityRateLimitError,
     IdentityValidationError,
-    RegistrationResponse,
     SessionResponse,
     UnsupportedOperationError,
 )
@@ -49,32 +47,16 @@ class AccountService:
         self._identity = identity
         self._clock = clock or (lambda: datetime.now(UTC))
 
-    # -- registration / verification --
-    def register(self, email: str, password: str) -> RegistrationResponse:
+    # -- registration --
+    def register(self, email: str, password: str) -> SessionResponse:
         try:
-            return self._identity.register(email, password)
-        except (IdentityValidationError, IdentityRateLimitError):
+            identity_session = self._identity.register(email, password)
+        except IdentityValidationError:
             raise
         except IdentityProviderError as exc:
             raise AccountError(
                 "Registration is temporarily unavailable. Please try again."
             ) from exc
-
-    def resend_otp(self, email: str) -> RegistrationResponse:
-        try:
-            return self._identity.resend_otp(email)
-        except IdentityRateLimitError:
-            raise
-        except IdentityProviderError as exc:
-            raise AccountError(
-                "Verification email is temporarily unavailable. Please try again."
-            ) from exc
-
-    def verify_registration(self, email: str, code: str) -> SessionResponse:
-        try:
-            identity_session = self._identity.verify_otp(email, code)
-        except (IdentityValidationError, IdentityProviderError):
-            raise
         normalized_email = identity_session.email.strip().casefold()
         now = self._clock()
         account_id = f"acct-{uuid.uuid4().hex[:16]}"
@@ -154,7 +136,7 @@ class AccountService:
                 conn.commit()
         except psycopg.Error as exc:
             raise AccountStorageError(
-                "Unable to store verified account right now."
+                "Unable to create account right now."
             ) from exc
         return SessionResponse(
             account_id=account_id,

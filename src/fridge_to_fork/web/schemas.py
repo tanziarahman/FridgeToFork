@@ -20,11 +20,6 @@ class EmailBody(StrictBody):
     email: str
 
 
-class VerifyBody(StrictBody):
-    email: str
-    code: str
-
-
 class SignInBody(StrictBody):
     email: str
     password: str

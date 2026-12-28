@@ -653,14 +653,6 @@ a {
 .back-btn:hover {
   color: var(--text);
 }
-.otp-input {
-  text-align: center;
-  font-family: var(--mono);
-  font-size: 24px !important;
-  letter-spacing: 0.42em;
-  padding-left: 24px !important;
-}
-
 /* ============================ App shell ============================ */
 .app-shell {
   display: flex;

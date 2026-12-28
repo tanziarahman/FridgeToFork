@@ -13,9 +13,8 @@ from fridge_to_fork.conversations import (
 )
 
 
-def _account(service: AccountService, provider: FakeIdentityProvider, email: str) -> str:
-    service.register(email, "secret-pass-1")
-    return service.verify_registration(email, provider.last_otp_for(email)).account_id
+def _account(service: AccountService, email: str) -> str:
+    return service.register(email, "secret-pass-1").account_id
 
 
 @pytest.fixture
@@ -24,8 +23,8 @@ def actors(isolated_database_url):
     accounts = AccountService(isolated_database_url, provider)
     conversations = ConversationService(isolated_database_url)
     return (
-        _account(accounts, provider, "one@example.test"),
-        _account(accounts, provider, "two@example.test"),
+        _account(accounts, "one@example.test"),
+        _account(accounts, "two@example.test"),
         conversations,
     )
 

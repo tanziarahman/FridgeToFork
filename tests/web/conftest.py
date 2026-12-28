@@ -45,17 +45,12 @@ def seed_catalogue(bundle_builder, database_url: str) -> None:
     promote_snapshot(database_url, SNAPSHOT_VERSION, approved_by="owner@demo")
 
 
-def register_and_verify(client: TestClient, email: str, password: str = TEST_PASSWORD) -> dict:
+def register_account(client: TestClient, email: str, password: str = TEST_PASSWORD) -> dict:
     registered = client.post(
         "/api/auth/register", json={"email": email, "password": password}
     )
     assert registered.status_code == 200, registered.text
-    code = registered.json()["dev_otp"]
-    verified = client.post(
-        "/api/auth/verify", json={"email": email, "code": code}
-    )
-    assert verified.status_code == 200, verified.text
-    return verified.json()["account"]
+    return registered.json()["account"]
 
 
 def _as_postgres_url(conninfo: str) -> str:
@@ -100,5 +95,5 @@ def web_env(isolated_database_url, bundle_builder):
 
 @pytest.fixture
 def authed_client(web_env):
-    register_and_verify(web_env.client, "chef@example.test")
+    register_account(web_env.client, "chef@example.test")
     return web_env.client

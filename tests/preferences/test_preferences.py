@@ -26,10 +26,7 @@ from fridge_to_fork.preferences import (
 def context(isolated_database_url):
     provider = FakeIdentityProvider()
     accounts = AccountService(isolated_database_url, provider)
-    accounts.register("pref@example.test", "secret-pass-1")
-    session = accounts.verify_registration(
-        "pref@example.test", provider.last_otp_for("pref@example.test")
-    )
+    session = accounts.register("pref@example.test", "secret-pass-1")
     conversations = ConversationService(isolated_database_url)
     conversation = conversations.create(session.account_id)
     preferences = PreferenceService(isolated_database_url)
