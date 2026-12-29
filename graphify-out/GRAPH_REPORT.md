@@ -1,7 +1,7 @@
-# Graph Report - FridgeToFork  (2026-12-28)
+# Graph Report - FridgeToFork  (2026-12-29)
 
 ## Corpus Check
-- 458 files · ~371,061 words
+- 458 files · ~371,301 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 15 file(s) not represented in the graph (top: (none) 5, .csv 5, .ipynb 3)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5a47023f`
+- Built from commit: `9e37c585`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -367,7 +367,7 @@
 - Domain Model
 - code-review.md
 - python-review.md
-- FakeIdentityProvider
+- identity.py
 - local_model.py
 - load_settings
 - Slice 3 — Unknown Input and No-Match Outcomes
@@ -380,8 +380,8 @@
 3. `ensure_schema()` - 43 edges
 4. `ensure_app_schema()` - 41 edges
 5. `RequestEnvelope` - 39 edges
-6. `SearchExecutionResult` - 37 edges
-7. `SnapshotStorageError` - 37 edges
+6. `SnapshotStorageError` - 37 edges
+7. `SearchExecutionResult` - 37 edges
 8. `AgentService` - 35 edges
 9. `FakeIdentityProvider` - 33 edges
 10. `AccountService` - 32 edges
@@ -676,8 +676,8 @@ Cohesion: 0.15
 Nodes (9): Dependencies, Implementation Roadmap, Proposed phases, Behavior, Done checklist, Files it may touch, Slice 4 — Web Recipe Detail, Tests — errors first (+1 more)
 
 ### Community 75 - "routes_conversations.py"
-Cohesion: 0.17
-Nodes (28): AccountContext, WebServices, dev_reset_token(), dump(), get_services(), require_owned_conversation(), confirm_relaxation(), create_conversation() (+20 more)
+Cohesion: 0.16
+Nodes (29): AccountContext, WebServices, dev_reset_token(), dump(), get_services(), require_owned_conversation(), session_token_and_account(), confirm_relaxation() (+21 more)
 
 ### Community 76 - "10-agent-and-tools/README.md"
 Cohesion: 0.17
@@ -749,7 +749,7 @@ Nodes (10): Approval gate, Decision gates, Feature 3 — Recipe Preferences Buil
 
 ### Community 93 - "routes_auth.py"
 Cohesion: 0.12
-Nodes (30): attach_session_cookie(), clear_session_cookie(), raise_account_http(), session_token_and_account(), change_password(), confirm_password_reset(), delete_account(), me() (+22 more)
+Nodes (29): attach_session_cookie(), clear_session_cookie(), raise_account_http(), change_password(), confirm_password_reset(), delete_account(), me(), register() (+21 more)
 
 ### Community 94 - "04-search-by-ingredients/4-build/00-roadmap.md"
 Cohesion: 0.20
@@ -1080,8 +1080,8 @@ Cohesion: 0.29
 Nodes (6): Boundary and container view, Failure behavior, Logical components, Scope and boundaries, System Architecture, Timing rule
 
 ### Community 176 - "conversations/service.py"
-Cohesion: 0.13
-Nodes (10): ensure_app_schema(), ConversationError, ConversationNotFoundError, ConversationService, ConversationStorageError, ConversationValidationError, ConversationView, DeleteConversationResult (+2 more)
+Cohesion: 0.14
+Nodes (9): ConversationError, ConversationNotFoundError, ConversationService, ConversationStorageError, ConversationValidationError, ConversationView, DeleteConversationResult, MessageRole (+1 more)
 
 ### Community 177 - "Testing Strategy"
 Cohesion: 0.29
@@ -1600,8 +1600,8 @@ Cohesion: 0.08
 Nodes (22): fake_tool_implementations(), RecordingLLM, test_ambiguous_intent_asks_clarification_with_zero_dispatches(), test_failure_explanation_cannot_claim_success(), test_invented_link_ranking_and_nutrition_never_reach_reply(), test_malformed_or_unknown_field_intent_is_validation_error_with_zero_dispatches(), test_model_provider_outage_is_distinct_failure_with_zero_dispatches(), test_phrasing_failure_keeps_tool_backed_results() (+14 more)
 
 ### Community 328 - "ensure_app_schema"
-Cohesion: 0.11
-Nodes (14): AccountAuthenticationError, AccountError, AccountStatus, AccountValidationError, DeletionResult, GenericMessageResponse, IdentityAuthenticationError, IdentityPort (+6 more)
+Cohesion: 0.10
+Nodes (17): AccountAuthenticationError, AccountError, AccountStatus, AccountValidationError, DeletionResult, GenericMessageResponse, IdentityAuthenticationError, IdentityPort (+9 more)
 
 ### Community 329 - "SearchExecutionResult"
 Cohesion: 0.12
@@ -1649,7 +1649,7 @@ Nodes (12): Assessment, Code Reviewer Prompt Template, Important, Issues, Minor,
 
 ### Community 343 - "pytest"
 Cohesion: 0.15
-Nodes (13): Clock, _registered_account(), test_account_deletion_blocks_access_retries_provider_cleanup_and_preserves_restore(), test_password_reset_is_single_use_and_revokes_sessions(), test_registration_signs_in_immediately_and_rejects_duplicates(), test_session_expiry_is_enforced_and_sign_in_issues_fresh_session(), test_sign_out_change_password_and_email_change_unsupported(), _account() (+5 more)
+Nodes (13): Clock, _registered_account(), test_account_deletion_blocks_access_retries_provider_cleanup_and_preserves_restore(), test_password_reset_is_single_use_and_revokes_sessions(), test_registration_signs_in_immediately_and_rejects_duplicates(), test_session_expiry_is_enforced_and_sign_in_issues_fresh_session(), test_sign_out_change_password_and_username_change_unsupported(), _account() (+5 more)
 
 ### Community 345 - "Hunt Targets"
 Cohesion: 0.20
@@ -1708,8 +1708,8 @@ Cohesion: 0.53
 Nodes (4): CuisineOption, CuisineOptionsResponse, list_eligible_cuisines(), test_cuisine_validation_and_stale_selection()
 
 ### Community 363 - "PersistentFakeIdentityProvider"
-Cohesion: 0.19
-Nodes (5): Architecture, Done, Planning / Next, PersistentFakeIdentityProvider, test_persistent_fake_identity_survives_new_provider_instances()
+Cohesion: 0.12
+Nodes (7): Architecture, Done, Planning / Next, IdentitySession, FakeIdentityProvider, PersistentFakeIdentityProvider, test_persistent_fake_identity_survives_new_provider_instances()
 
 ### Community 364 - "Open Decisions Summary"
 Cohesion: 0.50
@@ -1723,9 +1723,9 @@ Nodes (4): Approval gate, Essential and Optional Ingredients — Design, Read in
 Cohesion: 0.29
 Nodes (7): Cache key, Canonical vocabulary, Classifier input/output, Confidence gate (planner defaults, F9-D04), Domain Model, `IngredientRole` (saved label), Invariants
 
-### Community 370 - "FakeIdentityProvider"
-Cohesion: 0.10
-Nodes (15): EmailDeliveryPort, FakeEmailDelivery, IdentitySession, IdentityValidationError, RegistrationFieldLimits, VerifiedIdentity, _Credential, FakeIdentityProvider (+7 more)
+### Community 370 - "identity.py"
+Cohesion: 0.15
+Nodes (11): FakeResetLinkDelivery, RegistrationFieldLimits, ResetLinkDeliveryPort, _Credential, _ProviderSession, _ResetLink, _State, _datetime() (+3 more)
 
 ### Community 371 - "local_model.py"
 Cohesion: 0.19
@@ -1756,16 +1756,16 @@ Nodes (4): Data correctness, Guardrails and Reliability, Runtime behavior, User 
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `IngredientRole` connect `CatalogResponse` to `recipes/service.py`, `psycopg`, `Slice 2 — Offline Classification Run`, `Domain Model`, `System Architecture`, `matching.py`, `roles.py`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+  _High betweenness centrality (0.036) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `ToolResult` (e.g. with `FakeToolImplementation` and `deterministic_summary()`) actually correct?**
   _`ToolResult` has 6 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-6455` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `CatalogResponse` be split into smaller, more focused modules?**
   _Cohesion score 0.09503843466107617 - nodes in this community are weakly interconnected._
-- **Why does `Feature 10 Implementation Gate Record` connect `10-agent-and-tools/README.md` to `AgentToolAdapters`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
+- **Why does `Domain Model` connect `Domain Model` to `CatalogResponse`, `09-essential-and-optional-ingredients/2-design/README.md`?**
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
 - **Should `usda_nutrition.py` be split into smaller, more focused modules?**
   _Cohesion score 0.0528169014084507 - nodes in this community are weakly interconnected._
-- **Why does `Gate 1 — Tool contracts (before Slice 2): closed` connect `AgentToolAdapters` to `adapters.py`, `10-agent-and-tools/README.md`, `ToolResult`?**
-  _High betweenness centrality (0.025) - this node is a cross-community bridge._
+- **Why does `Feature 10 Implementation Gate Record` connect `10-agent-and-tools/README.md` to `AgentToolAdapters`?**
+  _High betweenness centrality (0.024) - this node is a cross-community bridge._

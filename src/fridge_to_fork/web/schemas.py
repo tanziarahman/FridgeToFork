@@ -12,16 +12,16 @@ class StrictBody(BaseModel):
 
 
 class RegisterBody(StrictBody):
-    email: str
+    username: str
     password: str
 
 
-class EmailBody(StrictBody):
-    email: str
+class UsernameBody(StrictBody):
+    username: str
 
 
 class SignInBody(StrictBody):
-    email: str
+    username: str
     password: str
 
 

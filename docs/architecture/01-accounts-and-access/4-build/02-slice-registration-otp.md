@@ -3,7 +3,11 @@
 > **Owner update (2026-12-28):** Email OTP verification was removed at the
 > owner's request. Registration now activates the account and signs the user in
 > immediately; verification codes are never generated, delivered, or verified.
-> The OTP details below are retained as historical planning context.
+>
+> **Owner update (2026-12-29):** Sign-up and sign-in now use a case-insensitive
+> username (3-32 characters: letters, numbers, dots, underscores, or hyphens)
+> instead of an email address. Password recovery also accepts the username.
+> The OTP/email details below are retained as historical planning context.
 
 **Risk:** High — creates account identity and controls when an account becomes
 usable.

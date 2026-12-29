@@ -27,7 +27,12 @@ def test_frontend_index_and_static_assets_are_served(web_env):
     assert script.status_code == 200
     assert "javascript" in script.headers["content-type"]
     assert "sendMessageFromComposer" in script.text
-    assert "isValidEmail" in script.text
+    assert "isValidUsername" in script.text
+    assert "isValidEmail" not in script.text
+    assert 'id="signin-username"' in html
+    assert 'id="signup-username"' in html
+    assert 'name="username"' in html
+    assert 'type="email"' not in html
     assert 'id="auth-view-otp"' not in html
     assert "otp-code" not in html
     assert "resend-otp-btn" not in html
@@ -66,24 +71,25 @@ def test_register_cookie_session_and_sign_out(web_env):
 
     registered = client.post(
         "/api/auth/register",
-        json={"email": "New.Chef@Example.Test", "password": "secret-pass-1"},
+        json={"username": "New.Chef", "password": "secret-pass-1"},
     )
     assert registered.status_code == 200
     body = registered.json()
     assert "verification_required" not in body
     assert "dev_otp" not in body
     account = body["account"]
-    assert account["email"] == "new.chef@example.test"
+    assert account["username"] == "new.chef"
+    assert "email" not in account
     assert "ftf_session" in client.cookies
     assert "HttpOnly" in registered.headers.get("set-cookie", "")
 
     assert client.post(
         "/api/auth/verify",
-        json={"email": "new.chef@example.test", "code": "000000"},
+        json={"username": "new.chef", "code": "000000"},
     ).status_code == 404
     assert client.post(
         "/api/auth/resend-otp",
-        json={"email": "new.chef@example.test"},
+        json={"username": "new.chef"},
     ).status_code == 404
 
     me = client.get("/api/auth/me")
@@ -96,55 +102,56 @@ def test_register_cookie_session_and_sign_out(web_env):
 
     signed_in = client.post(
         "/api/auth/sign-in",
-        json={"email": "new.chef@example.test", "password": "secret-pass-1"},
+        json={"username": "NEW.CHEF", "password": "secret-pass-1"},
     )
     assert signed_in.status_code == 200
     assert signed_in.json()["account"]["account_id"] == account["account_id"]
 
     bad_sign_in = client.post(
         "/api/auth/sign-in",
-        json={"email": "new.chef@example.test", "password": "wrong-password"},
+        json={"username": "new.chef", "password": "wrong-password"},
     )
     assert bad_sign_in.status_code == 401
+    assert "username" in bad_sign_in.json()["detail"].lower()
 
 
-def test_register_rejects_invalid_email_and_duplicate_accounts(web_env):
+def test_register_rejects_invalid_usernames_and_duplicate_accounts(web_env):
     client = web_env.client
-    for email in ("not-an-email", "chef@", "chef@example", "@example.com"):
+    for username in ("ab", "bad name", "chef@", "chef!", "a" * 33):
         response = client.post(
             "/api/auth/register",
-            json={"email": email, "password": "secret-pass-1"},
+            json={"username": username, "password": "secret-pass-1"},
         )
         assert response.status_code == 400
         assert "dev_otp" not in response.json()
-        assert "valid email" in response.json()["detail"].lower()
+        assert "username" in response.json()["detail"].lower()
 
     first = client.post(
         "/api/auth/register",
-        json={"email": "dupe@example.test", "password": "secret-pass-1"},
+        json={"username": "dupe.user", "password": "secret-pass-1"},
     )
     assert first.status_code == 200
     duplicate = client.post(
         "/api/auth/register",
-        json={"email": "DUPE@example.test", "password": "another-pass-1"},
+        json={"username": "DUPE.USER", "password": "another-pass-1"},
     )
     assert duplicate.status_code == 400
     assert "already exists" in duplicate.json()["detail"].lower()
     client.post("/api/auth/sign-out")
     original_login = client.post(
         "/api/auth/sign-in",
-        json={"email": "dupe@example.test", "password": "secret-pass-1"},
+        json={"username": "dupe.user", "password": "secret-pass-1"},
     )
     assert original_login.status_code == 200
 
 
 def test_password_reset_and_change_password_flows(web_env):
     client = web_env.client
-    register_account(client, "reset@example.test")
+    register_account(client, "reset.user")
     client.post("/api/auth/sign-out")
 
     requested = client.post(
-        "/api/auth/password-reset/request", json={"email": "reset@example.test"}
+        "/api/auth/password-reset/request", json={"username": "reset.user"}
     )
     assert requested.status_code == 200
     token = requested.json()["dev_reset_token"]
@@ -164,13 +171,13 @@ def test_password_reset_and_change_password_flows(web_env):
 
     old_login = client.post(
         "/api/auth/sign-in",
-        json={"email": "reset@example.test", "password": "secret-pass-1"},
+        json={"username": "reset.user", "password": "secret-pass-1"},
     )
     assert old_login.status_code == 401
 
     new_login = client.post(
         "/api/auth/sign-in",
-        json={"email": "reset@example.test", "password": "brand-new-pass"},
+        json={"username": "reset.user", "password": "brand-new-pass"},
     )
     assert new_login.status_code == 200
 
@@ -198,7 +205,7 @@ def test_password_reset_and_change_password_flows(web_env):
 
 def test_account_deletion_requires_confirmation_and_clears_session(web_env):
     client = web_env.client
-    account = register_account(client, "delete@example.test")
+    account = register_account(client, "delete.user")
 
     unconfirmed = client.post(
         "/api/auth/account/delete", json={"confirm": False}
@@ -216,7 +223,7 @@ def test_account_deletion_requires_confirmation_and_clears_session(web_env):
 
     login_again = client.post(
         "/api/auth/sign-in",
-        json={"email": "delete@example.test", "password": "secret-pass-1"},
+        json={"username": "delete.user", "password": "secret-pass-1"},
     )
     assert login_again.status_code == 401
 

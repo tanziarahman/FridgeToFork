@@ -17,11 +17,11 @@ from .http import (
 from .schemas import (
     ChangePasswordBody,
     DeleteAccountBody,
-    EmailBody,
     RegisterBody,
     ResetConfirmBody,
     RetryDeletionBody,
     SignInBody,
+    UsernameBody,
 )
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
@@ -30,7 +30,7 @@ router = APIRouter(prefix="/api/auth", tags=["auth"])
 def _session_payload(session: SessionResponse) -> dict:
     return {
         "account_id": session.account_id,
-        "email": session.email,
+        "username": session.username,
         "expires_at": session.expires_at.isoformat(),
     }
 
@@ -39,7 +39,7 @@ def _session_payload(session: SessionResponse) -> dict:
 def register(body: RegisterBody, request: Request, response: Response) -> dict:
     services = get_services(request)
     try:
-        session = services.accounts.register(body.email, body.password)
+        session = services.accounts.register(body.username, body.password)
     except Exception as exc:
         raise_account_http(exc)
     attach_session_cookie(response, session, services)
@@ -50,7 +50,7 @@ def register(body: RegisterBody, request: Request, response: Response) -> dict:
 def sign_in(body: SignInBody, request: Request, response: Response) -> dict:
     services = get_services(request)
     try:
-        session = services.accounts.sign_in(body.email, body.password)
+        session = services.accounts.sign_in(body.username, body.password)
     except Exception as exc:
         raise_account_http(exc)
     attach_session_cookie(response, session, services)
@@ -75,18 +75,23 @@ def me(
     auth: tuple[str, AccountContext] = Depends(session_token_and_account),
 ) -> dict:
     _token, context = auth
-    return {"account": {"account_id": context.account_id, "email": context.email}}
+    return {
+        "account": {
+            "account_id": context.account_id,
+            "username": context.username,
+        }
+    }
 
 
 @router.post("/password-reset/request")
-def request_password_reset(body: EmailBody, request: Request) -> dict:
+def request_password_reset(body: UsernameBody, request: Request) -> dict:
     services = get_services(request)
     try:
-        result = services.accounts.request_password_reset(body.email)
+        result = services.accounts.request_password_reset(body.username)
     except Exception as exc:
         raise_account_http(exc)
     payload = {"message": result.message}
-    token = dev_reset_token(services, body.email)
+    token = dev_reset_token(services, body.username)
     if token:
         payload["dev_reset_token"] = token
     return payload

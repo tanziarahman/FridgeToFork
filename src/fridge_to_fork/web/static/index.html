@@ -84,8 +84,8 @@
             <p class="auth-sub">Sign in to pick up your cooking conversations.</p>
             <form id="signin-form" class="stack" novalidate>
               <label class="field">
-                <span>Email</span>
-                <input id="signin-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+                <span>Username</span>
+                <input id="signin-username" name="username" type="text" autocomplete="username" placeholder="your username" required />
               </label>
               <label class="field">
                 <span>Password</span>
@@ -109,8 +109,8 @@
             <p class="auth-sub">Start cooking with what you already have.</p>
             <form id="signup-form" class="stack" novalidate>
               <label class="field">
-                <span>Email</span>
-                <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+                <span>Username</span>
+                <input id="signup-username" name="username" type="text" autocomplete="username" placeholder="choose a username" required />
               </label>
               <label class="field">
                 <span>Password</span>
@@ -132,11 +132,11 @@
           <div id="auth-view-forgot" class="auth-view" hidden>
             <button type="button" class="back-btn" data-auth-view="signin">← Back to sign in</button>
             <h2>Reset your password</h2>
-            <p class="auth-sub">Enter your account email and we’ll prepare a reset link.</p>
+            <p class="auth-sub">Enter your username and we’ll prepare a reset link.</p>
             <form id="forgot-form" class="stack" novalidate>
               <label class="field">
-                <span>Email</span>
-                <input id="forgot-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+                <span>Username</span>
+                <input id="forgot-username" name="username" type="text" autocomplete="username" placeholder="your username" required />
               </label>
               <button type="submit" class="primary-btn wide">Send reset link</button>
             </form>
@@ -198,7 +198,7 @@
           <div class="account-chip">
             <span class="account-avatar" id="account-avatar">U</span>
             <div class="account-meta">
-              <strong id="account-email">—</strong>
+              <strong id="account-username">—</strong>
               <span>Signed in</span>
             </div>
           </div>

@@ -10,8 +10,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Callable
 
 from .contracts import (
-    EmailDeliveryPort,
-    FakeEmailDelivery,
+    FakeResetLinkDelivery,
     GenericMessageResponse,
     IdentityAuthenticationError,
     IdentityPort,
@@ -19,16 +18,17 @@ from .contracts import (
     IdentitySession,
     IdentityValidationError,
     RegistrationFieldLimits,
+    ResetLinkDeliveryPort,
     VerifiedIdentity,
 )
 
-_EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+_USERNAME_RE = re.compile(r"^[a-z0-9._-]+$")
 
 
 @dataclass
 class _Credential:
     subject: str
-    email: str
+    username: str
     password_digest: str
     verified: bool = True
     deleted: bool = False
@@ -44,7 +44,7 @@ class _ResetLink:
 @dataclass
 class _ProviderSession:
     subject: str
-    email: str
+    username: str
     expires_at: datetime
     revoked: bool = False
 
@@ -52,7 +52,7 @@ class _ProviderSession:
 @dataclass
 class _State:
     by_subject: dict[str, _Credential] = field(default_factory=dict)
-    subject_by_email: dict[str, str] = field(default_factory=dict)
+    subject_by_username: dict[str, str] = field(default_factory=dict)
     reset_tokens: dict[str, _ResetLink] = field(default_factory=dict)
     sessions: dict[str, _ProviderSession] = field(default_factory=dict)
     next_subject: int = 1
@@ -64,13 +64,13 @@ class FakeIdentityProvider(IdentityPort):
     def __init__(
         self,
         *,
-        delivery: EmailDeliveryPort | None = None,
+        delivery: ResetLinkDeliveryPort | None = None,
         clock: Callable[[], datetime] | None = None,
         reset_expiry_seconds: int = 900,
         session_lifetime_seconds: int = 7 * 24 * 3600,
         limits: RegistrationFieldLimits | None = None,
     ) -> None:
-        self.delivery = delivery or FakeEmailDelivery()
+        self.delivery = delivery or FakeResetLinkDelivery()
         self.clock = clock or (lambda: datetime.now(UTC))
         self.reset_expiry_seconds = reset_expiry_seconds
         self.session_lifetime_seconds = session_lifetime_seconds
@@ -79,21 +79,25 @@ class FakeIdentityProvider(IdentityPort):
         self.fail_next_delete = False
 
     # -- test inspection helpers (never called by application code) --
-    def last_reset_link_for(self, email: str) -> str | None:
+    def last_reset_link_for(self, username: str) -> str | None:
         messages = getattr(self.delivery, "reset_messages", [])
-        normalized = self._normalize_email(email)
-        for msg_email, link in reversed(messages):
-            if self._normalize_email(msg_email) == normalized:
+        normalized = self._normalize_username(username)
+        for msg_username, link in reversed(messages):
+            if self._normalize_username(msg_username) == normalized:
                 return link
         return None
 
-    def is_verified(self, email: str) -> bool:
-        subject = self._state.subject_by_email.get(self._normalize_email(email))
+    def is_verified(self, username: str) -> bool:
+        subject = self._state.subject_by_username.get(
+            self._normalize_username(username)
+        )
         cred = self._state.by_subject.get(subject or "")
         return bool(cred and cred.verified and not cred.deleted)
 
-    def session_count(self, email: str) -> int:
-        subject = self._state.subject_by_email.get(self._normalize_email(email))
+    def session_count(self, username: str) -> int:
+        subject = self._state.subject_by_username.get(
+            self._normalize_username(username)
+        )
         if subject is None:
             return 0
         return sum(
@@ -103,17 +107,21 @@ class FakeIdentityProvider(IdentityPort):
         )
 
     # -- validation --
-    def _normalize_email(self, email: str) -> str:
-        return email.strip().casefold()
+    def _normalize_username(self, username: str) -> str:
+        return username.strip().casefold()
 
-    def _validate_credentials_shape(self, email: str, password: str) -> str:
-        normalized = self._normalize_email(email)
+    def _validate_credentials_shape(self, username: str, password: str) -> str:
+        normalized = self._normalize_username(username)
         if (
-            not normalized
-            or len(email.strip()) > self.limits.email_max_length
-            or not _EMAIL_RE.match(normalized)
+            len(normalized) < self.limits.username_min_length
+            or len(normalized) > self.limits.username_max_length
+            or not _USERNAME_RE.match(normalized)
         ):
-            raise IdentityValidationError("Enter a valid email address.")
+            raise IdentityValidationError(
+                f"Username must be {self.limits.username_min_length}-"
+                f"{self.limits.username_max_length} characters using letters, "
+                "numbers, dots, underscores, or hyphens."
+            )
         if (
             len(password) < self.limits.password_min_length
             or len(password) > self.limits.password_max_length
@@ -130,14 +138,14 @@ class FakeIdentityProvider(IdentityPort):
     def _new_token(self) -> str:
         return secrets.token_urlsafe(32)
 
-    def register(self, email: str, password: str) -> IdentitySession:
-        normalized = self._validate_credentials_shape(email, password)
-        existing_subject = self._state.subject_by_email.get(normalized)
+    def register(self, username: str, password: str) -> IdentitySession:
+        normalized = self._validate_credentials_shape(username, password)
+        existing_subject = self._state.subject_by_username.get(normalized)
         existing = self._state.by_subject.get(existing_subject or "")
         if existing is not None and not existing.deleted:
             if existing.verified:
                 raise IdentityValidationError(
-                    "An account with this email already exists. Sign in instead."
+                    "An account with this username already exists. Sign in instead."
                 )
             # Legacy registrations created before code-free sign-up can be
             # completed by registering again.
@@ -147,10 +155,12 @@ class FakeIdentityProvider(IdentityPort):
         subject = f"id-{self._state.next_subject:06d}"
         self._state.next_subject += 1
         cred = _Credential(
-            subject=subject, email=normalized, password_digest=self._digest(password)
+            subject=subject,
+            username=normalized,
+            password_digest=self._digest(password),
         )
         self._state.by_subject[subject] = cred
-        self._state.subject_by_email[normalized] = subject
+        self._state.subject_by_username[normalized] = subject
         return self._issue_session(cred)
 
     def _issue_session(self, cred: _Credential) -> IdentitySession:
@@ -158,20 +168,20 @@ class FakeIdentityProvider(IdentityPort):
         token = self._new_token()
         expires = now + timedelta(seconds=self.session_lifetime_seconds)
         self._state.sessions[token] = _ProviderSession(
-            subject=cred.subject, email=cred.email, expires_at=expires
+            subject=cred.subject, username=cred.username, expires_at=expires
         )
         return IdentitySession(
             subject=cred.subject,
-            email=cred.email,
+            username=cred.username,
             session_token=token,
             expires_at=expires,
         )
 
     def sign_in(
-        self, email: str, password: str, *, device_label: str = ""
+        self, username: str, password: str, *, device_label: str = ""
     ) -> IdentitySession:
-        normalized = self._normalize_email(email)
-        subject = self._state.subject_by_email.get(normalized)
+        normalized = self._normalize_username(username)
+        subject = self._state.subject_by_username.get(normalized)
         cred = self._state.by_subject.get(subject or "")
         if (
             cred is None
@@ -181,7 +191,7 @@ class FakeIdentityProvider(IdentityPort):
                 cred.password_digest, self._digest(password)
             )
         ):
-            raise IdentityAuthenticationError("Invalid email or password.")
+            raise IdentityAuthenticationError("Invalid username or password.")
         return self._issue_session(cred)
 
     def validate_session(self, session_token: str) -> VerifiedIdentity:
@@ -196,7 +206,7 @@ class FakeIdentityProvider(IdentityPort):
         if cred is None or cred.deleted or not cred.verified:
             raise IdentityAuthenticationError("Session is invalid or expired.")
         return VerifiedIdentity(
-            subject=cred.subject, email=cred.email, verified=True
+            subject=cred.subject, username=cred.username, verified=True
         )
 
     def revoke_session(self, session_token: str) -> None:
@@ -216,15 +226,15 @@ class FakeIdentityProvider(IdentityPort):
                 count += 1
         return count
 
-    def request_password_reset(self, email: str) -> GenericMessageResponse:
-        normalized = self._normalize_email(email)
+    def request_password_reset(self, username: str) -> GenericMessageResponse:
+        normalized = self._normalize_username(username)
         message = GenericMessageResponse(
             message=(
-                "If an account exists for that email, a password reset link "
+                "If an account exists for that username, a password reset link "
                 "has been sent."
             )
         )
-        subject = self._state.subject_by_email.get(normalized)
+        subject = self._state.subject_by_username.get(normalized)
         cred = self._state.by_subject.get(subject or "")
         if cred is None or cred.deleted or not cred.verified:
             return message
@@ -235,7 +245,7 @@ class FakeIdentityProvider(IdentityPort):
             + timedelta(seconds=self.reset_expiry_seconds),
         )
         self.delivery.send_reset_link(
-            cred.email, f"https://app.local/reset-password?token={token}"
+            cred.username, f"https://app.local/reset-password?token={token}"
         )
         return message
 
@@ -302,5 +312,5 @@ class FakeIdentityProvider(IdentityPort):
         for session in self._state.sessions.values():
             if session.subject == subject:
                 session.revoked = True
-        if self._state.subject_by_email.get(cred.email) == subject:
-            self._state.subject_by_email.pop(cred.email, None)
+        if self._state.subject_by_username.get(cred.username) == subject:
+            self._state.subject_by_username.pop(cred.username, None)

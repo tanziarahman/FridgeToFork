@@ -288,8 +288,8 @@ def test_dish_search_diet_relaxation_confirmation(authed_client):
 def test_cross_account_conversation_isolation(web_env):
     first = TestClient(web_env.app)
     second = TestClient(web_env.app)
-    register_account(first, "owner@example.test")
-    register_account(second, "intruder@example.test")
+    register_account(first, "owner.user")
+    register_account(second, "intruder.user")
 
     conv = _create_conversation(first, "Private meal plan")
     cid = conv["conversation_id"]

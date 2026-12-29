@@ -42,14 +42,14 @@ def _state_to_dict(state: _State) -> dict[str, Any]:
         "by_subject": {
             subject: {
                 "subject": cred.subject,
-                "email": cred.email,
+                "username": cred.username,
                 "password_digest": cred.password_digest,
                 "verified": cred.verified,
                 "deleted": cred.deleted,
             }
             for subject, cred in state.by_subject.items()
         },
-        "subject_by_email": dict(state.subject_by_email),
+        "subject_by_username": dict(state.subject_by_username),
         "reset_tokens": {
             token: {
                 "subject": link.subject,
@@ -61,7 +61,7 @@ def _state_to_dict(state: _State) -> dict[str, Any]:
         "sessions": {
             token: {
                 "subject": session.subject,
-                "email": session.email,
+                "username": session.username,
                 "expires_at": _iso(session.expires_at),
                 "revoked": session.revoked,
             }
@@ -76,14 +76,17 @@ def _state_from_dict(payload: dict[str, Any]) -> _State:
     for subject, row in (payload.get("by_subject") or {}).items():
         state.by_subject[str(subject)] = _Credential(
             subject=str(row["subject"]),
-            email=str(row["email"]),
+            username=str(row.get("username", row.get("email", ""))),
             password_digest=str(row["password_digest"]),
             verified=bool(row.get("verified")),
             deleted=bool(row.get("deleted")),
         )
-    state.subject_by_email = {
-        str(email): str(subject)
-        for email, subject in (payload.get("subject_by_email") or {}).items()
+    username_index = payload.get("subject_by_username")
+    if username_index is None:
+        username_index = payload.get("subject_by_email") or {}
+    state.subject_by_username = {
+        str(username): str(subject)
+        for username, subject in username_index.items()
     }
     for token, row in (payload.get("reset_tokens") or {}).items():
         expires = _datetime(row.get("expires_at"))
@@ -100,7 +103,7 @@ def _state_from_dict(payload: dict[str, Any]) -> _State:
             continue
         state.sessions[str(token)] = _ProviderSession(
             subject=str(row["subject"]),
-            email=str(row["email"]),
+            username=str(row.get("username", row.get("email", ""))),
             expires_at=expires,
             revoked=bool(row.get("revoked")),
         )
@@ -165,17 +168,19 @@ class PersistentFakeIdentityProvider(FakeIdentityProvider):
             ) from exc
 
     # -- persisted mutations --
-    def register(self, email: str, password: str):
+    def register(self, username: str, password: str):
         with self._lock:
             self._ensure_loaded()
-            result = super().register(email, password)
+            result = super().register(username, password)
             self._persist()
             return result
 
-    def sign_in(self, email: str, password: str, *, device_label: str = ""):
+    def sign_in(self, username: str, password: str, *, device_label: str = ""):
         with self._lock:
             self._ensure_loaded()
-            result = super().sign_in(email, password, device_label=device_label)
+            result = super().sign_in(
+                username, password, device_label=device_label
+            )
             self._persist()
             return result
 
@@ -192,10 +197,10 @@ class PersistentFakeIdentityProvider(FakeIdentityProvider):
             self._persist()
             return count
 
-    def request_password_reset(self, email: str):
+    def request_password_reset(self, username: str):
         with self._lock:
             self._ensure_loaded()
-            result = super().request_password_reset(email)
+            result = super().request_password_reset(username)
             self._persist()
             return result
 
@@ -226,7 +231,7 @@ class PersistentFakeIdentityProvider(FakeIdentityProvider):
             self._ensure_loaded()
             return super().validate_session(session_token)
 
-    def last_reset_link_for(self, email: str) -> str | None:
+    def last_reset_link_for(self, username: str) -> str | None:
         with self._lock:
             self._ensure_loaded()
-            return super().last_reset_link_for(email)
+            return super().last_reset_link_for(username)

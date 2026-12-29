@@ -9,7 +9,7 @@ APP_SCHEMA_STATEMENTS: tuple[str, ...] = (
     CREATE TABLE IF NOT EXISTS app_account (
         account_id TEXT PRIMARY KEY,
         subject TEXT NOT NULL UNIQUE,
-        verified_email TEXT NOT NULL,
+        username TEXT NOT NULL,
         verified BOOLEAN NOT NULL DEFAULT FALSE,
         status TEXT NOT NULL DEFAULT 'active',
         created_at TIMESTAMPTZ NOT NULL,
@@ -17,8 +17,24 @@ APP_SCHEMA_STATEMENTS: tuple[str, ...] = (
     )
     """,
     """
-    CREATE INDEX IF NOT EXISTS idx_app_account_email_active
-        ON app_account (lower(verified_email))
+    DO $$
+    BEGIN
+        IF EXISTS (
+            SELECT 1
+            FROM information_schema.columns
+            WHERE table_schema = current_schema()
+              AND table_name = 'app_account'
+              AND column_name = 'verified_email'
+        ) THEN
+            ALTER TABLE app_account RENAME COLUMN verified_email TO username;
+        END IF;
+    END;
+    $$
+    """,
+    "DROP INDEX IF EXISTS idx_app_account_email_active",
+    """
+    CREATE INDEX IF NOT EXISTS idx_app_account_username_active
+        ON app_account (lower(username))
         WHERE status <> 'deleted'
     """,
     """
@@ -26,12 +42,27 @@ APP_SCHEMA_STATEMENTS: tuple[str, ...] = (
         subject TEXT PRIMARY KEY,
         account_id TEXT NOT NULL REFERENCES app_account(account_id)
             ON DELETE CASCADE,
-        email TEXT NOT NULL,
+        username TEXT NOT NULL,
         verified BOOLEAN NOT NULL,
         status TEXT NOT NULL,
         created_at TIMESTAMPTZ NOT NULL,
         updated_at TIMESTAMPTZ NOT NULL
     )
+    """,
+    """
+    DO $$
+    BEGIN
+        IF EXISTS (
+            SELECT 1
+            FROM information_schema.columns
+            WHERE table_schema = current_schema()
+              AND table_name = 'app_identity_mapping'
+              AND column_name = 'email'
+        ) THEN
+            ALTER TABLE app_identity_mapping RENAME COLUMN email TO username;
+        END IF;
+    END;
+    $$
     """,
     """
     CREATE TABLE IF NOT EXISTS app_session (

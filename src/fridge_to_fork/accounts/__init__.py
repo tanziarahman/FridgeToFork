@@ -15,7 +15,7 @@ from .contracts import (
     SessionResponse,
     UnsupportedOperationError,
 )
-from .identity import FakeEmailDelivery, FakeIdentityProvider
+from .identity import FakeIdentityProvider
 from .service import AccountService, AccountStorageError
 
 __all__ = [
@@ -27,7 +27,6 @@ __all__ = [
     "AccountStorageError",
     "AccountValidationError",
     "DeletionResult",
-    "FakeEmailDelivery",
     "FakeIdentityProvider",
     "GenericMessageResponse",
     "IdentityAuthenticationError",

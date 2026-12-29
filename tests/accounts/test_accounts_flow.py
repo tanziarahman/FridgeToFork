@@ -31,8 +31,8 @@ class Clock:
         self.now = self.now + timedelta(**kwargs)
 
 
-def _registered_account(service: AccountService, email: str):
-    return service.register(email, "secret-pass-1")
+def _registered_account(service: AccountService, username: str):
+    return service.register(username, "secret-pass-1")
 
 
 def test_registration_signs_in_immediately_and_rejects_duplicates(
@@ -43,27 +43,27 @@ def test_registration_signs_in_immediately_and_rejects_duplicates(
     service = AccountService(isolated_database_url, provider, clock=clock)
 
     with pytest.raises(IdentityValidationError):
-        service.register("not-an-email", "secret-pass-1")
+        service.register("not a username!", "secret-pass-1")
 
-    session = service.register("Chef@Example.test", "secret-pass-1")
+    session = service.register("Chef.User", "secret-pass-1")
     assert session.account_id.startswith("acct-")
-    assert session.email == "chef@example.test"
-    assert service.authenticate(session.session_token).email == "chef@example.test"
+    assert session.username == "chef.user"
+    assert service.authenticate(session.session_token).username == "chef.user"
 
-    signed_in = service.sign_in("chef@example.test", "secret-pass-1")
+    signed_in = service.sign_in("chef.user", "secret-pass-1")
     assert signed_in.account_id == session.account_id
     with pytest.raises(IdentityAuthenticationError):
-        service.sign_in("chef@example.test", "wrong-pass-1")
+        service.sign_in("chef.user", "wrong-pass-1")
     with pytest.raises(IdentityValidationError):
-        service.register("chef@example.test", "another-pass-1")
-    assert service.sign_in("chef@example.test", "secret-pass-1").account_id == session.account_id
+        service.register("chef.user", "another-pass-1")
+    assert service.sign_in("chef.user", "secret-pass-1").account_id == session.account_id
 
 
 def test_session_expiry_is_enforced_and_sign_in_issues_fresh_session(isolated_database_url):
     clock = Clock()
     provider = FakeIdentityProvider(clock=clock)
     service = AccountService(isolated_database_url, provider, clock=clock)
-    session = _registered_account(service, "expiry@example.test")
+    session = _registered_account(service, "expiry.user")
     remaining = int((session.expires_at - clock.now).total_seconds())
     assert remaining > 1
 
@@ -73,7 +73,7 @@ def test_session_expiry_is_enforced_and_sign_in_issues_fresh_session(isolated_da
     with pytest.raises(AccountAuthenticationError):
         service.authenticate(session.session_token)
 
-    fresh = service.sign_in("expiry@example.test", "secret-pass-1")
+    fresh = service.sign_in("expiry.user", "secret-pass-1")
     assert service.authenticate(fresh.session_token).account_id == session.account_id
 
 
@@ -81,12 +81,12 @@ def test_password_reset_is_single_use_and_revokes_sessions(isolated_database_url
     clock = Clock()
     provider = FakeIdentityProvider(clock=clock)
     service = AccountService(isolated_database_url, provider, clock=clock)
-    session = _registered_account(service, "chef@example.test")
-    message = service.request_password_reset("missing@example.test")
+    session = _registered_account(service, "chef.user")
+    message = service.request_password_reset("missing.user")
     assert "If an account exists" in message.message
 
-    service.request_password_reset("chef@example.test")
-    link = provider.last_reset_link_for("chef@example.test")
+    service.request_password_reset("chef.user")
+    link = provider.last_reset_link_for("chef.user")
     assert link is not None
     token = link.split("token=", 1)[1]
     service.reset_password(token, "new-secret-pass")
@@ -94,19 +94,19 @@ def test_password_reset_is_single_use_and_revokes_sessions(isolated_database_url
         service.reset_password(token, "another-pass-1")
     with pytest.raises(AccountAuthenticationError):
         service.authenticate(session.session_token)
-    service.sign_in("chef@example.test", "new-secret-pass")
+    service.sign_in("chef.user", "new-secret-pass")
 
 
-def test_sign_out_change_password_and_email_change_unsupported(isolated_database_url):
+def test_sign_out_change_password_and_username_change_unsupported(isolated_database_url):
     provider = FakeIdentityProvider()
     service = AccountService(isolated_database_url, provider)
-    session = _registered_account(service, "chef@example.test")
+    session = _registered_account(service, "chef.user")
     with pytest.raises(IdentityAuthenticationError):
         service.change_password(session.session_token, "wrong-pass-1", "new-secret-pass")
     service.change_password(session.session_token, "secret-pass-1", "new-secret-pass", revoke_other_sessions=True)
     assert service.authenticate(session.session_token).account_id == session.account_id
     with pytest.raises(UnsupportedOperationError):
-        service.attempt_email_change()
+        service.attempt_username_change()
     service.sign_out(session.session_token)
     with pytest.raises(AccountAuthenticationError):
         service.authenticate(session.session_token)
@@ -115,8 +115,8 @@ def test_sign_out_change_password_and_email_change_unsupported(isolated_database
 def test_account_deletion_blocks_access_retries_provider_cleanup_and_preserves_restore(isolated_database_url):
     provider = FakeIdentityProvider()
     service = AccountService(isolated_database_url, provider)
-    session = _registered_account(service, "chef@example.test")
-    other = _registered_account(service, "other@example.test")
+    session = _registered_account(service, "chef.user")
+    other = _registered_account(service, "other.user")
     conversations = ConversationService(isolated_database_url)
     preferences = PreferenceService(isolated_database_url)
     owned_conversation = conversations.create(session.account_id, "Owned")
@@ -185,7 +185,7 @@ def test_account_deletion_blocks_access_retries_provider_cleanup_and_preserves_r
     with pytest.raises(AccountAuthenticationError):
         service.authenticate(session.session_token)
     with pytest.raises(AccountAuthenticationError):
-        service.sign_in("chef@example.test", "secret-pass-1")
+        service.sign_in("chef.user", "secret-pass-1")
 
     retried = service.retry_deletion(result.account_id)
     assert retried.completed is True
@@ -193,4 +193,4 @@ def test_account_deletion_blocks_access_retries_provider_cleanup_and_preserves_r
     again = service.retry_deletion(result.account_id)
     assert again.completed is True
     with pytest.raises(IdentityAuthenticationError):
-        service.sign_in("chef@example.test", "secret-pass-1")
+        service.sign_in("chef.user", "secret-pass-1")

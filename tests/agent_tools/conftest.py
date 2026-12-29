@@ -46,7 +46,7 @@ def seeded_agent_env(isolated_database_url, bundle_builder):
     seed_catalogue(bundle_builder, database_url)
     provider = FakeIdentityProvider()
     accounts = AccountService(database_url, provider)
-    session = accounts.register("agent@example.test", "secret-pass-1")
+    session = accounts.register("agent.user", "secret-pass-1")
     conversation = ConversationService(database_url).create(session.account_id)
     classifier = FakeRoleClassifier()
     return Namespace(
@@ -64,7 +64,7 @@ def empty_agent_env(isolated_database_url):
     database_url = isolated_database_url
     provider = FakeIdentityProvider()
     accounts = AccountService(database_url, provider)
-    session = accounts.register("empty@example.test", "secret-pass-1")
+    session = accounts.register("empty.user", "secret-pass-1")
     conversation = ConversationService(database_url).create(session.account_id)
     return Namespace(
         database_url=database_url,

@@ -48,16 +48,16 @@ class AccountService:
         self._clock = clock or (lambda: datetime.now(UTC))
 
     # -- registration --
-    def register(self, email: str, password: str) -> SessionResponse:
+    def register(self, username: str, password: str) -> SessionResponse:
         try:
-            identity_session = self._identity.register(email, password)
+            identity_session = self._identity.register(username, password)
         except IdentityValidationError:
             raise
         except IdentityProviderError as exc:
             raise AccountError(
                 "Registration is temporarily unavailable. Please try again."
             ) from exc
-        normalized_email = identity_session.email.strip().casefold()
+        normalized_username = identity_session.username.strip().casefold()
         now = self._clock()
         account_id = f"acct-{uuid.uuid4().hex[:16]}"
         token_hash = _hash_token(identity_session.session_token)
@@ -70,10 +70,10 @@ class AccountService:
                         SELECT account_id, status
                         FROM app_account
                         WHERE subject = %s OR (
-                            lower(verified_email) = %s AND status <> 'deleted'
+                            lower(username) = %s AND status <> 'deleted'
                         )
                         """,
-                        (identity_session.subject, normalized_email),
+                        (identity_session.subject, normalized_username),
                     )
                     existing = cursor.fetchone()
                     if existing is not None:
@@ -91,14 +91,14 @@ class AccountService:
                         cursor.execute(
                             """
                             INSERT INTO app_account (
-                                account_id, subject, verified_email, verified,
+                                account_id, subject, username, verified,
                                 status, created_at, updated_at
                             ) VALUES (%s, %s, %s, TRUE, 'active', %s, %s)
                             """,
                             (
                                 account_id,
                                 identity_session.subject,
-                                normalized_email,
+                                normalized_username,
                                 now,
                                 now,
                             ),
@@ -106,12 +106,12 @@ class AccountService:
                     cursor.execute(
                         """
                         INSERT INTO app_identity_mapping (
-                            subject, account_id, email, verified, status,
+                            subject, account_id, username, verified, status,
                             created_at, updated_at
                         ) VALUES (%s, %s, %s, TRUE, 'active', %s, %s)
                         ON CONFLICT (subject) DO UPDATE SET
                             account_id = EXCLUDED.account_id,
-                            email = EXCLUDED.email,
+                            username = EXCLUDED.username,
                             verified = TRUE,
                             status = 'active',
                             updated_at = EXCLUDED.updated_at
@@ -119,7 +119,7 @@ class AccountService:
                         (
                             identity_session.subject,
                             account_id,
-                            normalized_email,
+                            normalized_username,
                             now,
                             now,
                         ),
@@ -141,7 +141,7 @@ class AccountService:
         return SessionResponse(
             account_id=account_id,
             subject=identity_session.subject,
-            email=normalized_email,
+            username=normalized_username,
             session_token=identity_session.session_token,
             expires_at=identity_session.expires_at,
         )
@@ -176,11 +176,11 @@ class AccountService:
 
     # -- sign in / sessions --
     def sign_in(
-        self, email: str, password: str, *, device_label: str = ""
+        self, username: str, password: str, *, device_label: str = ""
     ) -> SessionResponse:
         try:
             identity_session = self._identity.sign_in(
-                email, password, device_label=device_label
+                username, password, device_label=device_label
             )
         except (IdentityAuthenticationError, IdentityValidationError):
             raise
@@ -228,7 +228,7 @@ class AccountService:
         return SessionResponse(
             account_id=account_id,
             subject=identity_session.subject,
-            email=identity_session.email,
+            username=identity_session.username,
             session_token=identity_session.session_token,
             expires_at=identity_session.expires_at,
         )
@@ -245,7 +245,7 @@ class AccountService:
                     cursor.execute(
                         """
                         SELECT s.account_id, s.subject, s.expires_at, s.revoked_at,
-                               a.status, a.verified, a.verified_email
+                               a.status, a.verified, a.username
                         FROM app_session s
                         JOIN app_account a ON a.account_id = s.account_id
                         WHERE s.session_hash = %s
@@ -278,13 +278,13 @@ class AccountService:
         if (
             verified.subject != row["subject"]
             or not verified.verified
-            or verified.email.casefold() != str(row["verified_email"]).casefold()
+            or verified.username.casefold() != str(row["username"]).casefold()
         ):
             raise AccountAuthenticationError("Session is invalid or expired.")
         return AccountContext(
             account_id=str(row["account_id"]),
             subject=str(row["subject"]),
-            email=str(row["verified_email"]),
+            username=str(row["username"]),
             session_token=session_token,
         )
 
@@ -311,12 +311,12 @@ class AccountService:
         return GenericMessageResponse(message="Signed out.")
 
     # -- recovery / password change --
-    def request_password_reset(self, email: str) -> GenericMessageResponse:
+    def request_password_reset(self, username: str) -> GenericMessageResponse:
         try:
-            return self._identity.request_password_reset(email)
+            return self._identity.request_password_reset(username)
         except IdentityProviderError as exc:
             raise AccountError(
-                "Password reset email is temporarily unavailable. Please try again."
+                "Password reset is temporarily unavailable. Please try again."
             ) from exc
 
     def reset_password(
@@ -390,8 +390,8 @@ class AccountService:
             )
         return GenericMessageResponse(message="Password updated.")
 
-    def attempt_email_change(self) -> None:
-        raise UnsupportedOperationError("Email changes are not supported.")
+    def attempt_username_change(self) -> None:
+        raise UnsupportedOperationError("Username changes are not supported.")
 
     # -- permanent account deletion --
     def delete_account(self, session_token: str, *, confirm: bool) -> DeletionResult:

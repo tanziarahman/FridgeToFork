@@ -106,13 +106,13 @@ def require_owned_conversation(
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
-def dev_reset_token(services: WebServices, email: str) -> str | None:
+def dev_reset_token(services: WebServices, username: str) -> str | None:
     if not services.dev_inbox_enabled:
         return None
     helper = getattr(services.identity, "last_reset_link_for", None)
     if not callable(helper):
         return None
-    link = helper(email)
+    link = helper(username)
     if not link or "token=" not in link:
         return None
     return link.split("token=", 1)[1].split("&", 1)[0]

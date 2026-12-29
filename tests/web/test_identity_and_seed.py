@@ -18,26 +18,26 @@ def test_persistent_fake_identity_survives_new_provider_instances(
     isolated_database_url,
 ):
     first = PersistentFakeIdentityProvider(isolated_database_url)
-    session = first.register("Persist@Example.Test", "secret-pass-1")
-    assert session.email == "persist@example.test"
+    session = first.register("Persist.User", "secret-pass-1")
+    assert session.username == "persist.user"
 
     second = PersistentFakeIdentityProvider(isolated_database_url)
     verified = second.validate_session(session.session_token)
-    assert verified.email == "persist@example.test"
+    assert verified.username == "persist.user"
 
     third = PersistentFakeIdentityProvider(isolated_database_url)
-    signed_in = third.sign_in("persist@example.test", "secret-pass-1")
+    signed_in = third.sign_in("persist.user", "secret-pass-1")
     third.validate_session(signed_in.session_token)
 
-    signed_in = third.sign_in("persist@example.test", "secret-pass-1")
+    signed_in = third.sign_in("persist.user", "secret-pass-1")
     third.change_password(
         signed_in.session_token, "secret-pass-1", "updated-pass-2"
     )
 
     fourth = PersistentFakeIdentityProvider(isolated_database_url)
     with pytest.raises(IdentityAuthenticationError):
-        fourth.sign_in("persist@example.test", "secret-pass-1")
-    relogged = fourth.sign_in("persist@example.test", "updated-pass-2")
+        fourth.sign_in("persist.user", "secret-pass-1")
+    relogged = fourth.sign_in("persist.user", "updated-pass-2")
     fourth.revoke_session(relogged.session_token)
 
     fifth = PersistentFakeIdentityProvider(isolated_database_url)

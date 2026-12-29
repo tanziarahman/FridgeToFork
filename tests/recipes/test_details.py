@@ -81,7 +81,7 @@ def _seed(bundle_builder, database_url: str, version: str = "snap-detail") -> No
 def account_context(isolated_database_url):
     provider = FakeIdentityProvider()
     accounts = AccountService(isolated_database_url, provider)
-    session = accounts.register("detail@example.test", "secret-pass-1")
+    session = accounts.register("detail.user", "secret-pass-1")
     conversation = ConversationService(isolated_database_url).create(session.account_id)
     return session.account_id, conversation.conversation_id
 

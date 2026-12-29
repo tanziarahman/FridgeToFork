@@ -45,9 +45,9 @@ def seed_catalogue(bundle_builder, database_url: str) -> None:
     promote_snapshot(database_url, SNAPSHOT_VERSION, approved_by="owner@demo")
 
 
-def register_account(client: TestClient, email: str, password: str = TEST_PASSWORD) -> dict:
+def register_account(client: TestClient, username: str, password: str = TEST_PASSWORD) -> dict:
     registered = client.post(
-        "/api/auth/register", json={"email": email, "password": password}
+        "/api/auth/register", json={"username": username, "password": password}
     )
     assert registered.status_code == 200, registered.text
     return registered.json()["account"]
@@ -95,5 +95,5 @@ def web_env(isolated_database_url, bundle_builder):
 
 @pytest.fixture
 def authed_client(web_env):
-    register_account(web_env.client, "chef@example.test")
+    register_account(web_env.client, "chef.user")
     return web_env.client

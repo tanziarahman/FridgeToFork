@@ -56,7 +56,7 @@
     catalogueReady: false,
     seedState: "running",
     seedTimer: null,
-    authEmail: "",
+    authUsername: "",
     resultsCache: {},
     resultLoads: new Set(),
     busyProposalId: null,
@@ -83,9 +83,9 @@
     return typeof value === "string" && /^https:\/\//i.test(value) ? value : null;
   }
 
-  function isValidEmail(value) {
-    const email = String(value || "").trim();
-    return email.length > 0 && email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  function isValidUsername(value) {
+    const username = String(value || "").trim();
+    return username.length >= 3 && username.length <= 32 && /^[A-Za-z0-9._-]+$/.test(username);
   }
 
   function makeIdempotencyKey() {
@@ -267,21 +267,21 @@
     signinForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       clearFormError(signinForm);
-      const email = $("#signin-email").value.trim();
+      const username = $("#signin-username").value.trim();
       const password = $("#signin-password").value;
-      if (!email || !password) {
-        showFormError(signinForm, "Enter your email and password.");
+      if (!username || !password) {
+        showFormError(signinForm, "Enter your username and password.");
         return;
       }
-      if (!isValidEmail(email)) {
-        showFormError(signinForm, "Enter a valid email address.");
-        $("#signin-email").classList.add("input-error");
+      if (!isValidUsername(username)) {
+        showFormError(signinForm, "Username must be 3-32 characters using letters, numbers, dots, underscores, or hyphens.");
+        $("#signin-username").classList.add("input-error");
         return;
       }
       const button = $('button[type="submit"]', signinForm);
       setButtonBusy(button, true, "", "Signing in…");
       try {
-        const data = await api("/api/auth/sign-in", { method: "POST", body: { email, password } });
+        const data = await api("/api/auth/sign-in", { method: "POST", body: { username, password } });
         $("#signin-password").value = "";
         toast("Welcome back.", "success", 2600);
         await enterApp(data.account);
@@ -296,16 +296,16 @@
     signupForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       clearFormError(signupForm);
-      const email = $("#signup-email").value.trim();
+      const username = $("#signup-username").value.trim();
       const password = $("#signup-password").value;
       const confirm = $("#signup-confirm").value;
-      if (!email) {
-        showFormError(signupForm, "Enter your email address.");
+      if (!username) {
+        showFormError(signupForm, "Enter a username.");
         return;
       }
-      if (!isValidEmail(email)) {
-        showFormError(signupForm, "Enter a valid email address.");
-        $("#signup-email").classList.add("input-error");
+      if (!isValidUsername(username)) {
+        showFormError(signupForm, "Username must be 3-32 characters using letters, numbers, dots, underscores, or hyphens.");
+        $("#signup-username").classList.add("input-error");
         return;
       }
       if (password.length < 8) {
@@ -320,8 +320,8 @@
       const button = $('button[type="submit"]', signupForm);
       setButtonBusy(button, true, "", "Creating account…");
       try {
-        const data = await api("/api/auth/register", { method: "POST", body: { email, password } });
-        state.authEmail = data.account.email;
+        const data = await api("/api/auth/register", { method: "POST", body: { username, password } });
+        state.authUsername = data.account.username;
         $("#signup-password").value = "";
         $("#signup-confirm").value = "";
         toast("Welcome to FridgeToFork.", "success", 2600);
@@ -337,21 +337,21 @@
     forgotForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       clearFormError(forgotForm);
-      const email = $("#forgot-email").value.trim();
-      if (!email) {
-        showFormError(forgotForm, "Enter your email address.");
+      const username = $("#forgot-username").value.trim();
+      if (!username) {
+        showFormError(forgotForm, "Enter your username.");
         return;
       }
-      if (!isValidEmail(email)) {
-        showFormError(forgotForm, "Enter a valid email address.");
-        $("#forgot-email").classList.add("input-error");
+      if (!isValidUsername(username)) {
+        showFormError(forgotForm, "Username must be 3-32 characters using letters, numbers, dots, underscores, or hyphens.");
+        $("#forgot-username").classList.add("input-error");
         return;
       }
       const button = $('button[type="submit"]', forgotForm);
       setButtonBusy(button, true, "", "Sending…");
       try {
-        const data = await api("/api/auth/password-reset/request", { method: "POST", body: { email } });
-        state.authEmail = email;
+        const data = await api("/api/auth/password-reset/request", { method: "POST", body: { username } });
+        state.authUsername = username;
         const devHint = $("#reset-dev-hint");
         const tokenInput = $("#reset-token");
         const resetSub = $("#reset-sub");
@@ -364,7 +364,7 @@
           tokenInput.value = "";
           devHint.hidden = true;
           devHint.innerHTML = "";
-          resetSub.textContent = "Paste the reset token from your email and choose a new password.";
+          resetSub.textContent = "Paste your reset token and choose a new password.";
         }
         $("#reset-password").value = "";
         $("#reset-confirm").value = "";
@@ -408,7 +408,7 @@
         $("#reset-password").value = "";
         $("#reset-confirm").value = "";
         $("#reset-dev-hint").hidden = true;
-        if (state.authEmail) $("#signin-email").value = state.authEmail;
+        if (state.authUsername) $("#signin-username").value = state.authUsername;
         showAuthView("signin");
         toast(data.message || "Password updated. Sign in with your new password.", "success", 5000);
       } catch (error) {
@@ -431,8 +431,8 @@
     state.hasEnteredApp = true;
     els.authScreen.hidden = true;
     els.appShell.hidden = false;
-    $("#account-email").textContent = account.email;
-    $("#account-avatar").textContent = (account.email || "U").trim().charAt(0).toUpperCase();
+    $("#account-username").textContent = account.username;
+    $("#account-avatar").textContent = (account.username || "U").trim().charAt(0).toUpperCase();
     startDraft({ focus: false });
     await Promise.allSettled([loadMeta(), loadConversations()]);
     if (state.conversations.length > 0) {
@@ -1661,7 +1661,7 @@
   // ------------------------------------------------------------------ settings & account
   function openSettingsModal() {
     if (!state.account) return;
-    const email = state.account.email || "";
+    const username = state.account.username || "";
     mountModal(`
       <div class="modal-backdrop" data-modal-backdrop>
         <div class="modal" role="dialog" aria-modal="true" aria-label="Account settings">
@@ -1672,10 +1672,10 @@
           <div class="modal-body">
             <section class="settings-section">
               <h4>Account</h4>
-              <p>You are signed in with this verified email.</p>
-              <div class="settings-email">
-                <span class="account-avatar" style="width:26px;height:26px;border-radius:8px;font-size:12px;">${escapeHtml((email || "U").charAt(0).toUpperCase())}</span>
-                <span>${escapeHtml(email)}</span>
+              <p>You are signed in with this username.</p>
+              <div class="settings-username">
+                <span class="account-avatar" style="width:26px;height:26px;border-radius:8px;font-size:12px;">${escapeHtml((username || "U").charAt(0).toUpperCase())}</span>
+                <span>${escapeHtml(username)}</span>
               </div>
             </section>
 

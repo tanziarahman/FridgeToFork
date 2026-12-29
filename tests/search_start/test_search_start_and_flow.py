@@ -73,7 +73,7 @@ def _seed_snapshot(bundle_builder, database_url: str, version: str = "snap-searc
 def actor(isolated_database_url):
     provider = FakeIdentityProvider()
     accounts = AccountService(isolated_database_url, provider)
-    session = accounts.register("search@example.test", "secret-pass-1")
+    session = accounts.register("search.user", "secret-pass-1")
     conversations = ConversationService(isolated_database_url)
     conversation = conversations.create(session.account_id, "Search thread")
     return session.account_id, conversation.conversation_id

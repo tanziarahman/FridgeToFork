@@ -23,7 +23,7 @@ class IdentityProviderError(AccountError):
 
 
 class IdentityValidationError(AccountError):
-    """Invalid email, password, or reset token."""
+    """Invalid username, password, or reset token."""
 
 
 class IdentityAuthenticationError(AccountError):
@@ -47,7 +47,7 @@ class SessionResponse(BaseModel):
 
     account_id: str
     subject: str
-    email: str
+    username: str
     session_token: str
     expires_at: datetime
 
@@ -57,7 +57,7 @@ class AccountContext(BaseModel):
 
     account_id: str
     subject: str
-    email: str
+    username: str
     session_token: str
 
 
@@ -81,7 +81,7 @@ class IdentitySession(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     subject: str
-    email: str
+    username: str
     session_token: str
     expires_at: datetime
 
@@ -90,37 +90,37 @@ class VerifiedIdentity(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     subject: str
-    email: str
+    username: str
     verified: bool = True
 
 
-class EmailDeliveryPort:
-    """Delivery boundary owned by the fake identity provider in local demos."""
+class ResetLinkDeliveryPort:
+    """Reset-link delivery boundary owned by the fake identity provider."""
 
-    def send_reset_link(self, email: str, reset_link: str) -> None:
+    def send_reset_link(self, username: str, reset_link: str) -> None:
         raise NotImplementedError  # pragma: no cover - protocol
 
 
-class FakeEmailDelivery(EmailDeliveryPort):
+class FakeResetLinkDelivery(ResetLinkDeliveryPort):
     def __init__(self) -> None:
         self.reset_messages: list[tuple[str, str]] = []
         self.fail_reset_next = False
 
-    def send_reset_link(self, email: str, reset_link: str) -> None:
+    def send_reset_link(self, username: str, reset_link: str) -> None:
         if self.fail_reset_next:
             self.fail_reset_next = False
-            raise IdentityProviderError("email delivery unavailable")
-        self.reset_messages.append((email, reset_link))
+            raise IdentityProviderError("reset link delivery unavailable")
+        self.reset_messages.append((username, reset_link))
 
 
 class IdentityPort:
     """Managed-identity boundary. The application never stores passwords."""
 
-    def register(self, email: str, password: str) -> IdentitySession:
+    def register(self, username: str, password: str) -> IdentitySession:
         raise NotImplementedError  # pragma: no cover - protocol
 
     def sign_in(
-        self, email: str, password: str, *, device_label: str = ""
+        self, username: str, password: str, *, device_label: str = ""
     ) -> IdentitySession:
         raise NotImplementedError  # pragma: no cover - protocol
 
@@ -133,7 +133,7 @@ class IdentityPort:
     def revoke_other_sessions(self, subject: str, keep_token: str) -> int:
         raise NotImplementedError  # pragma: no cover - protocol
 
-    def request_password_reset(self, email: str) -> GenericMessageResponse:
+    def request_password_reset(self, username: str) -> GenericMessageResponse:
         raise NotImplementedError  # pragma: no cover - protocol
 
     def reset_password(self, reset_token: str, new_password: str) -> str:
@@ -151,6 +151,7 @@ class IdentityPort:
 class RegistrationFieldLimits(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
-    email_max_length: int = Field(default=254, ge=3)
+    username_min_length: int = Field(default=3, ge=1)
+    username_max_length: int = Field(default=32, ge=3)
     password_min_length: int = Field(default=8, ge=1)
     password_max_length: int = Field(default=128, ge=8)

@@ -1,5 +1,9 @@
 # Slice 3 — Sign-In, Sessions, and Recovery
 
+> **Owner update (2026-12-29):** Sign-in and password-reset requests now use a
+> username instead of an email address. The email-era workflow below is
+> retained as historical planning context.
+
 **Risk:** High — controls account access after registration.
 
 **Depends on:** Slice 2 and the session-lifetime decision in Gate 2 of

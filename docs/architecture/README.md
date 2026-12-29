@@ -8,10 +8,11 @@
   approved stack and Phase 5 Docker walking skeleton (Python 3.12, FastAPI,
   PostgreSQL 16, pytest); `make up` and `make test` verified.
 - `01-accounts-and-access/` — Feature 1 services implemented for accounts,
-  email/password registration with immediate sign-in (email OTP verification
-  removed by owner decision on 2026-12-28), sessions, private
-  conversations/messages, conversation deletion, and account-owned data
-  handling; tests under `tests/accounts/` and `tests/conversations/`.
+  username/password registration with immediate sign-in (email OTP verification
+  removed on 2026-12-28; email address fields replaced by usernames on
+  2026-12-29), sessions, private conversations/messages, conversation deletion,
+  and account-owned data handling; tests under `tests/accounts/` and
+  `tests/conversations/`.
 - Browser frontend served by FastAPI at `/` from `src/fridge_to_fork/web/static/`
   with same-origin `/api/...` auth, conversation, preference, result, recipe,
   export, and deletion wiring; `PersistentFakeIdentityProvider` keeps demo
