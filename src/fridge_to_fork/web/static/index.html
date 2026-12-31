@@ -39,21 +39,11 @@
           </div>
 
           <div class="auth-chat-preview" aria-hidden="true">
-            <div class="preview-bubble preview-user">I have paneer, tomato and onion</div>
+            <div class="preview-bubble preview-user">Search by ingredients or dish name</div>
             <div class="preview-bubble preview-agent">
               <span class="mini-avatar">F</span>
               <div>
-                <p>Here are recipes that fit what you have.</p>
-                <div class="preview-cards">
-                  <div class="preview-card">
-                    <strong>Paneer Butter Masala</strong>
-                    <span>Local · matches your ingredients</span>
-                  </div>
-                  <div class="preview-card">
-                    <strong>Kadai Paneer</strong>
-                    <span>Local · rich and spiced</span>
-                  </div>
-                </div>
+                <p>Choose what you have, or name a dish you want to cook.</p>
               </div>
             </div>
           </div>
@@ -241,24 +231,22 @@
                 <path d="M16 4v5M11 5.5l1.5 3.5M21 5.5 19.5 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
               </svg>
             </div>
-            <h2>What are we cooking today?</h2>
-            <p>Tell me what’s in your kitchen, or name a dish you’d love to make. I’ll search the local recipe catalogue and show what you have and what you still need.</p>
-            <div class="suggestion-grid">
-              <button type="button" class="suggestion-card" data-suggestion="I have paneer, tomato and onion" data-suggestion-mode="free">
-                <span class="suggestion-icon">🥘</span>
-                <span><strong>Cook with paneer</strong><em>“I have paneer, tomato and onion”</em></span>
+            <h2>Choose how to search</h2>
+            <p>Pick one of the two options below, then enter your ingredients or the name of a dish. I’ll search the local recipe catalogue and show what you have and what you still need.</p>
+            <div class="search-choice-grid">
+              <button type="button" class="search-choice-card active" data-mode="ingredients" aria-pressed="true">
+                <span class="choice-badge" aria-hidden="true">1</span>
+                <span class="choice-copy">
+                  <strong>Search by ingredients</strong>
+                  <em>Enter ingredients you already have at home</em>
+                </span>
               </button>
-              <button type="button" class="suggestion-card" data-suggestion="rice, dal, tomato, onion" data-suggestion-mode="ingredients">
-                <span class="suggestion-icon">🍲</span>
-                <span><strong>Search by ingredients</strong><em>rice, dal, tomato, onion</em></span>
-              </button>
-              <button type="button" class="suggestion-card" data-suggestion="Masala dosa" data-suggestion-mode="dish">
-                <span class="suggestion-icon">🥞</span>
-                <span><strong>Find a dish</strong><em>Masala dosa</em></span>
-              </button>
-              <button type="button" class="suggestion-card" data-suggestion="What can I make with chickpeas and spinach?" data-suggestion-mode="free">
-                <span class="suggestion-icon">✨</span>
-                <span><strong>Ask the agent</strong><em>“What can I make with chickpeas and spinach?”</em></span>
+              <button type="button" class="search-choice-card" data-mode="dish" aria-pressed="false">
+                <span class="choice-badge" aria-hidden="true">2</span>
+                <span class="choice-copy">
+                  <strong>Search by dish</strong>
+                  <em>Enter the name of a dish you want to cook</em>
+                </span>
               </button>
             </div>
           </div>
@@ -309,10 +297,12 @@
 
           <form id="composer" class="composer" novalidate>
             <div class="composer-mode-row">
-              <div class="mode-toggle" role="group" aria-label="Message mode">
-                <button type="button" class="mode-btn active" data-mode="free" aria-pressed="true">Chat</button>
-                <button type="button" class="mode-btn" data-mode="ingredients" aria-pressed="false">Ingredients</button>
-                <button type="button" class="mode-btn" data-mode="dish" aria-pressed="false">Dish name</button>
+              <div class="mode-picker">
+                <span class="mode-picker-label">Search by</span>
+                <div class="mode-toggle" role="group" aria-label="Search by">
+                  <button type="button" class="mode-btn active" data-mode="ingredients" aria-pressed="true">Ingredients</button>
+                  <button type="button" class="mode-btn" data-mode="dish" aria-pressed="false">Dish</button>
+                </div>
               </div>
               <label id="cuisine-wrap" class="cuisine-wrap" hidden>
                 <span class="sr-only">Cuisine</span>
@@ -322,7 +312,7 @@
               </label>
             </div>
             <div class="composer-input-row">
-              <textarea id="message-input" rows="1" placeholder="Ask anything… e.g. What can I make with paneer, tomato and onion?" aria-label="Message FridgeToFork"></textarea>
+              <textarea id="message-input" rows="1" placeholder="Enter ingredients, comma separated" aria-label="Message FridgeToFork"></textarea>
               <button type="submit" id="send-btn" class="send-btn" aria-label="Send message">
                 <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
               </button>

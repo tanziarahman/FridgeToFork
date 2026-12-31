@@ -29,10 +29,21 @@ def test_frontend_index_and_static_assets_are_served(web_env):
     assert "sendMessageFromComposer" in script.text
     assert "isValidUsername" in script.text
     assert "isValidEmail" not in script.text
+    assert 'if (!["ingredients", "dish"].includes(mode)) return;' in script.text
+    assert "paneer" not in script.text.lower()
     assert 'id="signin-username"' in html
     assert 'id="signup-username"' in html
     assert 'name="username"' in html
     assert 'type="email"' not in html
+    assert "Search by ingredients" in html
+    assert "Search by dish" in html
+    assert 'data-mode="ingredients"' in html
+    assert 'data-mode="dish"' in html
+    assert 'data-mode="free"' not in html
+    assert "Cook with paneer" not in html
+    assert "Ask the agent" not in html
+    assert "paneer" not in html.lower()
+    assert "Enter ingredients, comma separated" in html
     assert 'id="auth-view-otp"' not in html
     assert "otp-code" not in html
     assert "resend-otp-btn" not in html

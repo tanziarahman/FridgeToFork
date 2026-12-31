@@ -50,7 +50,7 @@
     loadingConversation: false,
     sending: false,
     pendingUserText: null,
-    mode: "free",
+    mode: "ingredients",
     cuisines: null,
     meta: null,
     catalogueReady: false,
@@ -852,22 +852,18 @@
   }
 
   function setMode(mode) {
-    if (!["free", "ingredients", "dish"].includes(mode)) return;
+    if (!["ingredients", "dish"].includes(mode)) return;
     state.mode = mode;
-    $$(".mode-btn").forEach((button) => {
+    $$(".mode-btn, .search-choice-card").forEach((button) => {
       const active = button.dataset.mode === mode;
       button.classList.toggle("active", active);
       button.setAttribute("aria-pressed", active ? "true" : "false");
     });
     els.cuisineWrap.hidden = mode !== "ingredients";
     const input = els.messageInput;
-    if (mode === "ingredients") {
-      input.placeholder = "List ingredients, comma separated… e.g. paneer, tomato, onion";
-    } else if (mode === "dish") {
-      input.placeholder = "Name a dish… e.g. Masala dosa";
-    } else {
-      input.placeholder = "Ask anything… e.g. What can I make with paneer, tomato and onion?";
-    }
+    input.placeholder = mode === "ingredients"
+      ? "Enter ingredients, comma separated"
+      : "Enter a dish name";
     updateComposerState();
   }
 
@@ -880,9 +876,7 @@
   function buildMessageBody(text) {
     const mode = state.mode;
     const body = { mode, idempotency_key: makeIdempotencyKey() };
-    if (mode === "free") {
-      body.text = text;
-    } else if (mode === "ingredients") {
+    if (mode === "ingredients") {
       body.ingredients_text = text;
       const cuisineId = els.cuisineSelect.value;
       if (cuisineId) {
@@ -1911,15 +1905,10 @@
     });
 
     els.welcome.addEventListener("click", (event) => {
-      const suggestion = event.target.closest(".suggestion-card");
-      if (!suggestion) return;
-      if (suggestion.dataset.suggestionMode) setMode(suggestion.dataset.suggestionMode);
-      els.messageInput.value = suggestion.dataset.suggestion || "";
-      autoResizeInput();
+      const choice = event.target.closest(".search-choice-card");
+      if (!choice) return;
+      setMode(choice.dataset.mode);
       els.messageInput.focus();
-      if (state.catalogueReady && !state.sending) {
-        sendMessageFromComposer();
-      }
     });
 
     els.prefsApplyBtn.addEventListener("click", applyPreferences);
@@ -2010,7 +1999,7 @@
   async function boot() {
     bindAuthForms();
     bindAppEvents();
-    setMode("free");
+    setMode("ingredients");
     showAuthScreen("signin");
     await refreshSession();
   }

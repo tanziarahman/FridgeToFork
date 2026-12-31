@@ -1,7 +1,7 @@
 # Graph Report - FridgeToFork  (2026-12-29)
 
 ## Corpus Check
-- 458 files · ~371,301 words
+- 458 files · ~371,337 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 15 file(s) not represented in the graph (top: (none) 5, .csv 5, .ipynb 3)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9e37c585`
+- Built from commit: `52136ada`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -1755,17 +1755,17 @@ Nodes (4): Data correctness, Guardrails and Reliability, Runtime behavior, User 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `IngredientRole` connect `CatalogResponse` to `recipes/service.py`, `psycopg`, `Slice 2 — Offline Classification Run`, `Domain Model`, `System Architecture`, `matching.py`, `roles.py`?**
-  _High betweenness centrality (0.036) - this node is a cross-community bridge._
+- **Why does `Feature 10 Implementation Gate Record` connect `10-agent-and-tools/README.md` to `AgentToolAdapters`?**
+  _High betweenness centrality (0.032) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `ToolResult` (e.g. with `FakeToolImplementation` and `deterministic_summary()`) actually correct?**
   _`ToolResult` has 6 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-6455` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `CatalogResponse` be split into smaller, more focused modules?**
   _Cohesion score 0.09503843466107617 - nodes in this community are weakly interconnected._
-- **Why does `Domain Model` connect `Domain Model` to `CatalogResponse`, `09-essential-and-optional-ingredients/2-design/README.md`?**
-  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+- **Why does `Gate 1 — Tool contracts (before Slice 2): closed` connect `AgentToolAdapters` to `adapters.py`, `10-agent-and-tools/README.md`, `ToolResult`?**
+  _High betweenness centrality (0.028) - this node is a cross-community bridge._
 - **Should `usda_nutrition.py` be split into smaller, more focused modules?**
   _Cohesion score 0.0528169014084507 - nodes in this community are weakly interconnected._
-- **Why does `Feature 10 Implementation Gate Record` connect `10-agent-and-tools/README.md` to `AgentToolAdapters`?**
-  _High betweenness centrality (0.024) - this node is a cross-community bridge._
+- **Why does `IngredientRole` connect `CatalogResponse` to `recipes/service.py`, `psycopg`, `Slice 2 — Offline Classification Run`, `Domain Model`, `System Architecture`, `matching.py`, `roles.py`?**
+  _High betweenness centrality (0.018) - this node is a cross-community bridge._

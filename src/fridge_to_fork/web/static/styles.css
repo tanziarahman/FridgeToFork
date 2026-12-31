@@ -998,53 +998,68 @@ a {
   font-size: 14.5px;
   line-height: 1.65;
 }
-.suggestion-grid {
+.search-choice-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 14px;
   text-align: left;
 }
-.suggestion-card {
+.search-choice-card {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 14px 15px;
-  border-radius: 15px;
+  align-items: center;
+  gap: 14px;
+  min-height: 96px;
+  padding: 18px;
+  border-radius: 18px;
   border: 1px solid var(--border);
   background: linear-gradient(180deg, rgba(24, 29, 45, 0.7), rgba(14, 18, 28, 0.65));
   color: var(--text-soft);
-  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
 }
-.suggestion-card:hover {
-  border-color: rgba(124, 108, 255, 0.4);
+.search-choice-card:hover {
+  border-color: rgba(124, 108, 255, 0.55);
   background: linear-gradient(180deg, rgba(31, 37, 58, 0.82), rgba(16, 21, 33, 0.8));
   transform: translateY(-1px);
 }
-.suggestion-icon {
+.search-choice-card.active {
+  border-color: rgba(124, 108, 255, 0.72);
+  background: linear-gradient(180deg, rgba(76, 63, 170, 0.35), rgba(26, 24, 62, 0.76));
+  box-shadow: 0 0 0 3px rgba(124, 108, 255, 0.12), 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+.choice-badge {
   flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 11px;
-  background: rgba(255, 255, 255, 0.05);
-  font-size: 17px;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-soft);
+  font-size: 15px;
+  font-weight: 700;
 }
-.suggestion-card span:last-child {
+.search-choice-card.active .choice-badge {
+  border-color: rgba(124, 108, 255, 0.5);
+  background: rgba(124, 108, 255, 0.3);
+  color: #fff;
+}
+.choice-copy {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   min-width: 0;
 }
-.suggestion-card strong {
-  font-size: 13.5px;
-  font-weight: 630;
+.choice-copy strong {
+  font-size: 15px;
+  font-weight: 680;
   color: var(--text);
 }
-.suggestion-card em {
+.choice-copy em {
   font-style: normal;
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--muted);
   line-height: 1.45;
 }
@@ -1569,6 +1584,18 @@ a {
   justify-content: space-between;
   gap: 10px;
   padding: 0 2px 7px;
+}
+.mode-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mode-picker-label {
+  color: var(--faint);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 .mode-toggle {
   display: inline-flex;
@@ -2189,7 +2216,7 @@ a {
   .welcome {
     padding-top: 24px;
   }
-  .suggestion-grid {
+  .search-choice-grid {
     grid-template-columns: 1fr;
   }
   .prefs-grid {

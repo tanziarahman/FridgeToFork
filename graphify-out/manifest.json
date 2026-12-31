@@ -2736,15 +2736,15 @@
     "semantic_hash": ""
   },
   "src/fridge_to_fork/web/static/app.js": {
-    "mtime": 1798530692.4433913,
-    "seen": 1798530878.6721256,
-    "ast_hash": "20fd4e45d333bd0b5e1b275a350e2379",
+    "mtime": 1798531212.9891737,
+    "seen": 1798531351.8472886,
+    "ast_hash": "3c49f1bc0d22c3a19f4751c29fe74d38",
     "semantic_hash": ""
   },
   "src/fridge_to_fork/web/static/styles.css": {
-    "mtime": 1798530692.109352,
-    "seen": 1798530878.672127,
-    "ast_hash": "a14a8f726dd49da3e2fd9ec5d0c3888b",
+    "mtime": 1798531224.4564428,
+    "seen": 1798531351.847291,
+    "ast_hash": "797e14bc5d2897e50c429276fd9af060",
     "semantic_hash": ""
   },
   "tests/agent_tools/test_relaxation_proposals.py": {
@@ -2772,9 +2772,9 @@
     "semantic_hash": ""
   },
   "tests/web/test_auth_routes.py": {
-    "mtime": 1798530720.010661,
-    "seen": 1798530878.6721792,
-    "ast_hash": "b596038efd30eacb845c5b5be42126ec",
+    "mtime": 1798531241.3614671,
+    "seen": 1798531351.8473423,
+    "ast_hash": "cef10798ca21c488caa0d77a4d61322d",
     "semantic_hash": ""
   },
   "tests/web/test_conversation_routes.py": {
@@ -2790,9 +2790,9 @@
     "semantic_hash": ""
   },
   "src/fridge_to_fork/web/static/index.html": {
-    "mtime": 1798530692.1592324,
-    "seen": 1798530878.6727006,
-    "ast_hash": "2b5f2f2f31332ffb297cdaf499c9a275",
+    "mtime": 1798531212.9037406,
+    "seen": 1798531351.8478503,
+    "ast_hash": "54463668d089c9e690960ac5af92e8db",
     "semantic_hash": ""
   }
 }
