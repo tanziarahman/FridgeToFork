@@ -435,11 +435,7 @@
     $("#account-avatar").textContent = (account.username || "U").trim().charAt(0).toUpperCase();
     startDraft({ focus: false });
     await Promise.allSettled([loadMeta(), loadConversations()]);
-    if (state.conversations.length > 0) {
-      await selectConversation(state.conversations[0].conversation_id);
-    } else {
-      startDraft();
-    }
+    startDraft();
   }
 
   async function refreshSession() {
